@@ -7,7 +7,7 @@
 
 import { isInternationalSymbol } from "@/lib/utils";
 
-export type MarketId = 'us' | 'in' | 'de' | 'ca' | 'au' | 'crypto' | 'fx';
+export type MarketId = 'us' | 'cn' | 'hk' | 'in' | 'de' | 'ca' | 'au' | 'crypto' | 'fx';
 
 type Hours = { open: number; close: number }; // minutes of the local day
 
@@ -17,6 +17,7 @@ export type Market = {
     short: string;
     timeZone: string;
     hours: Hours | '24/7' | '24/5';
+    breakHours?: Hours;
     feed: 'Live' | 'Delayed' | 'End of day';
     // Tiles on the dashboard. `finnhub` set = native tile with our own cached quote; otherwise a TradingView quote.
     pulse: { symbol: string; label: string; finnhub?: string }[];
@@ -28,6 +29,34 @@ export type Market = {
 const hm = (h: number, m = 0) => h * 60 + m;
 
 export const MARKETS: Market[] = [
+    {
+        id: 'cn', name: 'China A-shares', short: 'A股', timeZone: 'Asia/Shanghai',
+        hours: { open: hm(9, 30), close: hm(15) }, breakHours: { open: hm(11, 30), close: hm(13) }, feed: 'Delayed',
+        pulse: [
+            { symbol: 'SSE:600519', label: '贵州茅台', finnhub: '600519.SS' },
+            { symbol: 'SZSE:000001', label: '平安银行', finnhub: '000001.SZ' },
+            { symbol: 'SZSE:300750', label: '宁德时代', finnhub: '300750.SZ' },
+            { symbol: 'SSE:601318', label: '中国平安', finnhub: '601318.SS' },
+        ],
+        groups: [
+            { title: '金融', symbols: [['SSE:601318', '中国平安'], ['SSE:600036', '招商银行'], ['SZSE:000001', '平安银行']] },
+            { title: '消费与制造', symbols: [['SSE:600519', '贵州茅台'], ['SZSE:000858', '五粮液'], ['SZSE:300750', '宁德时代']] },
+        ], news: 'stock',
+    },
+    {
+        id: 'hk', name: 'Hong Kong', short: '港股', timeZone: 'Asia/Hong_Kong',
+        hours: { open: hm(9, 30), close: hm(16) }, breakHours: { open: hm(12), close: hm(13) }, feed: 'Delayed',
+        pulse: [
+            { symbol: 'HKEX:700', label: '腾讯控股', finnhub: '00700.HK' },
+            { symbol: 'HKEX:9988', label: '阿里巴巴', finnhub: '09988.HK' },
+            { symbol: 'HKEX:3690', label: '美团', finnhub: '03690.HK' },
+            { symbol: 'HKEX:1810', label: '小米集团', finnhub: '01810.HK' },
+        ],
+        groups: [
+            { title: '科技与消费', symbols: [['HKEX:700', '腾讯控股'], ['HKEX:9988', '阿里巴巴'], ['HKEX:3690', '美团'], ['HKEX:1810', '小米集团']] },
+            { title: '金融', symbols: [['HKEX:5', '汇丰控股'], ['HKEX:1299', '友邦保险'], ['HKEX:2318', '中国平安']] },
+        ], news: 'stock',
+    },
     {
         id: 'us', name: 'United States', short: 'US', timeZone: 'America/New_York', hours: { open: hm(9, 30), close: hm(16) }, feed: 'Live',
         pulse: [
@@ -136,17 +165,25 @@ export const MARKETS: Market[] = [
 export const DEFAULT_MARKET: MarketId = 'us';
 export const MARKET_COOKIE = 'openstock-market';
 
-export const getMarket = (id?: string | null) => MARKETS.find((m) => m.id === id) ?? MARKETS[0];
+export const getMarket = (id?: string | null) => MARKETS.find((m) => m.id === id) ?? MARKETS.find((m) => m.id === DEFAULT_MARKET)!;
 
-const COUNTRY_MARKET: Record<string, MarketId> = { IN: 'in', DE: 'de', CA: 'ca', AU: 'au' };
+const COUNTRY_MARKET: Record<string, MarketId> = { CN: 'cn', HK: 'hk', IN: 'in', DE: 'de', CA: 'ca', AU: 'au' };
 export const marketForCountry = (country?: string | null): MarketId => COUNTRY_MARKET[country ?? ''] ?? DEFAULT_MARKET;
 
 // Finnhub free can price (and so alert on) US listings and Binance pairs only.
 export const hasFinnhubQuotes = (symbol: string) => {
     const upper = symbol.toUpperCase();
+    if (hasAdapterQuotes(symbol)) return false;
     if (upper.startsWith('BINANCE:')) return true;
     return !upper.includes(':') && !isInternationalSymbol(upper);
 };
+
+// The internal AKShare adapter covers mainland China and Hong Kong symbols.
+// Keep this separate from Finnhub coverage because alerts still use Finnhub.
+export const hasAdapterQuotes = (symbol: string) =>
+    /^(\d{1,5}\.HK|HKEX:\d{1,5}|[036]\d{5}\.(SS|SZ|SH|CN)|(?:SSE|SZSE):[036]\d{5})$/i.test(symbol.trim());
+
+export const hasOpenStockQuotes = (symbol: string) => hasFinnhubQuotes(symbol) || hasAdapterQuotes(symbol);
 
 // Is the market trading right now, in its own time zone? Holidays aren't modelled.
 export function isMarketOpen(market: Market, date = new Date()) {
@@ -164,5 +201,6 @@ export function isMarketOpen(market: Market, date = new Date()) {
         if (day === 5) return minutes < hm(17);
         return true;
     }
-    return day >= 1 && day <= 5 && minutes >= market.hours.open && minutes < market.hours.close;
+    const onBreak = market.breakHours && minutes >= market.breakHours.open && minutes < market.breakHours.close;
+    return day >= 1 && day <= 5 && minutes >= market.hours.open && minutes < market.hours.close && !onBreak;
 }

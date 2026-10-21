@@ -6,6 +6,8 @@ import { cache } from 'react';
 import { QUOTE_TTL_SECONDS } from '@/lib/market-data';
 import { hasFinnhubQuotes } from '@/lib/markets';
 import { getSession } from '@/lib/better-auth/auth';
+import { getAdapterQuote, searchAdapterStocks, type AdapterQuote } from '@/lib/market-adapter';
+import { hasAdapterQuotes } from '@/lib/markets';
 
 const FINNHUB_BASE_URL = 'https://finnhub.io/api/v1';
 // Key pool: each free key has its own 60 req/min, so N keys = N x the quota. Rotated per request.
@@ -49,6 +51,7 @@ type FinnhubCompanyProfile = {
 
 type SearchStockCandidate = FinnhubSearchResult & {
     __exchange?: string;
+    exchange?: string;
 };
 
 const FINNHUB_EXCHANGE_SUFFIXES = new Set([
@@ -163,6 +166,7 @@ function getExchangeLabel(symbol: string, exchange?: string) {
 }
 
 export async function getQuote(symbol: string, revalidateSeconds = 0) {
+    if (hasAdapterQuotes(symbol)) return getAdapterQuote(symbol);
     try {
         const url = `${FINNHUB_BASE_URL}/quote?symbol=${encodeURIComponent(symbol)}`;
         // Real-time by default; shared views pass a short cache to stay inside Finnhub's 60 req/min
@@ -175,12 +179,24 @@ export async function getQuote(symbol: string, revalidateSeconds = 0) {
 
 // Shared, short-lived quotes for anything shown live on screen (pages and /api/quotes)
 export async function getLiveQuotes(symbols: string[]) {
-    // Symbols the free plan can't price are skipped instead of spending a request on a 403
-    const quotes = await Promise.all(symbols.map((s) => (hasFinnhubQuotes(s) ? getQuote(s, LIVE_QUOTE_TTL) : null)));
+    const quotes = await Promise.all(symbols.map(async (s) => {
+        if (hasFinnhubQuotes(s) || hasAdapterQuotes(s)) return getQuote(s, LIVE_QUOTE_TTL);
+        return null;
+    }));
     return Object.fromEntries(symbols.map((s, i) => [s, quotes[i]?.c ? quotes[i] : null]));
 }
 
 export async function getCompanyProfile(symbol: string) {
+    if (hasAdapterQuotes(symbol)) {
+        const quote = await getAdapterQuote(symbol);
+        return quote ? {
+            currency: quote.currency,
+            exchange: quote.exchange,
+            name: quote.name,
+            ticker: symbol,
+            marketCapitalization: quote.marketCap ? quote.marketCap / 1_000_000 : undefined,
+        } : null;
+    }
     // Profiles exist for stocks Finnhub free covers; crypto pairs and non-US listings have none
     if (symbol.includes(':') || !hasFinnhubQuotes(symbol)) return null;
     try {
@@ -198,9 +214,9 @@ export async function getWatchlistData(symbols: string[]) {
 
     // Fetch quotes and profiles in parallel
     const promises = symbols.map(async (sym) => {
-        const covered = hasFinnhubQuotes(sym);
+        const covered = hasFinnhubQuotes(sym) || hasAdapterQuotes(sym);
         const [quote, profile] = covered
-            ? await Promise.all([getQuote(sym, LIVE_QUOTE_TTL), getCompanyProfile(sym)])
+            ? await Promise.all([getLiveQuotes([sym]).then((result) => result[sym] as AdapterQuote | null), getCompanyProfile(sym)])
             : [null, null];
 
         return {
@@ -211,7 +227,7 @@ export async function getWatchlistData(symbols: string[]) {
             currency: profile?.currency || 'USD',
             name: profile?.name || sym,
             logo: profile?.logo,
-            marketCap: profile?.marketCapitalization,
+            marketCap: profile?.marketCapitalization ?? quote?.marketCap,
             peRatio: 0 // Finnhub 'quote' and 'profile2' don't easily give real-time PE. Might need 'metric' endpoint, but skipping for now to save rate limits.
         };
     });
@@ -297,12 +313,6 @@ export async function getNews(symbols?: string[]): Promise<MarketNewsArticle[]> 
 
 export const searchStocks = cache(async (query?: string): Promise<StockWithWatchlistStatus[]> => {
     try {
-        if (FINNHUB_KEYS.length === 0) {
-            // If no token, log and return empty to avoid throwing per requirements
-            console.error('Error in stock search:', new Error('FINNHUB API key is not configured'));
-            return [];
-        }
-
         const trimmed = typeof query === 'string' ? query.trim() : '';
 
         let results: SearchStockCandidate[] = [];
@@ -317,18 +327,25 @@ export const searchStocks = cache(async (query?: string): Promise<StockWithWatch
                 __exchange: exchange,
             }));
         } else {
-            // A public server action: only signed-in users may spend Finnhub quota on searches
+            // A public server action: only signed-in users may spend provider quota on searches.
             if (!(await getSession())?.user) return [];
-            const url = `${FINNHUB_BASE_URL}/search?q=${encodeURIComponent(trimmed)}`;
-            const data = await fetchJSON<FinnhubSearchResponse>(url, 1800);
-            results = Array.isArray(data?.result) ? data.result : [];
+            const [finnhub, adapter] = await Promise.allSettled([
+                FINNHUB_KEYS.length > 0
+                    ? fetchJSON<FinnhubSearchResponse>(`${FINNHUB_BASE_URL}/search?q=${encodeURIComponent(trimmed)}`, 1800)
+                    : Promise.resolve({ result: [] }),
+                searchAdapterStocks(trimmed),
+            ]);
+            results = [
+                ...(adapter.status === 'fulfilled' ? adapter.value : []),
+                ...(finnhub.status === 'fulfilled' && Array.isArray(finnhub.value.result) ? finnhub.value.result : []),
+            ].filter((candidate, index, all) => all.findIndex((item) => item.symbol === candidate.symbol) === index);
         }
 
         const mapped: StockWithWatchlistStatus[] = results
             .map((r) => {
                 const upper = (r.symbol || '').toUpperCase();
                 const name = r.description || upper;
-                const exchangeFromProfile = r.__exchange;
+                const exchangeFromProfile = r.__exchange || r.exchange;
                 const exchange = getExchangeLabel(upper, exchangeFromProfile);
                 const type = r.type || 'Stock';
                 const item: StockWithWatchlistStatus = {

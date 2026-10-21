@@ -1,0 +1,25 @@
+---
+title: 行情 API
+updated: 2026-10-12
+sources:
+  - app/api/quotes/route.ts
+  - market-adapter/app.py
+---
+# 行情 API
+
+| 路径 | 权限 | 用途 |
+| --- | --- | --- |
+| Web GET `/api/quotes?symbols=AAPL,600519.SS,0700.HK` | 登录 session | 最多 25 个唯一 symbol，返回 symbol → quote 或 null |
+| Adapter GET `/health` | Compose 内网 | 进程健康/源配置，不探测上游 |
+| Adapter GET `/quote?symbol=600519.SS` | Compose 内网 | 规范化 A/HK 快照 |
+| Adapter GET `/search?q=腾讯&limit=15` | Compose 内网 | 中文名、拼音、代码目录搜索 |
+| Adapter GET `/history?symbol=600519.SS&start=2026-09-21&end=2026-09-25&adjust=none` | Compose 内网 | 沪深历史日线 |
+
+Quote 字段：c/d/dp/h/l/o/pc、code/name/currency/exchange、marketCap、provider、delayed、stale、fetchedAt，可选 t。数值缺失是 null，不把 NaN/Infinity 放进 JSON。
+History response：symbol/provider/adjust/interval=1d/data，行含 date/open/high/low/close/volume/amount；volume 为股。adjust=none/forward/backward，日期有序且最多十年，不提供港股日线。
+Adapter 错误：400 符号/范围错误，422 参数校验，503 provider timeout/失败冷却/繁忙。Adapter 不向公网映射端口，不能公开暴露无鉴权 API。
+
+# See Also
+
+- [行情模块](../modules/market-data.md)
+- [配置](../guides/setup.md)

@@ -5,6 +5,7 @@ import { LineChart } from "lucide-react";
 import ChangePill from "@/components/ChangePill";
 import PriceFlash from "@/components/PriceFlash";
 import { useLiveQuotes, type LiveQuote } from "@/hooks/useLiveQuotes";
+import { formatPrice } from "@/lib/utils";
 
 const formatAmount = (value: number) =>
     value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: value < 1 ? 4 : 2 });
@@ -17,7 +18,7 @@ export default function PulseTile({ symbol, label, initial }: { symbol: string; 
     const isCrypto = symbol.startsWith('BINANCE:');
 
     return (
-        <Link href={`/stocks/${encodeURIComponent(symbol)}`} className="bento-tile transition-colors hover:bg-hover/60">
+        <Link data-testid={`pulse-${symbol}`} href={`/stocks/${encodeURIComponent(symbol)}`} className="bento-tile transition-colors hover:bg-hover/60">
             <div className="bento-head">
                 <span className="bento-ico"><LineChart /></span>
                 <span className="truncate">{label}</span>
@@ -25,7 +26,7 @@ export default function PulseTile({ symbol, label, initial }: { symbol: string; 
             </div>
             <PriceFlash value={quote?.c} className="bento-value self-start">
                 {quote?.c ? (
-                    isCrypto ? <>{formatAmount(quote.c)}<small> USDT</small></> : <><small>$</small>{formatAmount(quote.c)}</>
+                    isCrypto ? <>{formatAmount(quote.c)}<small> USDT</small></> : formatPrice(quote.c, quote.currency || 'USD')
                 ) : '—'}
             </PriceFlash>
             <div className="bento-foot">

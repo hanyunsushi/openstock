@@ -22,7 +22,7 @@ const StockLivePrice = ({ symbol, initial, currency }: { symbol: string; initial
                         {quote?.d != null ? `${quote.d > 0 ? '+' : ''}${quote.d.toFixed(2)}` : ''}
                     </span>
                 </span>
-                <DataFreshness tradeTime={quote?.t} />
+                <DataFreshness tradeTime={quote?.t} delayed={quote?.delayed} fetchedAt={quote?.fetchedAt} stale={quote?.stale} />
             </div>
         </div>
     );

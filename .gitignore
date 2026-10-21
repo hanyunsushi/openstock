@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local generated indexes and Python bytecode
+.codegraph/
+.frontend-index/
+__pycache__/
+*.pyc
+
+# Machine-local authority and development artifacts
+/agent.md
+/work/
+/.venv/
+/.verification/

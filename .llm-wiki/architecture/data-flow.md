@@ -1,0 +1,21 @@
+---
+title: 行情数据流
+updated: 2026-10-12
+sources:
+  - lib/actions/finnhub.actions.ts
+  - market-adapter/app.py
+  - market-adapter/providers.py
+---
+# 行情数据流
+
+Dashboard Pulse、StockHeader 和 Watchlist 使用 `getLiveQuotes`；`getQuote` 先判断 A/HK 符号，其他支持的 US/Binance 符号交 Finnhub。登录用户的 `/api/quotes` 按最多 25 个去重 symbol 调用同一路由。
+A/HK Adapter 规范符号后共享同 key 的 inflight task；命中 cache 直接返回，miss 启动独立 provider 子进程；超时 kill，继续备用源。成功响应携带 currency/provider/fetchedAt/t；上游全失败提供 503 或十分钟内带 stale 标识的旧值。
+
+`searchStocks` 的空查询使用上游热门股票静态表；非空查询要求登录，Finnhub 和 Adapter 独立并发，单侧失败不丢另一侧。Adapter 使用腾讯 smartbox / Eastmoney suggest 目录而非市场报价全表。
+日线为内部 `/history`，BaoStock 失败时依次尝试 AKShare 腾讯、东方财富，不自动替换 TradingView 图表。
+
+# See Also
+
+- [行情模块](../modules/market-data.md)
+- [缓存](../concepts/symbols-cache.md)
+- [系统](overview.md)

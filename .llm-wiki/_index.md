@@ -1,0 +1,30 @@
+---
+title: OpenStock 代码 Wiki
+updated: 2026-10-12
+---
+[项目权威文档](../docs/project-context.md)
+
+# 架构
+
+- [系统](architecture/overview.md)
+- [数据流](architecture/data-flow.md)
+- [目录](architecture/directory-structure.md)
+
+# 模块
+
+- [行情与搜索](modules/market-data.md)
+- [认证和数据库](modules/auth-database.md)
+- [页面与自选股](modules/ui-watchlist.md)
+- [邮件与任务](modules/email-jobs.md)
+
+# 接口和概念
+
+- [行情 API](apis/market-data.md)
+- [符号、币种和缓存](concepts/symbols-cache.md)
+
+# 开发指南
+
+- [配置](guides/setup.md)
+- [验证](guides/testing.md)
+
+[Schema](_schema.md)

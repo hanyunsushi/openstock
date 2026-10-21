@@ -1,5 +1,5 @@
-# Use official Node.js 20 Alpine image as base
-FROM node:20-alpine
+# Better Auth's database dependency requires Node.js 22 or newer.
+FROM node:22-alpine
 
 # Set working directory
 WORKDIR /app
@@ -10,7 +10,7 @@ COPY package*.json ./
 # COPY pnpm-lock.yaml ./
 
 # Install dependencies (choose npm or pnpm)
-RUN npm install
+RUN npm ci
 # If using pnpm, replace with:
 # RUN npm install -g pnpm && pnpm install
 
@@ -18,7 +18,16 @@ RUN npm install
 COPY . .
 
 # Build the Next.js application
-RUN npm run build
+ARG NEXT_PUBLIC_OPENSTOCK_DATA_MODE=cached
+ENV NEXT_PUBLIC_OPENSTOCK_DATA_MODE=$NEXT_PUBLIC_OPENSTOCK_DATA_MODE
+RUN NEXT_PHASE=phase-production-build \
+    BETTER_AUTH_SECRET=build-only-secret \
+    BETTER_AUTH_URL=http://localhost:3000 \
+    FINNHUB_BASE_URL=https://finnhub.io/api/v1 \
+    INNGEST_SIGNING_KEY=build-only-signing-key \
+    INNGEST_EVENT_KEY=build-only-event-key \
+    npm run build
+RUN npm prune --omit=dev
 # Or if using pnpm:
 # RUN pnpm run build
 

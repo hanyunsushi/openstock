@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { isRealtime } from "@/lib/market-data";
 
-export type LiveQuote = { c?: number; d?: number; dp?: number; h?: number; l?: number; o?: number; pc?: number; t?: number };
+export type LiveQuote = { c?: number; d?: number; dp?: number; h?: number; l?: number; o?: number; pc?: number; t?: number; delayed?: boolean; provider?: string; currency?: string; fetchedAt?: number; stale?: boolean };
 
 // Realtime mode only: polls the shared /api/quotes cache while the tab is visible.
 // In cached mode prices come from the server render and refresh hourly for everyone.

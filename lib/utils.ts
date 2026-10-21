@@ -170,6 +170,7 @@ const FINNHUB_TO_TRADINGVIEW_EXCHANGE: Record<string, string> = {
     '.T': 'TSE',     // Tokyo Stock Exchange
     '.HK': 'HKEX',   // Hong Kong
     '.SS': 'SSE',    // Shanghai
+    '.SH': 'SSE',    // Shanghai alias
     '.SZ': 'SZSE',   // Shenzhen
     '.KS': 'KRX',    // Korea Exchange
     '.KQ': 'KRX',    // KOSDAQ (Korea)

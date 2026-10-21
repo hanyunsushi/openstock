@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env*
+coverage
+work
+.codegraph
+.llm-wiki
+.frontend-index
+agent.md
+deployment-guide.md
+deployment-state.json
+market-adapter/__pycache__

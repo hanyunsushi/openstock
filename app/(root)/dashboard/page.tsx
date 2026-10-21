@@ -46,9 +46,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                 <div className="section-head">
                     <div>
                         <h2 className="section-title">Pulse</h2>
-                        <p className="section-sub">{native ? 'Our shared quotes via Finnhub' : `${market.feed} quotes via TradingView`}</p>
+                        <p className="section-sub">{native ? (market.id === 'cn' || market.id === 'hk' ? 'Market snapshots' : 'Our shared quotes via Finnhub') : `${market.feed} quotes via TradingView`}</p>
                     </div>
-                    {native && <DataFreshness />}
+                    {native && <DataFreshness delayed={market.id === 'cn' || market.id === 'hk'} />}
                 </div>
                 {/* Keyed so switching markets swaps the tiles instead of reusing old widgets */}
                 <Suspense key={market.id} fallback={<PulseSkeleton />}>

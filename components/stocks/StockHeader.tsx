@@ -5,7 +5,7 @@ import StockLivePrice from "@/components/stocks/StockLivePrice";
 import { isStockInWatchlist } from "@/lib/actions/watchlist.actions";
 import { getCompanyProfile, getLiveQuotes } from "@/lib/actions/finnhub.actions";
 import { formatNumber, formatPrice, formatSymbolForTradingView } from "@/lib/utils";
-import { hasFinnhubQuotes } from "@/lib/markets";
+import { hasFinnhubQuotes, hasOpenStockQuotes } from "@/lib/markets";
 import { symbolInfoConfig } from "@/lib/constants";
 import TradingViewWidget from "@/components/TradingViewWidget";
 
@@ -35,7 +35,7 @@ async function TradingViewHeader({ symbol }: { symbol: string }) {
 }
 
 export default async function StockHeader({ symbol }: { symbol: string }) {
-    if (!hasFinnhubQuotes(symbol)) return <TradingViewHeader symbol={symbol} />;
+    if (!hasOpenStockQuotes(symbol)) return <TradingViewHeader symbol={symbol} />;
 
     const [isInWatchlist, quotes, profile] = await Promise.all([
         isStockInWatchlist(symbol),
@@ -76,9 +76,11 @@ export default async function StockHeader({ symbol }: { symbol: string }) {
 
                 <div className="flex items-center gap-2">
                     <WatchlistButton symbol={symbol} company={company} isInWatchlist={isInWatchlist} />
-                    <CreateAlertModal symbol={symbol} currentPrice={quote?.c} currency={currency}>
-                        <button type="button" className="btn btn-primary"><Bell /> Set alert</button>
-                    </CreateAlertModal>
+                    {hasFinnhubQuotes(symbol) && (
+                        <CreateAlertModal symbol={symbol} currentPrice={quote?.c} currency={currency}>
+                            <button data-testid="stock-create-alert" type="button" className="btn btn-primary"><Bell /> Set alert</button>
+                        </CreateAlertModal>
+                    )}
                 </div>
             </div>
 

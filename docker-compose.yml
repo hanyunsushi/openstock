@@ -2,25 +2,48 @@ services:
   openstock:
     build:
       context: .
-      extra_hosts:
-        - "mongodb:host-gateway"
+      args:
+        NEXT_PUBLIC_OPENSTOCK_DATA_MODE: ${NEXT_PUBLIC_OPENSTOCK_DATA_MODE:-cached}
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${OPENSTOCK_HOST_PORT:-3010}:3000"
     env_file:
       - .env
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/sign-in').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
+      market-adapter:
+        condition: service_healthy
+
+  market-adapter:
+    build:
+      context: ./market-adapter
+    restart: unless-stopped
+    environment:
+      AKSHARE_CACHE_SECONDS: ${AKSHARE_CACHE_SECONDS:-60}
+      AKSHARE_FETCH_TIMEOUT_SECONDS: ${AKSHARE_FETCH_TIMEOUT_SECONDS:-4}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
 
   mongodb:
     image: mongo:7
-    container_name: mongodb
+    container_name: openstock-mongodb
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_ROOT_PASSWORD:?Set MONGODB_ROOT_PASSWORD}
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     volumes:
       - mongo-data:/data/db
     healthcheck:

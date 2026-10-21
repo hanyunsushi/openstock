@@ -9,9 +9,10 @@ import { sendPasswordResetEmail } from "@/lib/nodemailer/reset-password";
 
 type MongoDb = Parameters<typeof mongodbAdapter>[0];
 
-// Typed from the real config, so additional user fields (country, ...) show up in session types
-const createAuth = (database: MongoDb) => betterAuth({
-        database: mongodbAdapter(database),
+// Typed from the real config, so additional user fields (country, ...) show up in session types.
+// The database is omitted during `next build`; runtime requests still always use MongoDB.
+const createAuth = (database?: MongoDb) => betterAuth({
+        ...(database ? { database: mongodbAdapter(database) } : {}),
        secret: process.env.BETTER_AUTH_SECRET,
         baseURL: process.env.BETTER_AUTH_URL,
         // Onboarding answers live on the user so the profile page can show and edit them
@@ -83,7 +84,8 @@ export const getAuth = async () => {
     return authInstance;
 }
 
-export const auth = await getAuth();
+const isNextBuild = process.env.NEXT_PHASE === 'phase-production-build';
+export const auth = isNextBuild ? createAuth() : await getAuth();
 
 // One session lookup per request, shared by layouts, pages and actions
 export const getSession = cache(async () => auth.api.getSession({ headers: await headers() }));
