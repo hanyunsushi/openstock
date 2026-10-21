@@ -16,7 +16,7 @@ OpenStock 在已有 OCI 主机以 Docker Compose 运行，为个人股票研究�
 
 - 项目根目录与源码：`/Users/hinaw/openstock`。
 - 临时文件：/Users/hinaw/openstock/work/（忽略提交）；本聊天交付：/Users/hinaw/Documents/Codex/2026-10-12/o-p/outputs/。
-- Git：origin=https://github.com/hanyunsushi/openstock.git（私有）；upstream=https://github.com/Open-Dev-Society/OpenStock.git。main 保存验证基线，功能在 codex/ 分支开发；验证审查后合并，push 不等于 OCI 发布。原上游基准 d890d910c8746d9794b39520199c6ed6735d2d1e。
+- Git：origin=https://github.com/hanyunsushi/openstock.git（私有）；upstream=https://github.com/Open-Dev-Society/OpenStock.git。main 保存验证基线，功能在 codex/ 分支开发；验证审查后合并，push 不等于 OCI 发布。原上游基准 d890d910c8746d9794b39520199c6ed6735d2d1e；已补全 178 个上游 commits，仓库不是浅克隆。
 - OCI 使用源码包同步，没有 `.git`。本机 `.env` 仅用于构建检查；服务器 `.env` 是运行凭据来源，不从本机覆盖。
 - agent.md 是指向本文件的本机软链接，不提交；docs/project-context.md 是可提交只读导出，供 clone/CI 使用。更新源后运行 npm run docs:sync；本文件仍是 canonical owner。
 - CodeGraph 已初始化并索引 119 个源文件。当前宿主 Node 26 不受 CodeGraph 0.8.0 支持；以 `npx --yes --package=node@22 node /Users/hinaw/.npm-global/bin/codegraph status` 调用 Node 22。当前会话无 CodeGraph MCP，因此 CLI 是结构查询入口。
@@ -24,7 +24,8 @@ OpenStock 在已有 OCI 主机以 Docker Compose 运行，为个人股票研究�
 ## 本地迁移与开发启动（2026-10-21）
 
 源码迁至 /Users/hinaw/openstock，181 个非生成文件的内容/软链接清单和 Git 状态迁移前后相同；Git 历史、依赖和本机配置整体保留。私有迁移备份位于 /Users/hinaw/Documents/Codex/2026-10-12/o-p/work/openstock-bootstrap-20261021T150019/，含 Git bundle、未提交补丁和源码配置归档，权限受限，不入 Git。
-本地开发与 OCI 生产分离；本次仅迁移和初始化，不发布、不修改 DNS/Tunnel、不清理生产账号。后续功能与验收归 docs/ROADMAP.md，不从初始化推断已上线。
+本地开发与 OCI 生产分离；本次仅迁移和初始化，不发布、不修改 DNS/Tunnel、不清理生产账号。
+自有 main 基线 4f8615b3e9ef921d8a8e2c9e6a0b7700edea4b9e 已推送；开发分支 codex/authentik-binance-i18n，功能计划见 docs/ROADMAP.md。本地单测/构建、脚本 ESLint 与 Gitleaks 全历史/提交快照扫描通过；GitHub CI 状态以实际 run 为准。后续功能与验收归 docs/ROADMAP.md，不从初始化推断已上线。
 Node 版本见 .nvmrc（22）；组合验证 npm run verify，覆盖单测、类型、前端索引和文档检查。CI 另做无生产密钥构建和 Python 专项测试，不自动发布。开发入口见 docs/DEVELOPMENT.md。
 2026-10-21 迁移基线验证：Node 22.23.3 下 103 项 JS 测试通过/4 项跳过，TypeScript、前端索引、生产构建和 diff check 通过；Python 3.11.15 下 7 项 Adapter 测试通过。文档 16 页/48 个内部链接通过。前端索引仍有 85 个既有缺口；本次未修改应用交互，不把旧缺口归为已修复。CI YAML 两个 job 语法通过，actions 固定经 GitHub 核实的 SHA；远端 CI 结果以实际 run 为准。
 
