@@ -16,3 +16,9 @@ OCI 部署使用 `/home/ubuntu/openstock` 和 `docker compose -p openstock`。�
 
 本地开发根目录 /Users/hinaw/openstock；origin 自有私有仓库，upstream 官方上游。功能在 codex/ 分支开发，验证审查后合并；Git push 不自动部署 OCI。禁止提交 .env、本机软链接、私有备份、生成索引。权威文档更新后运行 npm run docs:sync 和 npm run docs:check。
 按 docs/ROADMAP.md 实施币安/Authentik/中文化。币安凭据仅服务端加密存储并按用户隔离；管理员仅从受信 Authentik claim 映射，前端身份字段不可授权。旧账号清理待 SSO/管理员实测后备份、dry-run、定向执行，禁止删卷。移除广告不移除许可证/版权。
+
+<!-- OCI-RETENTION:START -->
+## 发布、备份与清理
+
+发布、备份或清理前必须读取`.llm-wiki/guides/operations-retention.md`和agent.md的当前合同。保留当前版及最多三个可用回滚；缺失历史不追补，随发布积累。正式数据/密钥/卷受保护，先dry-run和引用/恢复清单校验再精确清理；不遍历项目根删除、不执行volume prune或down -v。
+<!-- OCI-RETENTION:END -->

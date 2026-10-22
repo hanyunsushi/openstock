@@ -30,3 +30,5 @@ updated: 2026-10-22
 - [验证](guides/testing.md)
 
 [Schema](_schema.md)
+
+- [发布、备份与保留合同](guides/operations-retention.md)
