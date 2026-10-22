@@ -3,7 +3,8 @@ import {mongodbAdapter} from "better-auth/adapters/mongodb";
 import {connectToDatabase} from "@/database/mongoose";
 import {nextCookies} from "better-auth/next-js";
 import { genericOAuth } from "better-auth/plugins/generic-oauth";
-import { hasActiveAuthentikAdminClaim, hasAuthentikCredentials, profileFromAuthentikIdToken, resolveAuthentikAccountSubject, resolveAuthentikRole } from "@/lib/authentik";
+import { hasActiveAuthentikAdminClaim, hasAuthentikCredentials, profileFromAuthentikIdToken, resolveAuthentikAccountSubject } from "@/lib/authentik";
+import { createAuthentikRoleHooks } from '@/lib/authentik-role-hooks';
 import { headers } from "next/headers";
 import { cache } from "react";
 import { authEntryForHost } from '@/lib/auth-origins';
@@ -22,6 +23,7 @@ const consoleOpenstockOrigin = process.env.CONSOLE_OPENSTOCK_URL?.trim()
     : undefined;
 
 export const isAuthentikConfigured = hasAuthentikCredentials();
+const authentikRoleHooks = createAuthentikRoleHooks(authentikExpectedIssuer, authentikAdminGroup, authentikGroupsClaim);
 
 const authentikProvider = isAuthentikConfigured
     ? genericOAuth({
@@ -46,8 +48,6 @@ const authentikProvider = isAuthentikConfigured
             mapProfileToUser: (profile) => {
                 return {
                     emailVerified: profile.email_verified === true,
-                    role: resolveAuthentikRole(profile, authentikAdminGroup, authentikGroupsClaim),
-                    roleClaimExpiresAt: typeof profile.exp === 'number' ? profile.exp : 0,
                 };
             },
         }],
@@ -67,6 +67,7 @@ const createAuth = (database?: MongoDb, consoleEntry = false) => betterAuth({
         },
         // Onboarding answers live on the user so the profile page can show and edit them
         user: {
+            validateUserInfo: authentikRoleHooks.validateUserInfo,
             additionalFields: {
                 country: { type: "string", required: false },
                 investmentGoals: { type: "string", required: false },
@@ -89,6 +90,7 @@ const createAuth = (database?: MongoDb, consoleEntry = false) => betterAuth({
             accountLinking: { enabled: false },
         },
         socialProviders: {},
+        databaseHooks: authentikRoleHooks.databaseHooks,
         plugins: [nextCookies(), ...(authentikProvider ? [authentikProvider] : [])],
 });
 
