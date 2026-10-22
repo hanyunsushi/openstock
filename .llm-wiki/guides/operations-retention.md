@@ -1,6 +1,6 @@
 ---
 title: OpenStock发布、备份与保留合同
-updated: 2026-10-22
+updated: 2026-10-23
 ---
 
 # 入口与优先级
@@ -48,6 +48,6 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py openstock --apply
 - [项目权威](../../agent.md)
 - [Wiki索引](../_index.md)
 
-# 本轮验收
+# 验收边界
 
-本轮源码检查点`303cf43`；本轮业务后端仅改文档，不重建web/adapter/Mongo；Console MFE按干净提交重建。/sign-in为实际web健康入口，/api/health不存在，不将错误探测路径视为故障。 web/adapter各保留当前及三个历史tag，按一套发布核对；历史恢复未完整演练，tag数量不等于三次数据库恢复验收。Mongo当前实际凭据和数据保持，旧初始化密码不能覆盖当前配置。 具体活动digest、恢复清单、私有副本及未验范围归[项目权威](../../agent.md)。共享OCI结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。
+当前活动 digest、恢复清单、私有副本、认证验收及未验范围归[项目权威](../../agent.md)。历史 tag 数量不等于数据库恢复验收，Mongo 当前凭据和正式卷保持。共享 OCI 结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。

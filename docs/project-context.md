@@ -3,8 +3,31 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-10-22
+updated: 2026-10-23
 ---
+
+## 当前认证状态（2026-10-23）
+
+用户明确要求删除旧本地账号、只使用新的 Authentik 身份；该指令覆盖下方历史迁移的保留门槛。备份 `/home/ubuntu/oci-recovery/openstock/20261022T163327Z/` 已通过 manifest/hash 与 Mongo restore dry-run；按固定 ID 和 dry-run 摘要定向清理 1 个旧用户、7 条 credential account（含旧测试孤儿）、7 条旧 session 和 3 条旧 watchlist，alerts/Binance 为零，未删库或卷。未开启邮箱隐式关联。新登录仅创建一名 Authentik 用户及一条 issuer+subject 绑定，credential account 为零。
+
+修复提交 `162d33e` 已推送并部署：Better Auth 的 `input:false` 会过滤 provider mapper 返回的 role/exp；改由验证后 raw profile 经请求隔离的 validateUserInfo → 数据库 create/update hooks 写入，保持客户端字段不可写。真实 Console 退出→Authentik→工作台/个人设置已通过，实际账户获得有效 admin claim；个人币安绑定入口可见。普通用户/升降级/客户端伪造覆盖真实 OAuth 回调集成测试，未改动实际 Authentik 组作生产升降级演练。真实 Binance 持仓仍未验收。
+
+Web 运行镜像 `sha256:c43c92381d2f822ff54262b115395e70bc36cf0d0cb2c2a1644a42d3eac0e6a5`，Adapter 保持 `21bfa311ba3f`；仅重建/替换 Web，发布前备份 `/home/ubuntu/oci-recovery/openstock/20261022T164713Z/`。备份期间短暂停应用写入，Mongo 未停止；切换前后其余 11 个容器 ID、image、StartedAt、restart 和 mounts 完全一致，服务器 `.env` SHA-256 不变。旧 Web 保留标签 `rollback-20261022T164900Z`，配合 `rollback-20261021T160958Z`、`rollback-20261012T122038Z` 共三份历史标签；最旧 Web 标签已通过 retention 的 seal/apply 精确移除。无 prune，无数据库覆盖，无其他应用配置修改。
+
+验证：132 项 JS 测试通过/4 跳过、TypeScript、定向 ESLint、7 项 Adapter 测试、Next Docker 构建、双入口 PKCE/nonce/host-only Cookie/无效码拒绝通过。浏览器的一次重登因超过一分钟授权码时效返回 invalid_code，重试后成功；未延长授权码或绕过验签。原生 US 数据仍缺 Finnhub key；构建时依赖审计报 2 个 moderate 生产项，不再沿用旧的 0 advisory 结论。本次不变更依赖。
+
+## 当前发布与恢复合同（2026-10-22）
+
+本节维护恢复与保留合同；当前认证与运行产物见页首。下方历史发布段落只解释技术来由，不作为现存备份库存。规则来自[[ai/agent-skills/custom/project-development-workflow/SKILL|项目开发Skill]]，具体入口见[发布、备份与保留合同](../.llm-wiki/guides/operations-retention.md)。当前运行版另计，最多三个回滚；历史误删不追补，随今后的真实发布积累。
+
+- 历史发布源码检查点：`303cf43`；当前认证修复及运行身份以上方认证状态为准。
+- 当前运行产物：web `c43c92381d2f`；adapter `21bfa311ba3f`。
+- 验证：认证修复仅重建和替换 Web，Adapter 与 Mongo 未重建；文档收尾不触发应用重建。/sign-in 为实际 Web 健康入口，/api/health 不存在。
+- 保留与收尾：web/adapter各保留当前及三个历史tag，按一套发布核对；历史恢复未完整演练，tag数量不等于三次数据库恢复验收。Mongo当前实际凭据和数据保持，旧初始化密码不能覆盖当前配置。
+- 数据/配置恢复点：`/home/ubuntu/oci-recovery/openstock/`中的有效manifest；全局`/home/ubuntu/oci-recovery/catalog.json`绑定当前artifact、数据时间点与恢复入口。统一恢复工具和默认只读的精确清理工具在`/usr/local/lib/kreeper-oci-operations/`，源码由Console仓库维护。
+- 私有异机材料：运维机`~/.local/share/oci-recovery/20261022/`，包括数据/配置、当前应用镜像、Console发布及营销Git bundle，SHA-256校验；目录0700/文件0600，含秘密、未另加密，禁止公开。没有配置云端定时备份；完整启动恢复演练尚未执行。
+- 共享验收：12个容器healthy，清理前后运行身份/正式挂载保持，数据库连通；OCI保留材料经清单收敛。公网HTTP/资源和机测不等于所有登录、业务写入、物理触摸或系统低动态分支均验收。
+
 
 # 目标与边界
 
@@ -33,7 +56,7 @@ Node 版本见 .nvmrc（22）；组合验证 npm run verify，覆盖单测、类
 
 本地功能分支已加入 Authentik OIDC 唯一登录骨架、ID Token 验证后的 issuer/subject 身份、ID Token group claim 管理员映射、旧密码/注册/社交登录关闭、个人 Binance 只读现货绑定与资产展示、中英文偏好，以及赞助/推广移除。Binance API key/secret 以 AES-256-GCM 加密保存，主密钥 BINANCE_CREDENTIALS_ENCRYPTION_KEY 与 Mongo 数据分开；私有资产查询按当前 session userId 限定，并返回 no-store。未知或可写 Binance 权限默认拒绝，不提供交易/划转/提现。
 代码已更新 OCI，Console 原生 ESM 入口已启用；Authentik 独立应用、精确双回调与管理员 group 映射已配置，Binance 加密主密钥已在服务器生成。未提供真实 Binance 用户 API key，未验收私人持仓。两个公网 OAuth 入口的授权启动、S256 PKCE、nonce、host-only Secure/HttpOnly Cookie 与无效码拒绝已通过，不能视为真实用户登录/管理员验收。
-真实 Chrome 登录尝试在授权后超过一分钟才兑换，返回 invalid_code；同时 Mac 锁屏且浏览器检查超时。独立 HTTP 检查两个入口总耗时约 1.8/2.6 秒，discovery 约 0.65 秒，不能仅据此断定延迟根因或声称 SSO 成功。后续须解锁浏览器重新完成首次登录、角色和退出。旧账号保留，SSO/管理员与隔离验收后才执行 inventory、备份、dry-run 和定向清理。本次未更改 Tunnel/DNS、未删身份、未动 Mongo 卷。
+历史登录失败与旧账号保留门槛已由用户的定向清理决定及实测替代；当前登录、角色、清理数量与证据见页首认证状态。
 
 # 开发与验证
 
@@ -77,13 +100,13 @@ Node 版本见 .nvmrc（22）；组合验证 npm run verify，覆盖单测、类
 
 Authentik 应用 slug/client ID 为 `openstock`、Provider 9、confidential，issuer `https://oidc.kreeper.cc/application/o/openstock/`；严格登记独立站 `/api/auth/callback/authentik` 与 Console `/api/openstock/auth/callback/authentik`。openid/profile/email scope 的 profile mapping 包含实际管理员的 `authentik Admins` group。创建事务核对其他 Providers/Applications/Users/Groups 摘要未变化；独立 secret 只经服务器私有临时文件写入 `.env`，中转文件已删除。
 
-两个入口使用精确 Host、固定 baseURL/basePath 和独立 host-only Cookie；不设置父域共享 Domain。保留 authentik 的真实 email_verified 状态，不按邮箱关联。真实 SSO/角色/退出验收未完成，不能删除旧账户。
+两个入口使用精确 Host、固定 baseURL/basePath 和独立 host-only Cookie；不设置父域共享 Domain。保留 authentik 的真实 email_verified 状态，不按邮箱关联。Console 的实际 SSO/管理员/退出与旧账户清理见页首认证状态。
 
 发布前保留源配置包、active 镜像标签与运行记录。构建 `docker compose -p openstock build market-adapter openstock`，更新 `docker compose -p openstock up -d --no-deps --wait --wait-timeout 120 market-adapter openstock`，不重建 MongoDB。
 
 回滚材料：`/home/ubuntu/openstock-backups/20261012T111759Z/config-source.tar.gz` 与 `images.txt`；镜像 `openstock-openstock:rollback-20261012T111759Z`、`openstock-market-adapter:rollback-20261012T111759Z`。适配器另有 `rollback-20261012T112923Z`。Mongo root 密码已在数据库内旋转并验证，新运行 `.env` 同步为随机凭据；旧容器初始化环境值不用于运行认证。回滚时恢复源码/Compose，但必须保留当前 `.env` 的 MONGODB_URI 和 MONGODB_ROOT_PASSWORD，不恢复旧密码；再将指定回滚镜像 tag 到当前应用名，以 `up --no-deps --wait` 恢复两个应用；数据库卷不随回滚替换。
 
-active 镜像身份以 `docker inspect` 的 `.Image` 为准：
+2026-10-22 发布时的镜像身份如下；当前运行身份见页首，以 `docker inspect` 的 `.Image` 为准：
 - Web：`sha256:596b473381f072fbf7db477b4544fe6f25ee163a26a42fd93ec976915578559a`。
 - Adapter：`sha256:21bfa311ba3f185666b5bf6baefad7f707f29fdb565df6ba226dbad7497dd733`。
 - MongoDB：`sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b`，正式卷 `openstock_mongo-data`。
@@ -102,8 +125,8 @@ active 镜像身份以 `docker inspect` 的 `.Image` 为准：
 
 ## 灾备
 
-源代码同步到私有 GitHub，不包含 .env、生产凭据和数据库，不能当完整灾备。服务器保留源码配置回滚包和镜像标签，尚无数据库异地备份或恢复演练。Mongo 数据灾备应使用 `mongodump --archive` 的一致性导出，不能复制运行中的 `/data/db`；备份要包含数据库导出、`.env` 和 Compose 定义，凭据归档须私有且加密。当前配置包属于同机回滚点，不等于异地灾备。
-镜像清理只做 dry-run 盘点；本任务没有 prune Docker 资源或删除旧镜像。Dockerfile 中 `npm prune --omit=dev` 只移除镜像运行文件树的开发依赖，不清理 Docker 卷或缓存。未来清理保留 active 和最多三份可用回滚集，禁止清理正式卷。
+源代码同步到私有 GitHub，不包含 .env、生产凭据和数据库，不能当完整灾备。服务器保留源码配置回滚包和镜像标签，当前私有异机数据库副本见本页当前合同；尚未执行完整启动恢复演练。Mongo 数据灾备应使用 `mongodump --archive` 的一致性导出，不能复制运行中的 `/data/db`；备份要包含数据库导出、`.env` 和 Compose 定义，凭据归档须私有且加密。当前配置包属于同机回滚点，不等于异地灾备。
+镜像清理按发布保留合同执行 seal、复核和 apply；当前保留集合见页首，不执行 Docker prune。Dockerfile 中 `npm prune --omit=dev` 只移除镜像运行文件树的开发依赖，不清理 Docker 卷或缓存。未来清理保留 active 和最多三份可用回滚集，禁止清理正式卷。
 
 ## Durable Incident Patterns
 
@@ -125,17 +148,17 @@ active 镜像身份以 `docker inspect` 的 `.Image` 为准：
 
 ## 后续功能授权与边界
 
-用户要求个人设置可自行绑定币安账户，资产按登录用户隔离；默认只读，不实现下单、划转和提现。Authentik 为唯一登录入口，管理员从已验证 ID Token claim/group 映射，移除本地密码、注册和其他登录。SSO 与管理员验收成功后，备份并定向清理旧 OpenStock 身份，禁止删卷或其他服务用户。
+用户要求个人设置可自行绑定币安账户，资产按登录用户隔离；默认只读，不实现下单、划转和提现。Authentik 为唯一登录入口，管理员从已验证 ID Token claim/group 映射，移除本地密码、注册和其他登录。用户于 2026-10-23 明确要求删除旧身份并仅用新的 Authentik 登录；已备份、dry-run、按固定 ID 清理，禁止删卷或其他服务用户。
 本地分支已实现 OIDC 验证、issuer+subject 身份、禁止邮箱隐式关联、基于已验证 ID Token group claim 的管理员映射和 token-exp 授权期限；认证端点在缺少 issuer/discovery/client 配置时关闭。币安凭据在服务端 AES-256-GCM 加密，密钥与 Mongo 分开；余额读取按当前 session userId 查询并 no-store；未知或可写 API 权限拒绝，不提供交易/划转/提现。
 应用主要可控界面已有简体中文/英文 cookie 偏好；TradingView 支持 locale 的 widgets 跟随语言。赞助/广告内容与不活跃用户营销触达任务已移除，LICENSE、版权和必要署名保留。
-代码通过静态和单元测试不代表真实 OIDC/私人 Binance 已验收。Authentik 应用与加密主密钥已配置并发布，但首次真实 SSO/角色/退出、真实用户 Binance key 尚未完成。旧账号占用相同 email 时不允许隐式关联，须在迁移时单独处理；未验收前不清理旧用户。
+真实 Console SSO/管理员/退出及旧身份清理以页首认证状态为准；真实用户 Binance key 尚未联调。邮箱隐式关联保持关闭。
 当前发布与保护证据由“当前 SSO / Console 发布”章节维护；不把原生 ESM 资源/授权入口可用误称全链路成功。没有修改 Tunnel/DNS 或其他业务服务。
 
 
 用户授权在现有 OCI 上以 Docker 部署，并配置 US Finnhub / HK 免费行情 / A 股 AKShare + BaoStock 方案。用户明确指定公开域名 `stock.kreeper.cc`。保留上游 UI、独立 Compose 和内部 loopback origin 是本任务实现选择。
 
 待确认：Finnhub API Key。邮件/定时价格提醒依赖 SMTP/Inngest，尚未配置；A/HK 价格提醒仍由上游功能范围限制，未扩展。
-公开入口启用前完成依赖修复；本地及实际运行镜像 `npm audit --omit=dev` 均为 0 个 advisory。完整开发依赖审计仍有 6 个 high 聚合项，属于 ESLint/brace pattern 构建工具链；生产镜像已移除 dev 文件树。0 advisory 仅指本次 npm 已知漏洞扫描，不能推断未来或所有安全问题。
+2026-10-12 公开入口启用前完成依赖修复，当时本地及运行镜像 `npm audit --omit=dev` 均为 0 个 advisory；当前审计结果见页首。完整开发依赖审计仍有 6 个 high 聚合项，属于 ESLint/brace pattern 构建工具链；生产镜像已移除 dev 文件树。0 advisory 仅指本次 npm 已知漏洞扫描，不能推断未来或所有安全问题。
 
 # 代码知识入口
 

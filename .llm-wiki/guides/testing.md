@@ -21,3 +21,5 @@ Python unittest 在 market-adapter 依赖环境运行 `python -m unittest -v tes
 - [页面](../modules/ui-watchlist.md)
 
 CI 定义 .github/workflows/ci.yml，Node 22 / Python 3.11；push 触发分支为 `main`、`codex/**` 和用户指定的 `openstock-kreeper`，不使用生产密钥、不自动部署。组合验证 npm run verify，覆盖单测、类型、前端定位及文档。
+
+`__tests__/authentik-login.test.ts` 通过临时 OIDC discovery/JWKS、RSA 签名 ID token、memory adapter 与真实 Better Auth handler 回调，验证新管理员创建、再次登录的降级/升级以及客户端 role/exp 修改被拒绝；不依赖生产数据库或真实用户凭据。
