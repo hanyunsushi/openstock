@@ -33,6 +33,10 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py openstock --apply
 
 恢复前验证manifest和artifact可用性、保护当前状态、在隔离环境演练。恢复数据库/内容是独立数据回退，普通代码回滚不隐式执行全库覆盖。配置/密钥与外部依赖按项目表同步恢复；同机材料不等于异地灾备。
 
+# 精确清理工具
+
+共享执行器为[OCI保留校验工具](/Users/hinaw/console-kreeper/scripts/oci-retention.py)，服务器入口`/usr/local/lib/kreeper-oci-operations/retention.py`。清单必须显式列出删除路径/镜像、保留版本、有效恢复点和健康路由。先运行`sudo python3 /usr/local/lib/kreeper-oci-operations/retention.py /绝对路径/plan.json --seal`生成只读回执，复核后以同一清单加`--apply`；任何容器身份、挂载、服务PID或候选元数据漂移均拒绝。工具不扫描项目根决定删除对象，不删卷，不重启服务。历史材料不足时允许少于三个回滚。
+
 # 发布和清理
 
 读取agent.md和Git状态→审核所有待发布源码/生成物→必要测试/类型/构建→提交推送到项目现有发布分支（无远端不擅自公开私有数据项目）→版本/数据恢复点→限定项目切换→健康、路由、digest/版本、挂载和数据哈希验证→精确清理→权威/Wiki同步及Git收尾。文档-only提交不触发无意义应用重建。
@@ -43,3 +47,7 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py openstock --apply
 
 - [项目权威](../../agent.md)
 - [Wiki索引](../_index.md)
+
+# 本轮验收
+
+本轮源码检查点`303cf43`；本轮业务后端仅改文档，不重建web/adapter/Mongo；Console MFE按干净提交重建。/sign-in为实际web健康入口，/api/health不存在，不将错误探测路径视为故障。 web/adapter各保留当前及三个历史tag，按一套发布核对；历史恢复未完整演练，tag数量不等于三次数据库恢复验收。Mongo当前实际凭据和数据保持，旧初始化密码不能覆盖当前配置。 具体活动digest、恢复清单、私有副本及未验范围归[项目权威](../../agent.md)。共享OCI结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。
