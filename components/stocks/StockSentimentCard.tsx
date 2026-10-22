@@ -1,4 +1,5 @@
 import type { StockSentimentInsights } from '@/lib/actions/adanos.helpers';
+import { useLocale } from '@/components/LocaleProvider';
 import { cn } from '@/lib/utils';
 
 interface StockSentimentCardProps {
@@ -10,8 +11,8 @@ function formatScore(value: number | null, suffix: string): string {
     return `${value.toFixed(1)}${suffix}`;
 }
 
-function formatCompactNumber(value: number): string {
-    return new Intl.NumberFormat('en-US', {
+function formatCompactNumber(value: number, locale: string): string {
+    return new Intl.NumberFormat(locale, {
         notation: 'compact',
         maximumFractionDigits: 1,
     }).format(value);
@@ -31,14 +32,15 @@ function getAlignmentClass(alignment: string): string {
 }
 
 export default function StockSentimentCard({ insight }: StockSentimentCardProps) {
+    const { locale, t } = useLocale();
     if (!insight) {
         return null;
     }
 
     const summary = [
-        { label: 'Avg. buzz', value: formatScore(insight.averageBuzz, '/100') },
-        { label: 'Bullish avg', value: formatScore(insight.bullishAverage, '%') },
-        { label: 'Coverage', value: `${insight.availableSources}/4 sources` },
+        { label: t('Avg. buzz'), value: formatScore(insight.averageBuzz, '/100') },
+        { label: t('Bullish avg'), value: formatScore(insight.bullishAverage, '%') },
+        { label: t('Coverage'), value: `${insight.availableSources}/4 ${t('sources')}` },
     ];
 
     return (
@@ -52,7 +54,7 @@ export default function StockSentimentCard({ insight }: StockSentimentCardProps)
                 ))}
             </div>
             <p className="border-t border-line px-3 py-2.5 text-[12.5px] text-faint">
-                Source alignment: <span className={cn('font-semibold', getAlignmentClass(insight.sourceAlignment))}>{insight.sourceAlignment}</span>
+                {t('Source alignment:')} <span className={cn('font-semibold', getAlignmentClass(insight.sourceAlignment))}>{t(insight.sourceAlignment)}</span>
             </p>
 
             <ul className="row-list border-t border-line">
@@ -61,15 +63,15 @@ export default function StockSentimentCard({ insight }: StockSentimentCardProps)
                         <div className="min-w-0">
                             <p className="truncate font-semibold text-foreground">{source.label}</p>
                             <p className="num truncate text-[12px] text-faint">
-                                {formatCompactNumber(source.metricValue)} {source.metricLabel.toLowerCase()}
+                                {formatCompactNumber(source.metricValue, locale === 'zh-CN' ? 'zh-CN' : 'en-US')} {t(source.metricLabel.toLowerCase())}
                             </p>
                         </div>
                         <div className="num text-right text-[12.5px]">
                             <p className="font-semibold text-foreground">{formatScore(source.buzzScore, '')}</p>
-                            <p className="text-faint">buzz</p>
+                            <p className="text-faint">{t('buzz')}</p>
                         </div>
                         <span className={cn('pill w-[74px] justify-center capitalize', TREND_CLASS[source.trend ?? ''])}>
-                            {source.bullishPct !== null ? `${source.bullishPct.toFixed(0)}% bull` : (source.trend ?? 'No trend')}
+                            {source.bullishPct !== null ? `${source.bullishPct.toFixed(0)}% ${t('bull')}` : t(source.trend ?? 'No trend')}
                         </span>
                     </li>
                 ))}

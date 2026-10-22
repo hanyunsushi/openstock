@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { cookies } from 'next/headers';
+import { LOCALE_COOKIE, type Locale } from '@/lib/i18n';
+import { LocaleProvider } from '@/components/LocaleProvider';
+import { Analytics } from '@vercel/analytics/next';
 import {Toaster} from "@/components/ui/sonner";
-import OntoLaunchCard from "@/components/OntoLaunchCard";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -21,19 +23,23 @@ export const metadata: Metadata = {
   description: "OpenStock is an open-source alternative to expensive market platforms. Track real-time prices, set personalized alerts, and explore detailed company insights — built openly, for everyone, forever free.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
                                        children,
                                    }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const localeCookie = (await cookies()).get(LOCALE_COOKIE)?.value;
+    const locale: Locale = localeCookie === 'zh-CN' ? 'zh-CN' : 'en';
+
     return (
-        <html lang="en" className="dark">
+        <html lang={locale} className="dark">
             <body
                 className={`${jakarta.variable} ${plexMono.variable} font-sans antialiased`}
             >
-                {children}
-                <Toaster/>
-                <OntoLaunchCard />
+                <LocaleProvider initialLocale={locale}>
+                    {children}
+                    <Toaster />
+                </LocaleProvider>
                 <Analytics />
             </body>
         </html>

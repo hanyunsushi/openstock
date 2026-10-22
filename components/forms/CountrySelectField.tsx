@@ -21,6 +21,7 @@ import { Label } from '@/components/ui/label';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import countryList from 'react-select-country-list';
+import { useLocale } from '@/components/LocaleProvider';
 
 const COUNTRY_LABEL_OVERRIDES: Record<string, string> = {
     TW: 'Taiwan',
@@ -42,11 +43,17 @@ type CountrySelectProps = {
 const CountrySelect = ({
                            value,
                            onChange,
+                           locale,
+                           t,
                        }: {
     value: string;
     onChange: (value: string) => void;
+    locale: string;
+    t: (source: string) => string;
 }) => {
     const [open, setOpen] = useState(false);
+    const displayNames = new Intl.DisplayNames([locale], { type: 'region' });
+    const countryName = (code: string, fallback: string) => locale === 'zh-CN' ? displayNames.of(code) ?? fallback : fallback;
 
     // Helper function to get flag emoji
     const getFlagEmoji = (countryCode: string) => {
@@ -69,10 +76,10 @@ const CountrySelect = ({
                     {value ? (
                         <span className='flex items-center gap-2'>
               <span>{getFlagEmoji(value)}</span>
-              <span>{COUNTRY_OPTIONS.find((c) => c.value === value)?.label}</span>
+              <span>{countryName(value, COUNTRY_OPTIONS.find((c) => c.value === value)?.label ?? value)}</span>
             </span>
                     ) : (
-                        'Select your country...'
+                        t('Select your country...')
                     )}
                     <ChevronsUpDown className='ml-2 h-4 w-4 shrink-0 opacity-50' />
                 </Button>
@@ -83,18 +90,18 @@ const CountrySelect = ({
             >
                 <Command className='bg-gray-800 border-gray-600'>
                     <CommandInput
-                        placeholder='Search countries...'
+                        placeholder={t('Search countries...')}
                         className='country-select-input'
                     />
                     <CommandEmpty className='country-select-empty'>
-                        No country found.
+                        {t('No country found.')}
                     </CommandEmpty>
                     <CommandList className='max-h-60 bg-gray-800 scrollbar-hide-default'>
                         <CommandGroup className='bg-gray-800'>
                             {COUNTRY_OPTIONS.map((country) => (
                                 <CommandItem
                                     key={country.value}
-                                    value={`${country.label} ${country.value}`}
+                                    value={`${country.value} ${countryName(country.value, country.label)}`}
                                     onSelect={() => {
                                         onChange(country.value);
                                         setOpen(false);
@@ -109,7 +116,7 @@ const CountrySelect = ({
                                     />
                                     <span className='flex items-center gap-2'>
                     <span>{getFlagEmoji(country.value)}</span>
-                    <span>{country.label}</span>
+                    <span>{countryName(country.value, country.label)}</span>
                   </span>
                                 </CommandItem>
                             ))}
@@ -128,24 +135,25 @@ export const CountrySelectField = ({
                                        error,
                                        required = false,
                                    }: CountrySelectProps) => {
+    const { locale, t } = useLocale();
     return (
         <div className='space-y-2'>
             <Label htmlFor={name} className='form-label'>
-                {label}
+                {t(label)}
             </Label>
             <Controller
                 name={name}
                 control={control}
                 rules={{
-                    required: required ? `Please select ${label.toLowerCase()}` : false,
+                    required: required ? t(`Please select ${label.toLowerCase()}`) : false,
                 }}
                 render={({ field }) => (
-                    <CountrySelect value={field.value} onChange={field.onChange} />
+                    <CountrySelect value={field.value} onChange={field.onChange} locale={locale} t={t} />
                 )}
             />
             {error && <p className='text-[13px] text-down'>{error.message}</p>}
             <p className='text-[12.5px] text-faint'>
-                Helps us show market data and news relevant to you.
+                {t('Helps us show market data and news relevant to you.')}
             </p>
         </div>
     );

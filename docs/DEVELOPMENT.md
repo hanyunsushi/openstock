@@ -4,7 +4,7 @@
 
 - 本地源码：/Users/hinaw/openstock；Node 22，见 .nvmrc。
 - 自有私有仓库 origin：https://github.com/hanyunsushi/openstock 。官方保留为 upstream，保留 Git 历史、LICENSE 与必要署名。
-- main 为验证基线；功能在 codex/ 前缀分支开发，经测试和审查后合并。Git push 不自动部署。
+- main 为验证基线；本项目用户指定功能分支 `openstock-kreeper`，经测试和审查后合并。CI push 触发覆盖 `main`、`codex/**` 和 `openstock-kreeper`；Git push 不自动部署。
 - [项目规则](../AGENTS.md) 要求读取本地 agent.md；clone 没有本机软链接时使用[权威只读快照](project-context.md)。
 - 修改 Obsidian canonical 后运行 npm run docs:sync 和 npm run docs:check，不把导出当第二个可编辑 owner。
 
@@ -39,4 +39,4 @@ ESLint 针对变更文件执行；完整上游 ESLint 债务不在本次初始�
 
 ## 生产边界
 
-OCI 仍在 /home/ubuntu/openstock，Compose 项目 openstock。本次不部署、不修改 Authentik、不清理生产账户。生产凭据、镜像、卷和回滚以[权威文档](project-context.md)及实时证据为准。后续工作见[开发计划](ROADMAP.md)。
+OCI 位于 /home/ubuntu/openstock，Compose 项目 openstock。Console 使用独立 ESM 构建 `npm run build:microfrontend`；测试 fixture 使用 `scripts/verify-microfrontend.mjs`，真实公网 OIDC 入口可执行 `node scripts/verify-oidc-entry.mjs`（仅验证授权启动与无效码拒绝，不完成真实登录）。生产凭据、镜像、卷、Authentik、Console 发布与回滚以[权威文档](project-context.md)及实时证据为准。后续验收见[开发计划](ROADMAP.md)。

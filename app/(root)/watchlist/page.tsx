@@ -1,15 +1,11 @@
 import { Suspense } from 'react';
-import { Plus } from 'lucide-react';
+import WatchlistView from '@/components/views/WatchlistView';
+import WatchlistTable from '@/components/watchlist/WatchlistTable';
+import NewsList from '@/components/watchlist/NewsList';
 import { getUserWatchlist } from '@/lib/actions/watchlist.actions';
 import { getUserAlerts } from '@/lib/actions/alert.actions';
-import { alertsEnabled } from '@/lib/market-data';
 import { getNews, getWatchlistData } from '@/lib/actions/finnhub.actions';
-import WatchlistTable from '@/components/watchlist/WatchlistTable';
-import AlertsPanel from '@/components/watchlist/AlertsPanel';
-import NewsList from '@/components/watchlist/NewsList';
-import Panel from '@/components/Panel';
-import DataFreshness from '@/components/DataFreshness';
-import { SearchButton } from '@/components/SearchCommand';
+import { getLocale } from '@/lib/locale.server';
 
 const RowsSkeleton = ({ rows = 4 }: { rows?: number }) => (
     <div className="row-list" aria-busy="true">
@@ -27,46 +23,13 @@ async function Symbols({ symbols }: { symbols: string[] }) {
     return <WatchlistTable initialRows={await getWatchlistData(symbols)} />;
 }
 
-async function News({ symbols }: { symbols: string[] }) {
-    return <NewsList news={await getNews(symbols).catch(() => [] as MarketNewsArticle[])} />;
+async function News({ symbols, locale }: { symbols: string[]; locale: import('@/lib/i18n').Locale }) {
+    return <NewsList news={await getNews(symbols).catch(() => [] as MarketNewsArticle[])} locale={locale} />;
 }
 
-// DB reads render first; everything from Finnhub streams in behind skeletons.
 export default async function WatchlistPage() {
+    const locale = await getLocale();
     const [items, alerts] = await Promise.all([getUserWatchlist(), getUserAlerts()]);
-    const symbols: string[] = items.map((item: { symbol: string }) => item.symbol);
-    const activeAlerts = alerts.filter((a: { triggered?: boolean }) => !a.triggered).length;
-
-    return (
-        <>
-            <header className="page-head">
-                <div>
-                    <h1 className="page-title">Watchlist</h1>
-                    <p className="page-sub num flex flex-wrap items-center gap-x-2">
-                        {symbols.length} {symbols.length === 1 ? 'symbol' : 'symbols'} <span aria-hidden>·</span> <DataFreshness />
-                    </p>
-                </div>
-                <SearchButton className="btn btn-primary"><Plus /> Add symbol</SearchButton>
-            </header>
-
-            <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(300px,360px)]">
-                <div className="flex min-w-0 flex-col gap-3">
-                    <Panel title="Symbols" sub="Click a row for charts, technicals and financials">
-                        <Suspense fallback={<RowsSkeleton rows={Math.max(1, Math.min(symbols.length, 6))} />}>
-                            <Symbols symbols={symbols} />
-                        </Suspense>
-                    </Panel>
-                    <Panel title="News" sub={symbols.length ? 'Latest stories for the symbols you watch' : 'General market news'}>
-                        <Suspense fallback={<RowsSkeleton />}>
-                            <News symbols={symbols} />
-                        </Suspense>
-                    </Panel>
-                </div>
-
-                <Panel title="Alerts" sub={alertsEnabled ? `${activeAlerts} active · checked every 5 minutes` : 'An OpenStock Cloud feature'} className="self-start">
-                    <AlertsPanel alerts={alerts} />
-                </Panel>
-            </div>
-        </>
-    );
+    const symbols: string[] = items.map((item: {symbol:string}) => item.symbol);
+    return <WatchlistView symbols={symbols} alerts={alerts} symbolsContent={<Suspense fallback={<RowsSkeleton />}><Symbols symbols={symbols} /></Suspense>} newsContent={<Suspense fallback={<RowsSkeleton />}><News symbols={symbols} locale={locale} /></Suspense>} />;
 }

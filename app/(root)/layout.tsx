@@ -1,7 +1,6 @@
 import { getSession } from "@/lib/better-auth/auth";
 import { redirect } from "next/navigation";
 import AppShell from "@/components/shell/AppShell";
-import DonatePopup from "@/components/DonatePopup";
 import { searchStocks } from "@/lib/actions/finnhub.actions";
 import { getUserWatchlist } from "@/lib/actions/watchlist.actions";
 
@@ -10,10 +9,11 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
 
     if (!session?.user) redirect('/sign-in');
 
-    const user = {
+    const user: User = {
         id: session.user.id,
         name: session.user.name,
         email: session.user.email,
+        role: session.user.role === 'admin' ? 'admin' : 'user',
     }
 
     const [initialStocks, watchlist] = await Promise.all([
@@ -30,7 +30,6 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
             >
                 {children}
             </AppShell>
-            <DonatePopup />
         </>
     )
 }

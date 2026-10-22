@@ -108,8 +108,8 @@ export const getChangeColorClass = (changePercent?: number) => {
     return changePercent > 0 ? 'text-green-500' : 'text-red-500';
 };
 
-export const formatPrice = (price: number, currency = 'USD') => {
-    return new Intl.NumberFormat('en-US', {
+export const formatPrice = (price: number, currency = 'USD', locale = 'en-US') => {
+    return new Intl.NumberFormat(locale, {
         style: 'currency',
         currency,
         minimumFractionDigits: 2,
@@ -119,7 +119,7 @@ export const formatPrice = (price: number, currency = 'USD') => {
 // Alias for consistency
 export const formatCurrency = formatPrice;
 
-export function formatNumber(num?: number | null): string {
+export function formatNumber(num?: number | null, locale = 'en-US'): string {
     // Guard against missing/invalid market caps (Finnhub omits this field for many
     // symbols, e.g. ETFs). Without this, `num * 1e6` yields NaN and renders "NaN".
     if (num === undefined || num === null || !Number.isFinite(num)) return 'N/A';
@@ -129,11 +129,13 @@ export function formatNumber(num?: number | null): string {
     // If we assume typical market cap input IS millions:
     const value = num * 1000000;
 
-    if (value >= 1e12) return (value / 1e12).toFixed(2) + 'T';
-    if (value >= 1e9) return (value / 1e9).toFixed(2) + 'B';
-    if (value >= 1e6) return (value / 1e6).toFixed(2) + 'M';
-    if (value >= 1e3) return (value / 1e3).toFixed(2) + 'K';
-    return value.toString();
+    const compact = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+    const fixed = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (value >= 1e12) return fixed.format(value / 1e12) + (locale === 'zh-CN' ? ' 万亿' : 'T');
+    if (value >= 1e9) return fixed.format(value / 1e9) + (locale === 'zh-CN' ? ' 十亿' : 'B');
+    if (value >= 1e6) return fixed.format(value / 1e6) + (locale === 'zh-CN' ? ' 百万' : 'M');
+    if (value >= 1e3) return fixed.format(value / 1e3) + (locale === 'zh-CN' ? ' 千' : 'K');
+    return compact.format(value);
 }
 
 export const formatDateToday = new Date().toLocaleDateString('en-US', {

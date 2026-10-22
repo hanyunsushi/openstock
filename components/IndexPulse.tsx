@@ -8,7 +8,7 @@ const SINGLE_QUOTE = 'https://s3.tradingview.com/external-embedding/embed-widget
 
 // Four headline tiles for a market. Markets Finnhub can price get native tiles from our shared quote cache;
 // the rest use TradingView's quote tile, which is free for those exchanges.
-export default async function IndexPulse({ market = getMarket('us') }: { market?: Market }) {
+export default async function IndexPulse({ market = getMarket('us'), locale = 'en' }: { market?: Market; locale?: string }) {
     const native = market.pulse.flatMap((p) => (p.finnhub ? [p.finnhub] : []));
     const quotes = native.length ? await getLiveQuotes(native) : {};
 
@@ -18,7 +18,7 @@ export default async function IndexPulse({ market = getMarket('us') }: { market?
                 if (!tile.finnhub) {
                     return (
                         <div key={tile.symbol} className="bento-tile p-1.5">
-                            <TradingViewWidget scriptUrl={SINGLE_QUOTE} config={singleQuoteConfig(tile.symbol)} height={112} />
+                                <TradingViewWidget scriptUrl={SINGLE_QUOTE} config={singleQuoteConfig(tile.symbol, locale)} height={112} />
                         </div>
                     );
                 }

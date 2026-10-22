@@ -3,7 +3,7 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-10-21
+updated: 2026-10-22
 ---
 
 # 目标与边界
@@ -16,7 +16,7 @@ OpenStock 在已有 OCI 主机以 Docker Compose 运行，为个人股票研究�
 
 - 项目根目录与源码：`/Users/hinaw/openstock`。
 - 临时文件：/Users/hinaw/openstock/work/（忽略提交）；本聊天交付：/Users/hinaw/Documents/Codex/2026-10-12/o-p/outputs/。
-- Git：origin=https://github.com/hanyunsushi/openstock.git（私有）；upstream=https://github.com/Open-Dev-Society/OpenStock.git。main 保存验证基线，功能在 codex/ 分支开发；验证审查后合并，push 不等于 OCI 发布。原上游基准 d890d910c8746d9794b39520199c6ed6735d2d1e；已补全 178 个上游 commits，仓库不是浅克隆。
+- Git：origin=https://github.com/hanyunsushi/openstock.git（私有）；upstream=https://github.com/Open-Dev-Society/OpenStock.git。main 保存验证基线；用户明确指定功能分支 `openstock-kreeper`，覆盖默认 codex/ 前缀规则。验证审查后合并，push 不等于 OCI 发布。原上游基准 d890d910c8746d9794b39520199c6ed6735d2d1e；已补全 178 个上游 commits，仓库不是浅克隆。SHA 相同且无 PR 的旧远端功能分支 `codex/authentik-binance-i18n` 已删除；main、openstock-kreeper 与 upstream 保留。
 - OCI 使用源码包同步，没有 `.git`。本机 `.env` 仅用于构建检查；服务器 `.env` 是运行凭据来源，不从本机覆盖。
 - agent.md 是指向本文件的本机软链接，不提交；docs/project-context.md 是可提交只读导出，供 clone/CI 使用。更新源后运行 npm run docs:sync；本文件仍是 canonical owner。
 - CodeGraph 已初始化并索引 119 个源文件。当前宿主 Node 26 不受 CodeGraph 0.8.0 支持；以 `npx --yes --package=node@22 node /Users/hinaw/.npm-global/bin/codegraph status` 调用 Node 22。当前会话无 CodeGraph MCP，因此 CLI 是结构查询入口。
@@ -25,9 +25,15 @@ OpenStock 在已有 OCI 主机以 Docker Compose 运行，为个人股票研究�
 
 源码迁至 /Users/hinaw/openstock，181 个非生成文件的内容/软链接清单和 Git 状态迁移前后相同；Git 历史、依赖和本机配置整体保留。私有迁移备份位于 /Users/hinaw/Documents/Codex/2026-10-12/o-p/work/openstock-bootstrap-20261021T150019/，含 Git bundle、未提交补丁和源码配置归档，权限受限，不入 Git。
 本地开发与 OCI 生产分离；本次仅迁移和初始化，不发布、不修改 DNS/Tunnel、不清理生产账号。
-自有 main 基线 4f8615b3e9ef921d8a8e2c9e6a0b7700edea4b9e 已推送；开发分支 codex/authentik-binance-i18n，功能计划见 docs/ROADMAP.md。本地单测/构建、脚本 ESLint 与 Gitleaks 全历史/提交快照扫描通过；GitHub CI 状态以实际 run 为准。后续功能与验收归 docs/ROADMAP.md，不从初始化推断已上线。
+自有 main 基线 4f8615b3e9ef921d8a8e2c9e6a0b7700edea4b9e 已推送；当前开发分支 `openstock-kreeper`，功能计划见 docs/ROADMAP.md。CI push 触发覆盖 `main`、`codex/**` 与 `openstock-kreeper`，不自动部署；GitHub CI 状态以实际 run 为准。初始化的本地单测/构建、脚本 ESLint 与 Gitleaks 全历史/提交快照扫描通过；初始化与后续发布事实分开记录。
 Node 版本见 .nvmrc（22）；组合验证 npm run verify，覆盖单测、类型、前端索引和文档检查。CI 另做无生产密钥构建和 Python 专项测试，不自动发布。开发入口见 docs/DEVELOPMENT.md。
 2026-10-21 迁移基线验证：Node 22.23.3 下 103 项 JS 测试通过/4 项跳过，TypeScript、前端索引、生产构建和 diff check 通过；Python 3.11.15 下 7 项 Adapter 测试通过。文档 16 页/48 个内部链接通过。前端索引仍有 85 个既有缺口；本次未修改应用交互，不把旧缺口归为已修复。CI YAML 两个 job 语法通过，actions 固定经 GitHub 核实的 SHA；远端 CI 结果以实际 run 为准。
+
+## Authentik、Binance 与中文化实施状态（2026-10-22）
+
+本地功能分支已加入 Authentik OIDC 唯一登录骨架、ID Token 验证后的 issuer/subject 身份、ID Token group claim 管理员映射、旧密码/注册/社交登录关闭、个人 Binance 只读现货绑定与资产展示、中英文偏好，以及赞助/推广移除。Binance API key/secret 以 AES-256-GCM 加密保存，主密钥 BINANCE_CREDENTIALS_ENCRYPTION_KEY 与 Mongo 数据分开；私有资产查询按当前 session userId 限定，并返回 no-store。未知或可写 Binance 权限默认拒绝，不提供交易/划转/提现。
+代码已更新 OCI，Console 原生 ESM 入口已启用；Authentik 独立应用、精确双回调与管理员 group 映射已配置，Binance 加密主密钥已在服务器生成。未提供真实 Binance 用户 API key，未验收私人持仓。两个公网 OAuth 入口的授权启动、S256 PKCE、nonce、host-only Secure/HttpOnly Cookie 与无效码拒绝已通过，不能视为真实用户登录/管理员验收。
+真实 Chrome 登录尝试在授权后超过一分钟才兑换，返回 invalid_code；同时 Mac 锁屏且浏览器检查超时。独立 HTTP 检查两个入口总耗时约 1.8/2.6 秒，discovery 约 0.65 秒，不能仅据此断定延迟根因或声称 SSO 成功。后续须解锁浏览器重新完成首次登录、角色和退出。旧账号保留，SSO/管理员与隔离验收后才执行 inventory、备份、dry-run 和定向清理。本次未更改 Tunnel/DNS、未删身份、未动 Mongo 卷。
 
 # 开发与验证
 
@@ -40,8 +46,8 @@ Node 版本见 .nvmrc（22）；组合验证 npm run verify，覆盖单测、类
 ## 前端设计与 Locator
 
 保持 OpenStock 既有 Next.js / Tailwind 视觉，不引入其他项目主题。
-`node scripts/index-frontend.mjs` 生成 `.frontend-index/` 的路由、组件、locator 和缺口索引；当前 67 个 TSX 文件、2 个新增稳定 locator、85 个既有交互缺口。变更控件守门覆盖 `PulseTile` 和 `StockHeader`，未全量改造旧界面。
-本任务采用认证 HTTP 页面内容验证，没有浏览器布局、TradingView iframe 或截图证明。
+`node scripts/index-frontend.mjs` 生成 `.frontend-index/` 的路由、组件、locator 和缺口索引；当前 76 个 TSX 文件、67 个 locator、4 个既有交互缺口。仍非完整浏览器行为覆盖。
+微前端合成 fixture 在 1440/390/360px 的六条路由通过 18 组布局，检查共享页面、中文切换、CSS/portal、退出和卸载，0 pageerror；已视觉查看窄屏中文个人设置。该证据不是生产登录、真实 Binance 或 TradingView 外部内容验收。
 
 # 部署与运行
 
@@ -57,22 +63,39 @@ Node 版本见 .nvmrc（22）；组合验证 npm run verify，覆盖单测、类
 
 ## 发布、健康检查与回滚
 
+### 当前 SSO / Console 发布（2026-10-22）
+
+应用入口 `https://stock.kreeper.cc`；Console 入口 `https://console.kreeper.cc/openstock/dashboard`。Console 当前激活 `console-20261022-openstock-a`，previous 为 `console-20261021-authentik-d`；激活前核对 current 未变化。版本包安装到 `/srv/kreeper-console/releases/`，采用原子 symlink 激活；Kreeproxy、Kreepai、marketing、authentik 四个子应用产物逐字节复用 d 版本，Host 与 OpenStock 是构建时的 dirty-source 快照，后续本地并发修改不代表已发布。
+
+正式网关只增加 loopback `3010` upstream、`/api/openstock/` 路由及回调 query 日志抑制；保留其他路由。因 Nginx 为单文件 bind mount，校验实时原配置 SHA 后原 inode 写入，`nginx -t` 通过后只 reload `kreeper-console`。源配置备份 `/home/ubuntu/openstock-backups/gateway-before-openstock-20261022.conf`。版本 ESM/CSS 为 200/immutable，HTML 为 no-store，缺失版本资源为 404；匿名 bootstrap 为 200 且没有私有身份/菜单。
+
+发布前回滚集：`/home/ubuntu/openstock-backups/20261021T160958Z-sso-console/`，含源码配置、Mongo 一致性 archive、Authentik PostgreSQL dump、保护容器 inventory。镜像标签 `openstock-openstock:rollback-20261021T160958Z`、`openstock-market-adapter:rollback-20261021T160958Z`；旧源码树 `/home/ubuntu/openstock-backups/source-before-20261022`。备份在同机，权限受限，不等于异地灾备。
+
+仅构建/更新 `openstock`、`market-adapter`；三个 OpenStock 容器健康。对照发布前 inventory，其他 10 个受保护容器的 ID、镜像、启动时间、重启数与按目标路径排序后的 mounts 全部不变，Mongo 正式卷保留。磁盘发布后剩余约 15G/85% 使用率；没有 prune。健康检查用 `node:http` 指定配置 Host；Node fetch 的 Host 不能用于此严格 Host 检查，不能通过放宽 host 白名单解决。
+
+本地 JS 单测 131 通过/4 跳过、TypeScript、Next/MFE 构建、Adapter 7 项专项测试通过；Console 当前工作树 42 项测试和类型检查通过。构建验证与生产真实 SSO/私人账户验收边界分别记录。
+
+Authentik 应用 slug/client ID 为 `openstock`、Provider 9、confidential，issuer `https://oidc.kreeper.cc/application/o/openstock/`；严格登记独立站 `/api/auth/callback/authentik` 与 Console `/api/openstock/auth/callback/authentik`。openid/profile/email scope 的 profile mapping 包含实际管理员的 `authentik Admins` group。创建事务核对其他 Providers/Applications/Users/Groups 摘要未变化；独立 secret 只经服务器私有临时文件写入 `.env`，中转文件已删除。
+
+两个入口使用精确 Host、固定 baseURL/basePath 和独立 host-only Cookie；不设置父域共享 Domain。保留 authentik 的真实 email_verified 状态，不按邮箱关联。真实 SSO/角色/退出验收未完成，不能删除旧账户。
+
 发布前保留源配置包、active 镜像标签与运行记录。构建 `docker compose -p openstock build market-adapter openstock`，更新 `docker compose -p openstock up -d --no-deps --wait --wait-timeout 120 market-adapter openstock`，不重建 MongoDB。
 
 回滚材料：`/home/ubuntu/openstock-backups/20261012T111759Z/config-source.tar.gz` 与 `images.txt`；镜像 `openstock-openstock:rollback-20261012T111759Z`、`openstock-market-adapter:rollback-20261012T111759Z`。适配器另有 `rollback-20261012T112923Z`。Mongo root 密码已在数据库内旋转并验证，新运行 `.env` 同步为随机凭据；旧容器初始化环境值不用于运行认证。回滚时恢复源码/Compose，但必须保留当前 `.env` 的 MONGODB_URI 和 MONGODB_ROOT_PASSWORD，不恢复旧密码；再将指定回滚镜像 tag 到当前应用名，以 `up --no-deps --wait` 恢复两个应用；数据库卷不随回滚替换。
 
 active 镜像身份以 `docker inspect` 的 `.Image` 为准：
-- Web：`sha256:8804edde1ba4b62541be356fd6119263bb142d31d7c91058bfe07821f32f2b93`。
-- Adapter：`sha256:9c43560be73a73d19c78d9bf9cde3cb34205aa65f61ef33ff3c334ff6e013d89`。
+- Web：`sha256:596b473381f072fbf7db477b4544fe6f25ee163a26a42fd93ec976915578559a`。
+- Adapter：`sha256:21bfa311ba3f185666b5bf6baefad7f707f29fdb565df6ba226dbad7497dd733`。
 - MongoDB：`sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b`，正式卷 `openstock_mongo-data`。
 
 运行验证覆盖临时测试账号注册、带 cookie 的 A/HK dashboard、股票详情、Web `/api/quotes`、内部报价与中文搜索、A 股日线。公网域名另验证 TLS/SNI、静态资源、注册、退出再密码登录、升级前测试账号密码兼容、Secure/HttpOnly session Cookie、匿名行情 401；测试用户/账户/会话已定向清除。原 www/ai/oidc 公网入口回归均 200。
 报价样本在 2026-10-12 收盘后获取：贵州茅台 1288 CNY、平安银行 11.73 CNY、腾讯控股 425.8 HKD；这些仅是该次验证快照。
 当前运行数据源：A/HK 最新价由腾讯返回，A 股 AKShare 东方财富作为备用；BaoStock 在 OCI 的 TCP 10030 连接超时，日线自动转 AKShare 腾讯，四条历史记录通过验证；AKShare 东方财富为第三源。
+2026-10-22 发布后重新验证 A/HK 真实报价、腾讯中文搜索与 2026-10-15 至 2026-10-21 五条 A 股日线（akshare/tencent），Binance public BTCUSDT 为 200 且有价格。服务器仍无 Finnhub key，不能把 TradingView 美股组件可见当原生 US 报价可用；没有真实 Binance 用户 key，不能声称持仓已联调。
 
 ## 访问与凭据
 
-公开访问 [https://stock.kreeper.cc](https://stock.kreeper.cc)，可注册个人账号。内部 origin 仍为 `127.0.0.1:3010`，数据库/Adapter 未映射公网。现在认证使用 HTTPS secure cookie，HTTP SSH 转发只适用于内部页面/健康诊断，登录应通过公开 HTTPS Origin。
+公开访问 [https://stock.kreeper.cc](https://stock.kreeper.cc) 或 Console 股票入口，仅允许 Authentik 登录；本地注册/密码登录关闭。内部 origin 仍为 `127.0.0.1:3010`，数据库/Adapter 未映射公网。认证使用 host-only HTTPS secure cookie，HTTP SSH 转发只适用于内部页面/健康诊断，登录应通过公开 HTTPS Origin。
 真实 key、密码、cookie、JWT 不进入文档/Git。Mongo root 凭据必须与已初始化的库一致；修改 `MONGO_INITDB_ROOT_PASSWORD` 不会更改已有数据库用户密码，旋转需先一致性备份并执行数据库用户密码变更。
 
 # 灾备与错误模式
@@ -102,9 +125,11 @@ active 镜像身份以 `docker inspect` 的 `.Image` 为准：
 
 ## 后续功能授权与边界
 
-用户要求个人设置可自行绑定币安账户，资产按登录用户隔离；默认只读，不实现下单、划转和提现。Authentik 为唯一登录入口，管理员从受信 claims/group 映射，移除本地密码、注册和其他登录。SSO 与管理员验收成功后，备份并定向清理旧 OpenStock 身份，禁止删卷或其他服务用户。
-移除赞助/广告不移除 LICENSE、版权和必要来源署名。全应用中英文选项覆盖应用可控界面；外部 TradingView 仅控制受支持 locale，不宣称翻译不可控 iframe。
-待核实：Authentik issuer/discovery、client id/secret、回调地址、管理员 group/claim、币安账户范围和用户输入的读取密钥。不能猜角色映射或将所有 SSO 用户设为管理员。本阶段不实施功能。
+用户要求个人设置可自行绑定币安账户，资产按登录用户隔离；默认只读，不实现下单、划转和提现。Authentik 为唯一登录入口，管理员从已验证 ID Token claim/group 映射，移除本地密码、注册和其他登录。SSO 与管理员验收成功后，备份并定向清理旧 OpenStock 身份，禁止删卷或其他服务用户。
+本地分支已实现 OIDC 验证、issuer+subject 身份、禁止邮箱隐式关联、基于已验证 ID Token group claim 的管理员映射和 token-exp 授权期限；认证端点在缺少 issuer/discovery/client 配置时关闭。币安凭据在服务端 AES-256-GCM 加密，密钥与 Mongo 分开；余额读取按当前 session userId 查询并 no-store；未知或可写 API 权限拒绝，不提供交易/划转/提现。
+应用主要可控界面已有简体中文/英文 cookie 偏好；TradingView 支持 locale 的 widgets 跟随语言。赞助/广告内容与不活跃用户营销触达任务已移除，LICENSE、版权和必要署名保留。
+代码通过静态和单元测试不代表真实 OIDC/私人 Binance 已验收。Authentik 应用与加密主密钥已配置并发布，但首次真实 SSO/角色/退出、真实用户 Binance key 尚未完成。旧账号占用相同 email 时不允许隐式关联，须在迁移时单独处理；未验收前不清理旧用户。
+当前发布与保护证据由“当前 SSO / Console 发布”章节维护；不把原生 ESM 资源/授权入口可用误称全链路成功。没有修改 Tunnel/DNS 或其他业务服务。
 
 
 用户授权在现有 OCI 上以 Docker 部署，并配置 US Finnhub / HK 免费行情 / A 股 AKShare + BaoStock 方案。用户明确指定公开域名 `stock.kreeper.cc`。保留上游 UI、独立 Compose 和内部 loopback origin 是本任务实现选择。

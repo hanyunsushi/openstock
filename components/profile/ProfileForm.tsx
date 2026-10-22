@@ -8,9 +8,11 @@ import ChoiceChips from "@/components/forms/ChoiceChips";
 import { CountrySelectField } from "@/components/forms/CountrySelectField";
 import { INVESTMENT_GOALS, PREFERRED_INDUSTRIES, RISK_TOLERANCE_OPTIONS } from "@/lib/constants";
 import { updateProfile, type ProfileInput } from "@/lib/actions/profile.actions";
+import { useLocale } from '@/components/LocaleProvider';
 
 export default function ProfileForm({ initial }: { initial: ProfileInput }) {
     const router = useRouter();
+    const { t } = useLocale();
     const { register, control, handleSubmit, formState: { errors, isSubmitting, isDirty }, reset } = useForm<ProfileInput>({
         defaultValues: initial,
         mode: 'onBlur',
@@ -19,10 +21,10 @@ export default function ProfileForm({ initial }: { initial: ProfileInput }) {
     const onSubmit = async (values: ProfileInput) => {
         const result = await updateProfile(values);
         if (!result.success) {
-            toast.error('Couldn’t save', { description: result.error });
+            toast.error(t('Couldn’t save'), { description: t(result.error ?? 'Couldn’t save your profile.') });
             return;
         }
-        toast.success('Profile saved');
+        toast.success(t('Profile saved'));
         reset(values);
         router.refresh();
     };
@@ -31,21 +33,21 @@ export default function ProfileForm({ initial }: { initial: ProfileInput }) {
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5 p-4">
             <InputField
                 name="name"
-                label="Name"
-                placeholder="Your name"
+                label={t('Name')}
+                placeholder={t('Your name')}
                 register={register}
                 error={errors.name}
-                validation={{ required: 'Name is required', minLength: { value: 2, message: 'At least 2 characters' } }}
+                validation={{ required: t('Name is required'), minLength: { value: 2, message: t('At least 2 characters') } }}
             />
-            <CountrySelectField name="country" label="Country" control={control} error={errors.country} required />
-            <ChoiceChips name="investmentGoals" label="Investment goal" options={INVESTMENT_GOALS} control={control} />
-            <ChoiceChips name="riskTolerance" label="Risk tolerance" options={RISK_TOLERANCE_OPTIONS} control={control} />
-            <ChoiceChips name="preferredIndustry" label="Preferred industry" options={PREFERRED_INDUSTRIES} control={control} />
+            <CountrySelectField name="country" label={t('Country')} control={control} error={errors.country} required />
+            <ChoiceChips name="investmentGoals" label={t('Investment goal')} options={INVESTMENT_GOALS} control={control} />
+            <ChoiceChips name="riskTolerance" label={t('Risk tolerance')} options={RISK_TOLERANCE_OPTIONS} control={control} />
+            <ChoiceChips name="preferredIndustry" label={t('Preferred industry')} options={PREFERRED_INDUSTRIES} control={control} />
             <div className="flex items-center gap-3 pt-1">
-                <button type="submit" disabled={isSubmitting || !isDirty} className="btn btn-primary">
-                    {isSubmitting ? 'Saving' : 'Save changes'}
+                <button data-testid="profile-save" type="submit" disabled={isSubmitting || !isDirty} className="btn btn-primary">
+                    {isSubmitting ? t('Saving') : t('Save changes')}
                 </button>
-                {!isDirty && <span className="text-[13px] text-faint">Up to date</span>}
+                {!isDirty && <span className="text-[13px] text-faint">{t('Up to date')}</span>}
             </div>
         </form>
     );

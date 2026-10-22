@@ -11,3 +11,5 @@ agent.md
 deployment-guide.md
 deployment-state.json
 market-adapter/__pycache__
+dist
+.verification

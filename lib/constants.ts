@@ -1,12 +1,5 @@
 // Community links, used across the app, landing page and emails
 export const REPO_URL = 'https://github.com/Open-Dev-Society/OpenStock';
-// GitHub account that receives sponsorships. Switch to 'Open-Dev-Society' once the org's
-// GitHub Sponsors listing is live (github.com/sponsors/Open-Dev-Society); every link follows.
-export const SPONSOR_GITHUB_ACCOUNT = 'ravixalgorithm';
-export const SPONSOR_URL = `https://github.com/sponsors/${SPONSOR_GITHUB_ACCOUNT}`;
-// Opens GitHub's checkout with the amount and frequency already picked
-export const sponsorCheckoutUrl = (amount?: number, frequency: 'recurring' | 'one-time' = 'recurring') =>
-    `${SPONSOR_URL}/sponsorships?frequency=${frequency}${amount ? `&amount=${amount}` : ''}`;
 export const DISCORD_URL = 'https://discord.gg/JkJ8kfxgxB';
 export const GOOD_FIRST_ISSUES_URL = `${REPO_URL}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`;
 
@@ -45,10 +38,10 @@ export const CONDITION_OPTIONS = [
 // TradingView widgets, built per market from lib/markets.ts groups
 type SymbolGroup = { title: string; symbols: [symbol: string, name: string][] };
 
-export const marketOverviewConfig = (groups: SymbolGroup[]) => ({
+export const marketOverviewConfig = (groups: SymbolGroup[], locale = 'en') => ({
     colorTheme: 'dark',
     dateRange: '12M',
-    locale: 'en',
+    locale,
     largeChartUrl: '',
     isTransparent: true,
     showFloatingTooltip: true,
@@ -67,8 +60,8 @@ export const marketOverviewConfig = (groups: SymbolGroup[]) => ({
     showChart: true,
 });
 
-export const marketQuotesConfig = (groups: SymbolGroup[]) => ({
-    locale: 'en',
+export const marketQuotesConfig = (groups: SymbolGroup[], locale = 'en') => ({
+    locale,
     showSymbolLogo: true,
     colorTheme: 'dark',
     isTransparent: true,
@@ -107,31 +100,31 @@ export const CRYPTO_HEATMAP_CONFIG = {
     isTransparent: true,
 };
 
-export const timelineConfig = (market: 'stock' | 'crypto' | 'forex') => ({
+export const timelineConfig = (market: 'stock' | 'crypto' | 'forex', locale = 'en') => ({
     displayMode: 'regular',
     feedMode: 'market',
     colorTheme: 'dark',
     isTransparent: true,
-    locale: 'en',
+    locale,
     market,
 });
 
-export const symbolInfoConfig = (symbol: string) => ({
+export const symbolInfoConfig = (symbol: string, locale = 'en') => ({
     symbol,
     colorTheme: 'dark',
     isTransparent: true,
-    locale: 'en',
+    locale,
     width: '100%',
 });
 
-export const singleQuoteConfig = (symbol: string) => ({
+export const singleQuoteConfig = (symbol: string, locale = 'en') => ({
     symbol,
     colorTheme: 'dark',
     isTransparent: true,
-    locale: 'en',
+    locale,
 });
 
-export const CANDLE_CHART_WIDGET_CONFIG = (symbol: string) => ({
+export const CANDLE_CHART_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     allow_symbol_change: false,
     calendar: false,
     details: true,
@@ -141,7 +134,7 @@ export const CANDLE_CHART_WIDGET_CONFIG = (symbol: string) => ({
     hide_volume: false,
     hotlist: false,
     interval: 'D',
-    locale: 'en',
+    locale,
     save_image: false,
     style: 1,
     symbol: symbol.toUpperCase(),
@@ -157,11 +150,11 @@ export const CANDLE_CHART_WIDGET_CONFIG = (symbol: string) => ({
     height: 600,
 });
 
-export const TECHNICAL_ANALYSIS_WIDGET_CONFIG = (symbol: string) => ({
+export const TECHNICAL_ANALYSIS_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     symbol: symbol.toUpperCase(),
     colorTheme: 'dark',
     isTransparent: true,
-    locale: 'en',
+    locale,
     width: '100%',
     height: 400,
     interval: '1h',
@@ -169,20 +162,20 @@ export const TECHNICAL_ANALYSIS_WIDGET_CONFIG = (symbol: string) => ({
 });
 
 // embed-widget-company-profile.js was retired by TradingView (403); symbol-profile.js takes the same config
-export const COMPANY_PROFILE_WIDGET_CONFIG = (symbol: string) => ({
+export const COMPANY_PROFILE_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     symbol: symbol.toUpperCase(),
     colorTheme: 'dark',
     isTransparent: true,
-    locale: 'en',
+    locale,
     width: '100%',
     height: 440,
 });
 
-export const COMPANY_FINANCIALS_WIDGET_CONFIG = (symbol: string) => ({
+export const COMPANY_FINANCIALS_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     symbol: symbol.toUpperCase(),
     colorTheme: 'dark',
     isTransparent: true,
-    locale: 'en',
+    locale,
     width: '100%',
     height: 464,
     displayMode: 'regular',

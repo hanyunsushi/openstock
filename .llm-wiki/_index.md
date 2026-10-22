@@ -1,6 +1,6 @@
 ---
 title: OpenStock 代码 Wiki
-updated: 2026-10-12
+updated: 2026-10-22
 ---
 [项目权威文档](../docs/project-context.md)
 
@@ -14,6 +14,8 @@ updated: 2026-10-12
 
 - [行情与搜索](modules/market-data.md)
 - [认证和数据库](modules/auth-database.md)
+- [个人组合账户与国际化](modules/personal-portfolio.md)
+- [Console 原生 ESM 接入](modules/console-microfrontend.md)
 - [页面与自选股](modules/ui-watchlist.md)
 - [邮件与任务](modules/email-jobs.md)
 

@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { createAlert } from "@/lib/actions/alert.actions";
 import { alertsEnabled } from "@/lib/market-data";
 import { formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { useLocale } from '@/components/LocaleProvider';
 
 interface CreateAlertModalProps {
     symbol: string;
@@ -23,6 +23,7 @@ const CONDITIONS = [
 ] as const;
 
 export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD', children, onAlertCreated }: CreateAlertModalProps) {
+    const { locale, t } = useLocale();
     const [open, setOpen] = useState(false);
     const [condition, setCondition] = useState<'ABOVE' | 'BELOW'>('ABOVE');
     const [targetPrice, setTargetPrice] = useState('');
@@ -43,12 +44,12 @@ export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD
         setLoading(true);
         try {
             await createAlert({ symbol, targetPrice: target, condition });
-            toast.success(`Alert set: ${symbol} ${condition === 'ABOVE' ? 'above' : 'below'} ${formatPrice(target, currency)}`);
+            toast.success(`${t('Alert set:')} ${symbol} ${t(condition === 'ABOVE' ? 'above' : 'below')} ${formatPrice(target, currency, locale === 'zh-CN' ? 'zh-CN' : 'en-US')}`);
             setOpen(false);
             onAlertCreated?.();
         } catch (error) {
             console.error(error);
-            toast.error("Couldn’t create the alert");
+            toast.error(t("Couldn’t create the alert"));
         } finally {
             setLoading(false);
         }
@@ -61,17 +62,18 @@ export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD
                 {alertsEnabled ? (
                     <>
                         <div>
-                            <p className="kicker text-brand-ink">Price alert</p>
+                            <p className="kicker text-brand-ink">{t('Price alert')}</p>
                             <DialogTitle className="mt-1 text-xl font-bold tracking-tight mono">{symbol}</DialogTitle>
                             <DialogDescription className="mt-1 text-[13px] text-faint">
-                                We email you when the price crosses your target. Checked every 5 minutes, expires after 90 days.
+                                {t('We email you when the price crosses your target. Checked every 5 minutes, expires after 90 days.')}
                             </DialogDescription>
                         </div>
 
                         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                            <div className="grid grid-cols-2 gap-1 rounded-[12px] bg-page p-1" role="radiogroup" aria-label="Condition">
+                            <div className="grid grid-cols-2 gap-1 rounded-[12px] bg-page p-1" role="radiogroup" aria-label={t('Condition')}>
                                 {CONDITIONS.map(({ value, label }) => (
                                     <button
+                                        data-testid={`alert-condition-${value.toLowerCase()}`}
                                         key={value}
                                         type="button"
                                         role="radio"
@@ -82,16 +84,17 @@ export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD
                                             condition === value ? 'bg-hover text-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]' : 'text-faint hover:text-foreground',
                                         )}
                                     >
-                                        {label}
+                                        {t(label)}
                                     </button>
                                 ))}
                             </div>
 
                             <label className="flex flex-col gap-2">
-                                <span className="form-label">Target price</span>
+                                <span className="form-label">{t('Target price')}</span>
                                 <span className="flex h-12 items-center gap-2 rounded-[11px] border border-line bg-page px-3 focus-within:border-brand">
                                     <span className="mono text-faint">{currency}</span>
                                     <input
+                                        data-testid="alert-target-price"
                                         type="number"
                                         inputMode="decimal"
                                         step="0.01"
@@ -105,30 +108,25 @@ export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD
                                 </span>
                                 <span className={cn('num text-[12.5px]', alreadyMet ? 'text-warn' : 'text-faint')}>
                                     {!hasPrice
-                                        ? 'Current price unavailable'
+                                        ? t('Current price unavailable')
                                         : alreadyMet
-                                            ? `Already ${condition === 'ABOVE' ? 'above' : 'below'} this — it will fire on the next check`
-                                            : `Now ${formatPrice(currentPrice!, currency)}${distance === null ? '' : ` · ${distance > 0 ? '+' : ''}${distance.toFixed(2)}% away`}`}
+                                            ? t('Already {direction} this — it will fire on the next check', { direction: t(condition === 'ABOVE' ? 'above' : 'below') })
+                                            : `${t('Now')} ${formatPrice(currentPrice!, currency, locale === 'zh-CN' ? 'zh-CN' : 'en-US')}${distance === null ? '' : ` · ${distance > 0 ? '+' : ''}${distance.toFixed(2)}% ${t('away')}`}`}
                                 </span>
                             </label>
 
-                            <button type="submit" disabled={loading || !(target > 0)} className="btn btn-primary h-11">
-                                {loading ? 'Setting alert' : 'Set alert'}
+                            <button data-testid="alert-submit" type="submit" disabled={loading || !(target > 0)} className="btn btn-primary h-11">
+                                {loading ? t('Setting alert') : t('Set alert')}
                             </button>
                         </form>
                     </>
                 ) : (
-                    // Alerts are an OpenStock Cloud feature; the free hourly site points people to it
                     <div>
-                        <p className="kicker text-brand-ink">OpenStock Cloud</p>
-                        <DialogTitle className="mt-1 text-xl font-bold tracking-tight">Price alerts come with Cloud</DialogTitle>
+                        <p className="kicker text-brand-ink">{t('Price alert')}</p>
+                        <DialogTitle className="mt-1 text-xl font-bold tracking-tight">{t('Alerts are not configured')}</DialogTitle>
                         <DialogDescription className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-                            Cloud adds email price alerts and live quotes for $5 a month. It’s coming soon. Self-hosting includes both today.
+                            {t('Price alerts are unavailable on this self-hosted instance.')}
                         </DialogDescription>
-                        <div className="mt-5 flex gap-2">
-                            <Link href="/#data" className="btn btn-primary h-11 flex-1">See OpenStock Cloud</Link>
-                            <Link href="/#self-host" className="btn btn-ghost h-11">Self-host</Link>
-                        </div>
                     </div>
                 )}
             </DialogContent>

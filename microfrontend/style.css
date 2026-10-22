@@ -1,0 +1,4 @@
+/* 嵌入边界：保留 OpenStock 正文布局；统一外壳独占侧栏和顶栏。 */
+.openstock-content { display:flex; flex-direction:column; gap:12px; padding:24px; min-width:0; }
+.openstock-portals { position:relative; z-index:1000; }
+@media(max-width:768px) { .openstock-content { padding:14px 12px; } }

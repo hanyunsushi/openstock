@@ -1,22 +1,5 @@
 
 
-<p align="center">
-  <b>New:</b> <a href="https://github.com/diip3sh/orbit"><b>Orbit</b></a>. Free, open-source macOS screen recorder, screenshot tool and video editor: auto-zoom, smooth cursor, backgrounds, web recordings and AI agent recording.
-</p>
-
-<p align="center">
- <a href="https://www.star-history.com/open-dev-society/openstock">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=Open-Dev-Society/OpenStock&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=Open-Dev-Society/OpenStock&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=Open-Dev-Society/OpenStock&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=Open-Dev-Society/OpenStock&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=Open-Dev-Society/OpenStock&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=Open-Dev-Society/OpenStock&type=trending" /></picture>
- </a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/15728?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15728" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/15728" alt="Open-Dev-Society%2FOpenStock | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/15728?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15728" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15728/daily?language=TypeScript" alt="Open-Dev-Society%2FOpenStock | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/15728?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15728" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15728/weekly?language=TypeScript" alt="Open-Dev-Society%2FOpenStock | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/15728?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15728" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15728/monthly?language=TypeScript" alt="Open-Dev-Society%2FOpenStock | Trendshift" width="250" height="55"/></a>
-
-</p>
 <div align="center">
   <br />
   <a href="#" target="_blank">
@@ -38,15 +21,12 @@
     <img src="https://img.shields.io/badge/-Nodemailer-black?style=for-the-badge&logoColor=white&logo=gmail&color=EA4335"/>
     <img src="https://img.shields.io/badge/-TradingView-black?style=for-the-badge&logoColor=white&logo=tradingview&color=2962FF"/>
     <img src="https://img.shields.io/badge/-Finnhub-black?style=for-the-badge&logoColor=white&color=30B27A"/>
-    <img src="https://img.shields.io/badge/-CodeRabbit-black?style=for-the-badge&logoColor=white&logo=coderabbit&color=9146FF"/>
   </div>
 </div>
 
 # OpenStock
 
 OpenStock is an open-source alternative to expensive market platforms. Track real-time prices, watch the whole market, and explore detailed company insights — built openly, for everyone, forever free.
-
-> ❤️ **13,000+ people use OpenStock for free.** Help keep it that way: [sponsor from $5 a month](https://github.com/sponsors/ravixalgorithm/sponsorships?frequency=recurring&amount=5), or read [how OpenStock is funded](#sponsors).
 
 Note: OpenStock is community-built and not a brokerage. Market data may be delayed based on provider rules and your configuration. Nothing here is financial advice.
 
@@ -67,11 +47,10 @@ Note: OpenStock is community-built and not a brokerage. Market data may be delay
 13. 🛡️ [Security](#security)
 14. 📜 [License](#license)
 15. 🙏 [Acknowledgements](#acknowledgements)
-16. ❤️ [Sponsor OpenStock](#sponsors)
 
 ## ✨ Introduction <a name="introduction"></a>
 
-OpenStock is a modern stock market app powered by Next.js (App Router), shadcn/ui and Tailwind CSS, Better Auth for authentication, MongoDB for persistence, Finnhub for market data, and TradingView widgets for charts and market views.
+OpenStock is a modern stock market app powered by Next.js (App Router), shadcn/ui and Tailwind CSS, Authentik OIDC through Better Auth, MongoDB for persistence, Finnhub and the self-hosted market adapter for quotes, and TradingView widgets for charts and market views.
 
 ## 🌍 Open Dev Society Manifesto <a name="manifesto"></a>
 
@@ -85,7 +64,7 @@ We believe there’s a better way.
     - Knowledge platforms where learning is free, forever.
     - Communities where every beginner is guided, not judged.
     - Resources that run on trust, not profit.
-- Our Promise: We will never lock knowledge. We will never charge for access. We will never trade trust for money. We run on transparency, donations, and the strength of our community.
+- Our Promise: We will never lock knowledge. We will never charge for access. We will never trade trust for money. We run on transparency and the strength of our community.
 - Our Call: If you’ve ever felt you didn’t belong, struggled to find free resources, or wanted to build something meaningful — you belong here.
 
 Because the future belongs to those who build it openly.
@@ -100,7 +79,7 @@ Core
 - Lucide icons
 
 Auth & Data
-- Better Auth (email/password) with MongoDB adapter
+- Better Auth with Authentik OIDC and MongoDB adapter
 - MongoDB + Mongoose
 - Finnhub API for symbols, profiles, and market news
 - TradingView embeddable widgets
@@ -116,23 +95,32 @@ Language composition
 ## 🔋 Features <a name="features"></a>
 
 - Authentication
-    - Email/password auth with Better Auth + MongoDB adapter
-    - Protected routes enforced via Next.js middleware
+    - Authentik OIDC sign-in with Better Auth + MongoDB adapter
+    - Local password sign-in, registration and social sign-in are disabled
+    - Server pages and actions validate the authenticated session
 - Global search and Command + K palette
     - Fast stock search backed by Finnhub
     - Popular stocks when idle; debounced querying
 - Watchlist
     - Per-user watchlist stored in MongoDB (unique symbol per user)
+- Binance portfolio
+    - Optional, per-user Binance Spot connection with encrypted read-only API credentials
+    - Shows available/locked balances and approximate USDT values; no trading operations
+- Supported quote paths
+    - US quotes through server-configured Finnhub keys
+    - A-share and Hong Kong quotes through the self-hosted Tencent/AKShare adapter
+    - Public Binance Spot quotes for supported crypto pairs
+- English and Simplified Chinese interface with a persistent language preference
 - Stock details
     - TradingView symbol info, candlestick/advanced charts, baseline, technicals
     - Company profile and financials widgets
     - Optional cross-source sentiment insights for Reddit, X.com, news, and Polymarket
 - Market overview
     - Heatmap, quotes, and top stories (TradingView widgets)
-- Personalized onboarding
+- Profile settings
     - Collects country, investment goals, risk tolerance, preferred industry
 - Email & automation
-    - AI-personalized welcome email (Gemini via Inngest)
+    - Optional AI-personalized onboarding email (Gemini via Inngest)
     - Weekly news summary email (cron) sent as a Kit broadcast
 - Polished UI
     - shadcn/ui components, Radix primitives, Tailwind v4 design tokens
@@ -143,10 +131,11 @@ Language composition
 ## 🤸 Quick Start <a name="quick-start"></a>
 
 Prerequisites
-- Node.js 20+ and pnpm or npm
+- Node.js 22 and npm
+- Authentik OIDC application credentials (required; no local registration/password login)
 - MongoDB connection string (MongoDB Atlas or local via Docker Compose)
-- Finnhub API key (free tier supported; real-time may require paid)
-- Optional: Gmail account for email (or update Nodemailer transport) if you want welcome and news summary emails
+- Finnhub API key (optional for US quotes; coverage and latency depend on provider plan)
+- Optional: SMTP/Gmail credentials for configured email workflows
 - Optional: Google Gemini API key (for AI-generated welcome intros)
 
 Clone and install
@@ -154,10 +143,7 @@ Clone and install
 git clone https://github.com/Open-Dev-Society/OpenStock.git
 cd OpenStock
 
-# choose one:
-pnpm install
-# or
-npm install
+npm ci
 ```
 
 Configure environment
@@ -246,10 +232,6 @@ volumes:
   mongo-data:
 ```
 
-## ☁️ One-Click Deploy
-
-[![Deploy on RepoCloud](https://d16t0pc4846x52.cloudfront.net/deploylobe.svg)](https://repocloud.io/details/OpenStock/)
-
 ## 🔐 Environment Variables <a name="environment-variables"></a>
 
 Create `.env` at the project root. Choose either a hosted MongoDB (Atlas) URI or the local Docker URI.
@@ -262,14 +244,19 @@ NODE_ENV=development
 # Database (Atlas)
 MONGODB_URI=mongodb+srv://<user>:<pass>@<cluster>/<db>?retryWrites=true&w=majority
 
-# Better Auth
+# Better Auth and Authentik (only sign-in method)
 BETTER_AUTH_SECRET=your_better_auth_secret
 BETTER_AUTH_URL=http://localhost:3000
+AUTHENTIK_DISCOVERY_URL=your_authentik_oidc_discovery_url
+AUTHENTIK_EXPECTED_ISSUER=your_exact_authentik_issuer
+AUTHENTIK_CLIENT_ID=your_authentik_client_id
+AUTHENTIK_CLIENT_SECRET=your_authentik_client_secret
+AUTHENTIK_ADMIN_GROUP=your_admin_group
+AUTHENTIK_GROUPS_CLAIM=groups
+# Register <BETTER_AUTH_URL>/api/auth/callback/authentik as the redirect URI.
 
-# Finnhub
-# Note: NEXT_PUBLIC_FINNHUB_API_KEY is required for Vercel deployment
-NEXT_PUBLIC_FINNHUB_API_KEY=your_finnhub_key
-FINNHUB_BASE_URL=https://finnhub.io/api/v1
+# Finnhub (server-side only; never prefix the key with NEXT_PUBLIC_)
+FINNHUB_API_KEYS=your_finnhub_key
 
 # Sentiment insights (optional)
 ADANOS_API_KEY=your_adanos_api_key
@@ -289,27 +276,25 @@ GEMINI_API_KEY=your_gemini_api_key
 # Inngest Signing Key (required for Vercel deployment)
 # Get this from your Inngest dashboard: https://app.inngest.com/env/settings/keys
 INNGEST_SIGNING_KEY=your_inngest_signing_key
-# Required in production so sign-up can send the welcome-email event
+# Used to send Inngest events such as first-time user welcome email
 INNGEST_EVENT_KEY=your_inngest_event_key
 
 # Market data (optional)
 # Several free Finnhub keys, rotated per request: each adds 60 requests/min.
 # FINNHUB_API_KEYS=key_one,key_two
-# "cached" (default) refreshes quotes hourly for everyone; "realtime" refreshes every 15s
-# and turns on email price alerts (an OpenStock Cloud feature).
+# "cached" refreshes quotes hourly; "realtime" refreshes every 15 seconds.
+# Email alerts also require scheduled jobs and mail transport configuration.
 # NEXT_PUBLIC_OPENSTOCK_DATA_MODE=cached
 
-# Social sign-in (optional; each provider is hidden server-side until set)
-# Callback URLs: <BETTER_AUTH_URL>/api/auth/callback/google and /api/auth/callback/github
-# Leave these commented out until you have real credentials: any value turns the provider on
-# GOOGLE_CLIENT_ID=your_google_client_id
-# GOOGLE_CLIENT_SECRET=your_google_client_secret
-# GITHUB_CLIENT_ID=your_github_client_id
-# GITHUB_CLIENT_SECRET=your_github_client_secret
+# Authentik OIDC is the only supported sign-in method. Configure it in the server environment.
 
 # Email (optional; Nodemailer via Gmail, consider App Passwords if 2FA)
 # NODEMAILER_EMAIL=youraddress@gmail.com
 # NODEMAILER_PASSWORD=your_gmail_app_password
+
+# Binance (optional; required to save a personal read-only API key)
+# Generate with: openssl rand -hex 32. Keep this server-side and separate from MongoDB backups.
+BINANCE_CREDENTIALS_ENCRYPTION_KEY=64_hex_characters
 ```
 
 Local (Docker Compose) MongoDB:
@@ -320,14 +305,19 @@ NODE_ENV=development
 # Database (Docker)
 MONGODB_URI=mongodb://root:example@mongodb:27017/openstock?authSource=admin
 
-# Better Auth
+# Better Auth and Authentik (only sign-in method)
 BETTER_AUTH_SECRET=your_better_auth_secret
 BETTER_AUTH_URL=http://localhost:3000
+AUTHENTIK_DISCOVERY_URL=your_authentik_oidc_discovery_url
+AUTHENTIK_EXPECTED_ISSUER=your_exact_authentik_issuer
+AUTHENTIK_CLIENT_ID=your_authentik_client_id
+AUTHENTIK_CLIENT_SECRET=your_authentik_client_secret
+AUTHENTIK_ADMIN_GROUP=your_admin_group
+AUTHENTIK_GROUPS_CLAIM=groups
+# Register <BETTER_AUTH_URL>/api/auth/callback/authentik as the redirect URI.
 
-# Finnhub
-# Note: NEXT_PUBLIC_FINNHUB_API_KEY is required for Vercel deployment
-NEXT_PUBLIC_FINNHUB_API_KEY=your_finnhub_key
-FINNHUB_BASE_URL=https://finnhub.io/api/v1
+# Finnhub (server-side only; never prefix the key with NEXT_PUBLIC_)
+FINNHUB_API_KEYS=your_finnhub_key
 
 # Sentiment insights (optional)
 ADANOS_API_KEY=your_adanos_api_key
@@ -347,27 +337,25 @@ GEMINI_API_KEY=your_gemini_api_key
 # Inngest Signing Key (required for Vercel deployment)
 # Get this from your Inngest dashboard: https://app.inngest.com/env/settings/keys
 INNGEST_SIGNING_KEY=your_inngest_signing_key
-# Required in production so sign-up can send the welcome-email event
+# Used to send Inngest events such as first-time user welcome email
 INNGEST_EVENT_KEY=your_inngest_event_key
 
 # Market data (optional)
 # Several free Finnhub keys, rotated per request: each adds 60 requests/min.
 # FINNHUB_API_KEYS=key_one,key_two
-# "cached" (default) refreshes quotes hourly for everyone; "realtime" refreshes every 15s
-# and turns on email price alerts (an OpenStock Cloud feature).
+# "cached" refreshes quotes hourly; "realtime" refreshes every 15 seconds.
+# Email alerts also require scheduled jobs and mail transport configuration.
 # NEXT_PUBLIC_OPENSTOCK_DATA_MODE=cached
 
-# Social sign-in (optional; each provider is hidden server-side until set)
-# Callback URLs: <BETTER_AUTH_URL>/api/auth/callback/google and /api/auth/callback/github
-# Leave these commented out until you have real credentials: any value turns the provider on
-# GOOGLE_CLIENT_ID=your_google_client_id
-# GOOGLE_CLIENT_SECRET=your_google_client_secret
-# GITHUB_CLIENT_ID=your_github_client_id
-# GITHUB_CLIENT_SECRET=your_github_client_secret
+# Authentik OIDC is the only supported sign-in method. Configure it in the server environment.
 
 # Email (optional; Nodemailer via Gmail, consider App Passwords if 2FA)
 # NODEMAILER_EMAIL=youraddress@gmail.com
 # NODEMAILER_PASSWORD=your_gmail_app_password
+
+# Binance (optional; required to save a personal read-only API key)
+# Generate with: openssl rand -hex 32. Keep this server-side and separate from MongoDB backups.
+BINANCE_CREDENTIALS_ENCRYPTION_KEY=64_hex_characters
 ```
 
 Notes
@@ -375,6 +363,8 @@ Notes
 - If using `NEXT_PUBLIC_` variables, remember they are exposed to the browser.
 - In production, prefer a dedicated SMTP provider over a personal Gmail.
 - If the Nodemailer credentials are omitted, the app still runs but welcome and news summary emails are disabled.
+- Authentik callback URL: `<BETTER_AUTH_URL>/api/auth/callback/authentik`. Admin privileges are granted only by the configured group claim.
+- Binance private keys are user-scoped and encrypted using `BINANCE_CREDENTIALS_ENCRYPTION_KEY`; only read permission is accepted.
 - Do not hardcode secrets in the Dockerfile; use `.env` and Compose.
 
 ## 🧱 Project Structure <a name="project-structure"></a>
@@ -384,12 +374,12 @@ app/
   (auth)/
     layout.tsx
     sign-in/page.tsx
-    sign-up/page.tsx
   (root)/
     layout.tsx
     page.tsx
-    help/page.tsx
+    portfolio/page.tsx
     stocks/[symbol]/page.tsx
+  api/binance/portfolio/route.ts
   api/inngest/route.ts
   globals.css
   layout.tsx
@@ -418,10 +408,21 @@ public/assets/images/   # logos and screenshots
 
 ## 📡 Data & Integrations <a name="data--integrations"></a>
 
+The self-hosted quote routes are not an exchange data license. Check provider terms and latency for your intended use.
+
 - Finnhub
     - Stock search, company profiles, and market news.
-    - Set `NEXT_PUBLIC_FINNHUB_API_KEY` and `FINNHUB_BASE_URL` (default: https://finnhub.io/api/v1).
+    - Set server-side `FINNHUB_API_KEYS`; multiple keys are comma-separated and rotated per request.
     - Free tiers may return delayed quotes; respect rate limits and terms.
+
+- A-share and Hong Kong market adapter
+    - Tencent single-symbol quotes with AKShare fallbacks; historical data may use BaoStock when reachable.
+    - The adapter is self-hosted and does not claim exchange-authorized real-time market data.
+
+- Binance
+    - Public Spot ticker quotes are used for supported crypto symbols.
+    - Personal balances require a user-provided read-only API key and server-side `BINANCE_CREDENTIALS_ENCRYPTION_KEY`.
+    - The application rejects write permissions and does not implement orders, transfers, or withdrawals.
 
 - Adanos sentiment insights (optional)
     - Structured stock sentiment snapshots across Reddit, X.com, news, and Polymarket.
@@ -433,13 +434,14 @@ public/assets/images/   # logos and screenshots
     - External images from `i.ibb.co` are allowlisted in `next.config.ts`.
 
 - Better Auth + MongoDB
-    - Email/password with MongoDB adapter.
-    - Session validation via middleware; most routes are protected, with public exceptions for `sign-in`, `sign-up`, assets and Next internals.
+    - Authentik OIDC identity and MongoDB-backed sessions.
+    - No password, local registration or alternate social providers.
+    - Admin membership comes from a configured group claim in the verified ID token and expires with that token.
 
 - Inngest
-    - Workflows:
-        - `app/user.created` → AI-personalized Welcome Email
-        - Cron `0 9 * * 1` → Weekly News Summary (every Monday at 9 AM, Kit broadcast)
+    - Optional workflows:
+        - `app/user.created` → welcome email when an Authentik identity first creates a local profile
+        - Cron `0 9 * * 1` → weekly news summary for configured newsletter subscribers
     - Local dev: `npx inngest-cli@latest dev`.
 
 - Email (Nodemailer)
@@ -449,21 +451,9 @@ public/assets/images/   # logos and screenshots
 
 ## 🌍 Market Support <a name="market-support"></a>
 
-OpenStock supports **30+ international stock exchanges** including NSE, LSE, TSX, and more. However, please be aware of important limitations based on our data providers.
+Quote coverage is provider- and symbol-specific. US quotes use Finnhub when configured; A-share and Hong Kong quotes use the self-hosted adapter; Binance public Spot quotes cover supported crypto pairs. TradingView embeds remain subject to its licensing and symbol-availability rules.
 
-**Quick Facts**:
-- ✅ Finnhub supports most global exchanges
-- ⚠️ TradingView free tier has restrictions on emerging markets (India NSE, Vietnam, etc.)
-- 📊 Real-time data for non-US stocks is delayed by 15+ minutes on free tier
-
-**See [MARKET_SUPPORT.md](./MARKET_SUPPORT.md) for**:
-- Complete list of supported exchanges
-- Known limitations and workarounds
-- Why "This symbol is only available on TradingView" appears
-- How to upgrade for broader market coverage
-- Future improvements planned
-
-For the latest supported symbols and exchanges, see [Finnhub's exchange list](https://finnhub.io/docs/api/symbol-lookup).
+See [MARKET_SUPPORT.md](./MARKET_SUPPORT.md) for the current routing and limitations.
 
 
 ## 🧪 Scripts & Tooling <a name="scripts--tooling"></a>
@@ -522,33 +512,6 @@ OpenStock is and will remain free and open for everyone. This project is license
 - [ettoreciolli1](https://github.com/ettoreciolli1) - updated Readme
 
 
-
-## ❤️ Sponsor OpenStock <a name="sponsors"></a>
-
-OpenStock is free, open source and used by **13,000+ registered people**. Keeping it that way costs money every month: hosting, the database, market data keys, AI and email, and the hours that go into reviewing pull requests and shipping fixes.
-
-**How OpenStock is funded**
-
-- **OpenStock Cloud will pay for hosting.** Cloud ($5 a month, coming soon) adds live quotes and email price alerts. Its subscribers will cover the servers, database and market data the hosted app needs, so the free site stays online without depending on donations.
-- **Sponsors keep the community moving.** Sponsorships pay for the time behind OpenStock: reviewing community pull requests, fixing bugs and shipping features at the pace 13,000+ people expect, with the core free for everyone. Self-hosting stays free, with every feature.
-
-**Pick a tier.** Each link opens GitHub Sponsors with the amount already selected. Cancel any time.
-
-| Tier | Monthly | What you get |
-|---|---|---|
-| [Backer](https://github.com/sponsors/ravixalgorithm/sponsorships?frequency=recurring&amount=5) | $5 | Your name in this README |
-| [Supporter](https://github.com/sponsors/ravixalgorithm/sponsorships?frequency=recurring&amount=25) | $25 | Name and avatar on the sponsor wall and the sponsor page |
-| [Company](https://github.com/sponsors/ravixalgorithm/sponsorships?frequency=recurring&amount=100) | $100 | Your logo in the footer of every public page, in this README and on the sponsor page |
-| [Partner](https://github.com/sponsors/ravixalgorithm/sponsorships?frequency=recurring&amount=500) | $500 | One of three sponsor slots in the app sidebar, seen by 13,000+ registered users, plus your logo on the landing page |
-
-Rather give once? [Make a one-time gift](https://github.com/sponsors/ravixalgorithm/sponsorships?frequency=one-time). Want an invoice or a custom partnership? [Talk with us](mailto:opendevsociety@gmail.com?subject=Sponsoring%20OpenStock). Everything, including where the money goes, is on the [sponsor page](https://openstock-ods.vercel.app/sponsor).
-
-Sponsorships are paid through GitHub Sponsors to [@ravixalgorithm](https://github.com/ravixalgorithm) (Ravi Pratap Singh, founder of Open Dev Society).
-
-Can't sponsor right now? Pick a [good first issue](https://github.com/Open-Dev-Society/OpenStock/issues?q=is%3Aopen+label%3A%22good+first+issue%22), star the repo, or share OpenStock with someone who pays too much for a terminal.
-
-**Current sponsors:** <a href="https://github.com/diip3sh/orbit"><picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/icons/orbit.png"><img src="public/assets/icons/orbit-black.png" alt="" height="20"></picture></a> [Orbit](https://github.com/diip3sh/orbit), a free, open-source screen recorder and video editor for macOS.
-**Previously backed by:** [Siray.ai](https://www.siray.ai/) (2026)
 
 ## Special thanks
 Huge thanks to [Adrian Hajdin (JavaScript Mastery)](https://github.com/adrianhajdin) — his excellent Stock Market App tutorial was instrumental in building OpenStock for the open-source community under the Open Dev Society.

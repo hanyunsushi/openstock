@@ -4,6 +4,7 @@ import * as React from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
 
 import { cn } from "@/lib/utils"
+import { useApplicationRuntime } from '@/components/ApplicationRuntime'
 
 function Popover({
   ...props
@@ -23,8 +24,9 @@ function PopoverContent({
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+  const runtime = useApplicationRuntime()
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal container={runtime?.portal}>
       <PopoverPrimitive.Content
         data-slot="popover-content"
         align={align}

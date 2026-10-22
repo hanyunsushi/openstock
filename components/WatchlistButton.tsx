@@ -6,6 +6,7 @@ import { Star } from "lucide-react";
 import { toast } from "sonner";
 import { addToWatchlist, removeFromWatchlist } from "@/lib/actions/watchlist.actions";
 import { cn } from "@/lib/utils";
+import { useLocale } from '@/components/LocaleProvider';
 
 interface WatchlistButtonProps {
     symbol: string;
@@ -17,6 +18,7 @@ interface WatchlistButtonProps {
 
 const WatchlistButton = ({ symbol, company, isInWatchlist, variant = "button", onWatchlistChange }: WatchlistButtonProps) => {
     const router = useRouter();
+    const { t } = useLocale();
     const [added, setAdded] = useState(isInWatchlist);
     const [loading, setLoading] = useState(false);
 
@@ -29,32 +31,32 @@ const WatchlistButton = ({ symbol, company, isInWatchlist, variant = "button", o
         try {
             if (next) await addToWatchlist(symbol, company);
             else await removeFromWatchlist(symbol);
-            toast.success(next ? `${symbol} added to watchlist` : `${symbol} removed from watchlist`);
+            toast.success(t(next ? '{symbol} added to watchlist' : '{symbol} removed from watchlist', { symbol }));
             onWatchlistChange?.(symbol, next);
             router.refresh(); // sidebar lists the watchlist from the layout
         } catch (error) {
             console.error("Watchlist action failed:", error);
             setAdded(!next);
-            toast.error("Couldn’t update your watchlist");
+            toast.error(t("Couldn’t update your watchlist"));
         } finally {
             setLoading(false);
         }
     };
 
-    const label = added ? `Remove ${symbol} from watchlist` : `Add ${symbol} to watchlist`;
+    const label = t(added ? 'Remove {symbol} from watchlist' : 'Add {symbol} to watchlist', { symbol });
 
     if (variant === "icon") {
         return (
-            <button type="button" onClick={handleClick} disabled={loading} className={cn('icon-btn', added && 'is-on')} title={label} aria-label={label} aria-pressed={added}>
+            <button data-testid={`watchlist-toggle-${symbol}`} type="button" onClick={handleClick} disabled={loading} className={cn('icon-btn', added && 'is-on')} title={label} aria-label={label} aria-pressed={added}>
                 <Star fill={added ? 'currentColor' : 'none'} />
             </button>
         );
     }
 
     return (
-        <button type="button" onClick={handleClick} disabled={loading} className={cn('btn btn-ghost', added && 'is-on')} aria-pressed={added}>
+        <button data-testid={`watchlist-toggle-${symbol}`} type="button" onClick={handleClick} disabled={loading} className={cn('btn btn-ghost', added && 'is-on')} aria-pressed={added}>
             <Star fill={added ? 'currentColor' : 'none'} />
-            {added ? 'Watching' : 'Watch'}
+            {t(added ? 'Watching' : 'Watch')}
         </button>
     );
 };

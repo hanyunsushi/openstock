@@ -9,10 +9,13 @@ sources:
 
 | 路径 | 职责 |
 | --- | --- |
-| `app/(auth)` | 登录/注册 |
+| `app/(auth)` | Authentik 唯一登录；旧注册/重置入口跳转 |
 | `app/(root)` | Dashboard、自选、股票详情、Profile |
 | `app/(marketing)` | 公开介绍 |
-| `app/api` | Auth、quotes、Inngest |
+| `app/api` | Auth、quotes、Inngest、用户 Binance 与 Console bridge |
+| `microfrontend` | ESM 生命周期、Next 适配与客户端 API bridge |
+| `components/views` | 独立站与 Console 的共享业务视图 |
+| `deploy` | 受保护的备份、Authentik/环境、源码与网关安装脚本 |
 | `components` / `hooks` | 交互和报价显示 |
 | `lib/actions` | 行情、自选、提醒、认证动作 |
 | `database` | 连接和 Mongoose models |

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useLocale } from '@/components/LocaleProvider';
 
 import { AFTER_END, CLOSE, DAY, OPEN, PRE, isWeekday, newYorkNow, sessionOf, type Phase } from "@/lib/market-session";
 
@@ -18,12 +19,14 @@ function useNewYorkClock() {
 
 // The live session line for the hero; renders a stable line until the client knows the time.
 export function MarketStatus() {
+    const { locale, t } = useLocale();
     const now = useNewYorkClock();
     const session = now ? sessionOf(now.weekday, now.minutes) : null;
+    const line = session ? localizedSessionLine(session.line, locale === 'zh-CN', t) : t('NYSE · New York time');
     return (
         <span className="inline-flex h-8 items-center gap-2 rounded-full bg-card px-3.5 text-[13px] font-semibold text-muted-foreground shadow-[inset_0_0_0_1px_var(--line)]">
             <span className={cn('size-1.5 rounded-full', session?.phase === 'open' ? 'bg-up shadow-[0_0_0_3px_oklch(0.70_0.164_150/0.2)]' : session?.phase === 'closed' ? 'bg-faint' : 'bg-warn')} />
-            <span className="num">{session?.line ?? 'NYSE · New York time'}</span>
+            <span className="num">{line}</span>
         </span>
     );
 }
@@ -38,13 +41,14 @@ const ARCS: { phase: Phase; from: number; to: number; label: string }[] = [
 
 // A 24h dial of the New York trading day. Sessions that aren't happening now are hatched.
 export function MarketDial() {
+    const { t } = useLocale();
     const now = useNewYorkClock();
     const session = now ? sessionOf(now.weekday, now.minutes) : null;
     const weekend = now ? !isWeekday(now.weekday) : false;
     const markerAngle = now ? (now.minutes / DAY) * 360 : null;
 
     return (
-        <figure className="mx-auto w-full max-w-[280px]" aria-label="New York trading sessions">
+        <figure className="mx-auto w-full max-w-[280px]" aria-label={t('New York trading sessions')}>
             <div className="relative aspect-square">
             <svg viewBox="0 0 220 220" className="size-full -rotate-90">
                 <defs>
@@ -76,7 +80,7 @@ export function MarketDial() {
             <div className="absolute inset-0 grid place-items-center text-center">
                 <span>
                     <span className="mono block text-[34px] font-medium tracking-[-0.04em] text-foreground">{now?.time ?? '--:--'}</span>
-                    <span className="kicker">New York</span>
+                    <span className="kicker">{t('New York')}</span>
                 </span>
             </div>
             </div>
@@ -84,10 +88,29 @@ export function MarketDial() {
                 {ARCS.map(({ phase, label }) => (
                     <li key={phase} className="flex items-center gap-1.5">
                         <span className={cn('size-2 rounded-full', !weekend && session?.phase === phase ? 'bg-brand' : phase === 'open' ? 'bg-line-strong' : 'bg-hover')} />
-                        {label}
+                        {t(label)}
                     </li>
                 ))}
             </ul>
         </figure>
     );
+}
+
+function localizedSessionLine(line: string, isChinese: boolean, t: (source: string, values?: Record<string, string | number>) => string) {
+    const sessions = [
+        ['Market open · closes in {time}', /^Market open · closes in (.+)$/],
+        ['Pre-market · opens in {time}', /^Pre-market · opens in (.+)$/],
+        ['After hours · ends in {time}', /^After hours · ends in (.+)$/],
+        ['Market closed · opens in {time}', /^Market closed · opens in (.+)$/],
+    ] as const;
+    for (const [source, pattern] of sessions) {
+        const match = pattern.exec(line);
+        if (match) {
+            const time = isChinese
+                ? match[1].replace(/(\d+)d/g, '$1天').replace(/(\d+)h/g, '$1小时').replace(/(\d+)m/g, '$1分钟').replaceAll(' ', '')
+                : match[1];
+            return t(source, { time });
+        }
+    }
+    return t(line);
 }

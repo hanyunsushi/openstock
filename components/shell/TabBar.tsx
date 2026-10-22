@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, Menu, Plus, Star, X } from "lucide-react";
 import { openSearch } from "@/components/SearchCommand";
 import { cn } from "@/lib/utils";
+import { useLocale } from '@/components/LocaleProvider';
 
 const PINNED = ['/dashboard', '/watchlist'];
 const STORAGE_KEY = 'openstock-tabs';
@@ -15,6 +16,7 @@ const PAGE_LABELS: Record<string, string> = {
     '/dashboard': 'Overview',
     '/watchlist': 'Watchlist',
     '/profile': 'Profile',
+    '/portfolio': 'My assets',
 };
 
 // Pages become browser-style tabs; stock pages are labelled by their symbol.
@@ -34,6 +36,7 @@ const withTab = (tabs: string[], path: string) => {
 const TabBar = ({ onMenu }: { onMenu: () => void }) => {
     const pathname = usePathname();
     const router = useRouter();
+    const { t } = useLocale();
     const [tabs, setTabs] = useState(() => withTab(PINNED, pathname));
     const tabRefs = useRef(new Map<string, HTMLDivElement>());
     const [glider, setGlider] = useState<{ x: number; w: number } | null>(null);
@@ -70,7 +73,7 @@ const TabBar = ({ onMenu }: { onMenu: () => void }) => {
 
     return (
         <div className="tabbar">
-            <button type="button" onClick={onMenu} className="chrome-btn lg:hidden" aria-label="Open menu">
+            <button data-testid="workspace-menu" type="button" onClick={onMenu} className="chrome-btn lg:hidden" aria-label={t('Open menu')}>
                 <Menu />
             </button>
 
@@ -96,15 +99,16 @@ const TabBar = ({ onMenu }: { onMenu: () => void }) => {
                             className={cn('tab', active && 'is-active', pinned && 'pr-4')}
                         >
                             {/* Stretched link: the whole tab navigates, while the close button stays a real, focusable button */}
-                            <Link href={path} aria-current={active ? 'page' : undefined} className="flex min-w-0 flex-1 items-center gap-2 before:absolute before:inset-0 before:content-['']">
+                            <Link data-testid={`workspace-tab-${path.replaceAll('/', '-').replace(/^-/, '') || 'dashboard'}`} href={path} aria-current={active ? 'page' : undefined} className="flex min-w-0 flex-1 items-center gap-2 before:absolute before:inset-0 before:content-['']">
                                 {path === '/dashboard' && <LayoutDashboard />}
                                 {path === '/watchlist' && <Star />}
-                                <span className={cn('tab-label', isStock && 'mono text-[13px]')}>{tabLabel(path)}</span>
+                                    <span className={cn('tab-label', isStock && 'mono text-[13px]')}>{t(tabLabel(path) ?? '')}</span>
                             </Link>
                             {!pinned && (
                                 <button
+                                    data-testid={`workspace-tab-close-${path.replaceAll('/', '-').replace(/^-/, '')}`}
                                     type="button"
-                                    aria-label={`Close ${tabLabel(path)}`}
+                                    aria-label={t('Close {label}', { label: t(tabLabel(path) ?? '') })}
                                     className="tab-close relative z-10"
                                     onClick={() => closeTab(path)}
                                 >
@@ -116,7 +120,7 @@ const TabBar = ({ onMenu }: { onMenu: () => void }) => {
                 })}
             </div>
 
-            <button type="button" onClick={openSearch} className="chrome-btn -ml-2" aria-label="Open a stock" title="Open a stock (⌘K)">
+            <button data-testid="workspace-open-stock" type="button" onClick={openSearch} className="chrome-btn -ml-2" aria-label={t('Open a stock')} title={`${t('Open a stock')} (⌘K)`}>
                 <Plus />
             </button>
         </div>

@@ -1,6 +1,6 @@
 # OpenStock 下一阶段改造
 
-状态日期：2026-10-21。工作分支 codex/authentik-binance-i18n；阶段 0 已完成，阶段 1–4 待实施。本文记录用户已提出的需求和验收顺序，不代表功能已实现。
+状态日期：2026-10-22。用户指定工作分支 `openstock-kreeper`；SHA 相同且无 PR 的旧远端分支 `codex/authentik-binance-i18n` 已删除，main 与 upstream 保留。阶段 0–3 已实现，OpenStock/Adapter 已更新 OCI，Console 原生 ESM 入口已启用，Authentik 独立应用已配置。合成 fixture 浏览器验收与真实供应商行情验证通过；真实 SSO 首次登录/角色、真实 Binance 私有账户和旧账号清理尚未验收，不从配置完成推断登录成功。
 
 ## 阶段 0：迁移与基线
 
@@ -8,40 +8,48 @@
 - 建立 main 验证基线及 codex/ 功能分支、Node 22、CI、CodeGraph、前端定位和双层文档。
 - 本阶段不发布 OCI，不删除旧账号，不改变现有登录。
 
-## 阶段 1：Authentik 唯一登录与角色
+## 阶段 1：Authentik 唯一登录与角色（已部署，真实登录验收待完成）
 
-- 先核实实际 issuer/discovery、client id/secret、回调地址和 group/claim，不猜测配置。
-- 采用 OIDC，仅允许 Authentik 登录；移除本地注册、密码登录/重置及其他身份入口，同时禁用相应后端接口，不能仅隐藏按钮。
-- 使用受信 issuer + subject 作为身份依据，不按用户可填写的邮箱自动合并；管理员角色跟随受信 Authentik claims/group，默认普通用户。
-- 角色撤销与会话权限更新须有明确时效；后端独立校验权限，不能信任客户端标记。
-- 验收正常登录、拒绝未授权用户、管理员/普通用户隔离、角色降级生效、退出和登录失败处理；保留生产回滚点。
+- Better Auth 使用 generic OIDC provider；未配置完整 discovery URL、精确 issuer、client ID、client secret 时不启用 provider。
+- OIDC 库先验证 ID Token 签名/issuer/nonce，再以 issuer 与 sub 作为 provider identity；禁止按 email 隐式关联旧账号。
+- 角色只从已验证 ID Token 的配置 group claim 映射，默认普通用户；角色保存 token exp，管理员后端检查会在 token 到期后拒绝，group 变化在下次登录同步。
+- 本地密码登录、注册、密码重置和其他社交 provider 在 UI 与 Better Auth 后端均关闭。
+- authentik 已配置独立 `openstock` 应用/Provider、两个严格回调、openid/profile/email scope 与 `authentik Admins` 映射；凭据只在服务器环境中。
+- 两个公网入口已验证授权启动、S256 PKCE、nonce、host-only Secure/HttpOnly Cookie，以及无效授权码拒绝。真实浏览器回跳发生授权码失效，浏览器同时锁屏/挂起；尚未确认真实用户登录、管理员/普通用户隔离、角色变更和退出。
 
-## 阶段 2：个人设置绑定币安与资产
+## 阶段 2：个人设置绑定币安与资产（已部署，私人账户验收待完成）
 
-- 每个用户在个人设置填写、测试、更新、解绑自己的币安读取密钥，不是用币安替代 Authentik 登录。
-- 凭据仅服务端加密保存，加密主密钥与数据库分离；禁止回显原值、打印签名或发送给其他用户。
-- 优先现货余额、可用/冻结数量、市场估值与资产分布；账户类型范围按实际需求和授权核实。
-- 公共行情接 Binance；私有账户接口单独隔离，不能沿用共享行情缓存。所有请求以当前 session 用户为授权锚点。
-- 只读，不提供下单/划转/提现；建议用户绑定服务器出口 IP。若检测到危险权限，应明确阻止或提示并要求更换专用密钥。
-- 成本/盈亏需结合完整成交、手续费及转入转出；缺历史就显示不可计算，不伪造为零。
-- 验收跨用户越权、未登录、失效密钥、解密失败、限流、超时、解绑后缓存清除；真实账户测试由用户自己的受限密钥完成。
+- 个人设置提供绑定、更新、验证及解绑；凭据使用 AES-256-GCM 加密，密钥只经服务器环境注入，数据库字段默认不选择。
+- 私有资产 API/Server Action 从当前 session 取得 userId，不接受客户端 userId；响应 no-store，无共享个人资产缓存。
+- 只读取现货余额与 public ticker 估值；要求 enableReading、拒绝已知写权限及所有未知响应权限，没有成本、盈亏或交易操作。
+- 单测覆盖加密篡改、owner AAD、只读权限、估值、匿名拒绝和 owner 查询；真实受限 API key、出口 IP 限制及用户账户展示仍需实测。
 
-## 阶段 3：中英文与赞助广告清理
+## 阶段 3：中英文与赞助广告清理（已部署）
 
 - 提供简体中文 / English 切换及持久化；导航、个人设置、表单、错误、空态、提示、时间和数字格式统一适配。
 - 保持既有 OpenStock 设计；中文长文案、窄屏和桌面不溢出。TradingView 嵌入用供应商支持的 locale，不能承诺不可控 iframe 全翻译。
-- 移除赞助 CTA、捐赠入口、付费推广及相关无用路由/配置；审查第三方广告与跟踪时保持范围明确，不误删业务图表依赖。
+- 移除赞助 CTA、捐赠入口、付费推广及相关无用路由/配置，并移除不活跃用户营销触达；保留用户主动设置的价格提醒和订阅周报。
 - 保留 LICENSE、版权和必要来源署名；赞助宣传与法定许可义务分开处理。
 - 增加文案完整性、切换持久化、交互 locator 和源码守门测试。
+- TradingView 支持的 widget locale 跟随英文/简体中文；不可控的外部内容不承诺完整翻译。
+- 已移除 README/app sponsor 入口、Funding.yml、无关产品推广和不活跃用户营销触达；保留 LICENSE、版权与作者署名。
 
-## 阶段 4：发布与旧账号清理
+## 阶段 4：Console 发布与旧账号清理
 
-- 先完成 SSO、管理员映射和币安用户隔离验证，再备份 Mongo 和现有镜像/配置。
+- 已在发布前备份 Mongo、Authentik PostgreSQL、源码配置与两个应用镜像；仅更新 OpenStock/Adapter，保留 Mongo 与其他 10 个受保护容器。
+- Console 通过 `mount/navigate/unmount` 加载真实共享组件，不以 iframe 替代业务应用；两入口有独立 host-only 会话，不共享父域 Cookie。激活与回滚位置由[权威文档](project-context.md)维护。
 - 旧账号清理先列明集合、数量、关联数据及 dry-run；定向删除旧身份/会话，不能删库、删卷或影响其他服务。
 - 用户已允许清理旧 OpenStock 账号，但在新 SSO 可用前不执行，避免锁站和丢失新绑定。
 - 发布只更新 OpenStock/Adapter，保护正式 Mongo 卷、其他应用和 Tunnel 路由。
 - 验收 HTTPS、唯一登录、管理员隔离、个人绑定、资产页面、中英文、广告清理和代表性 A/HK/US 行情；更新权威文档与 Wiki。
 
-## 当前依赖
+## 未完成验收
 
-Authentik OIDC 应用参数与角色 claim、币安用户读取密钥和账户范围需在实施时核实；这些不是初始化完成的阻塞，也不能猜测填入。当前分支只准备开发环境，不声称功能完成。
+- 已配置 Authentik issuer/discovery/client/callback/admin group；仍需解锁浏览器后验证首次真实 SSO、拒绝无权用户、管理员升降级及退出。
+- 由用户提供专用 Binance read-only Spot key，验证实际权限响应、IP allowlist、资产展示、解绑和密文 owner AAD。
+- 合成 fixture 在 1440/390/360px、六条业务路由检查布局、语言切换、浮层与卸载，通过 18 组布局且无 pageerror；不代表真实登录或 TradingView 第三方内容验收。
+- SSO 实测与旧用户 inventory/dry-run 前不清理生产账号；没有删除任何生产身份。
+
+## 当前依赖与生产状态
+
+Authentik 与 Binance 服务端加密主密钥已配置；仍缺用户自己的 Binance 只读 API key 和 Finnhub key。A/HK 真实报价/中文搜索、A 股日线与 Binance BTCUSDT 公开行情已验证；不声称真实持仓或原生美股行情可用。当前 OCI 仅允许 Authentik 登录，生产 SSO/角色验收未完成时必须保留旧身份和回滚材料。

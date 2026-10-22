@@ -8,10 +8,11 @@ import { hasFinnhubQuotes } from '@/lib/markets';
 import { getSession } from '@/lib/better-auth/auth';
 import { getAdapterQuote, searchAdapterStocks, type AdapterQuote } from '@/lib/market-adapter';
 import { hasAdapterQuotes } from '@/lib/markets';
+import { getBinancePublicQuote } from '@/lib/binance';
 
 const FINNHUB_BASE_URL = 'https://finnhub.io/api/v1';
 // Key pool: each free key has its own 60 req/min, so N keys = N x the quota. Rotated per request.
-const FINNHUB_KEYS = (process.env.FINNHUB_API_KEYS || process.env.NEXT_PUBLIC_FINNHUB_API_KEY || process.env.FINNHUB_API_KEY || '')
+const FINNHUB_KEYS = (process.env.FINNHUB_API_KEYS || '')
     .split(',')
     .map((k) => k.trim())
     .filter(Boolean);
@@ -166,6 +167,7 @@ function getExchangeLabel(symbol: string, exchange?: string) {
 }
 
 export async function getQuote(symbol: string, revalidateSeconds = 0) {
+    if (symbol.toUpperCase().startsWith('BINANCE:')) return getBinancePublicQuote(symbol, revalidateSeconds);
     if (hasAdapterQuotes(symbol)) return getAdapterQuote(symbol);
     try {
         const url = `${FINNHUB_BASE_URL}/quote?symbol=${encodeURIComponent(symbol)}`;
@@ -180,13 +182,17 @@ export async function getQuote(symbol: string, revalidateSeconds = 0) {
 // Shared, short-lived quotes for anything shown live on screen (pages and /api/quotes)
 export async function getLiveQuotes(symbols: string[]) {
     const quotes = await Promise.all(symbols.map(async (s) => {
-        if (hasFinnhubQuotes(s) || hasAdapterQuotes(s)) return getQuote(s, LIVE_QUOTE_TTL);
+        if (hasFinnhubQuotes(s) || hasAdapterQuotes(s) || s.toUpperCase().startsWith('BINANCE:')) return getQuote(s, LIVE_QUOTE_TTL);
         return null;
     }));
     return Object.fromEntries(symbols.map((s, i) => [s, quotes[i]?.c ? quotes[i] : null]));
 }
 
 export async function getCompanyProfile(symbol: string) {
+    if (symbol.toUpperCase().startsWith('BINANCE:')) {
+        const ticker = symbol.slice('BINANCE:'.length).toUpperCase();
+        return { currency: ticker.endsWith('USDT') ? 'USDT' : 'USD', exchange: 'BINANCE', name: ticker, ticker };
+    }
     if (hasAdapterQuotes(symbol)) {
         const quote = await getAdapterQuote(symbol);
         return quote ? {

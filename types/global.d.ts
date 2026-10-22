@@ -71,6 +71,8 @@ declare global {
         id: string;
         name: string;
         email: string;
+        role: 'admin' | 'user';
+        roleClaimExpiresAt?: number;
     };
 
     type Stock = {

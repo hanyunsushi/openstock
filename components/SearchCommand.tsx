@@ -6,6 +6,7 @@ import { ArrowUpRight, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { searchStocks } from "@/lib/actions/finnhub.actions";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useLocale } from '@/components/LocaleProvider';
 
 const OPEN_SEARCH_EVENT = 'open-search';
 
@@ -13,10 +14,11 @@ const OPEN_SEARCH_EVENT = 'open-search';
 export const openSearch = () => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
 
 export const SearchButton = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-    <button type="button" onClick={openSearch} className={className}>{children}</button>
+    <button data-testid="open-stock-search" type="button" onClick={openSearch} className={className}>{children}</button>
 );
 
 export default function SearchCommand({ initialStocks }: { initialStocks: StockWithWatchlistStatus[] }) {
+    const { t } = useLocale();
     const [open, setOpen] = useState(false)
     const [searchTerm, setSearchTerm] = useState("")
     const [loading, setLoading] = useState(false)
@@ -75,25 +77,26 @@ export default function SearchCommand({ initialStocks }: { initialStocks: StockW
     return (
         <CommandDialog open={open} onOpenChange={setOpen} className="search-dialog">
             <div className="search-field">
-                <CommandInput value={searchTerm} onValueChange={setSearchTerm} placeholder="Search by company or symbol" className="search-input" />
+                <CommandInput data-testid="stock-search-input" value={searchTerm} onValueChange={setSearchTerm} placeholder={t('Search by company or symbol')} className="search-input" />
                 {loading && <Loader2 className="search-loader" />}
             </div>
             <CommandList className="search-list">
                 {loading ? (
-                    <CommandEmpty className="search-list-empty">Searching</CommandEmpty>
+                    <CommandEmpty className="search-list-empty">{t('Searching')}</CommandEmpty>
                 ) : displayStocks?.length === 0 ? (
                     <div className="search-list-indicator">
-                        {isSearchMode ? `Nothing matches “${searchTerm.trim()}”` : 'No stocks available'}
+                        {isSearchMode ? `${t('Nothing matches “{query}”', { query: searchTerm.trim() })}` : t('No stocks available')}
                     </div>
                 ) : (
                     <ul>
                         <li className="search-count">
-                            {isSearchMode ? 'Results' : 'Popular'}
+                            {t(isSearchMode ? 'Results' : 'Popular')}
                             <span className="num"> · {displayStocks?.length || 0}</span>
                         </li>
                         {displayStocks?.map((stock) => (
                             <li key={stock.symbol} className="search-item">
                                 <Link
+                                    data-testid={`stock-search-result-${stock.symbol}`}
                                     href={`/stocks/${stock.symbol}`}
                                     onClick={handleSelectStock}
                                     className="search-item-link group"

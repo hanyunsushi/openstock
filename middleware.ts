@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionCookie } from "better-auth/cookies";
 
-const PUBLIC_PATHS = new Set(['/', '/about', '/help', '/terms', '/api-docs', '/sponsor']);
+const PUBLIC_PATHS = new Set(['/', '/about', '/help', '/terms', '/api-docs']);
 
 export async function middleware(request: NextRequest) {
     // The marketing site is public
     if (PUBLIC_PATHS.has(request.nextUrl.pathname)) return NextResponse.next();
 
-    const sessionCookie = getSessionCookie(request);
+    const sessionCookie = getSessionCookie(request, { cookiePrefix: 'openstock' });
 
     // Check cookie presence - prevents obviously unauthorized users
     if (!sessionCookie) {

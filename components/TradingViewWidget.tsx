@@ -4,6 +4,7 @@ import React, { memo, useState, useEffect } from 'react';
 import useTradingViewWidget from "@/hooks/useTradingViewWidget";
 import { cn } from "@/lib/utils";
 import { Maximize2, Minimize2 } from 'lucide-react';
+import { useLocale } from '@/components/LocaleProvider';
 
 interface TradingViewWidgetProps {
     scriptUrl: string;
@@ -15,6 +16,7 @@ interface TradingViewWidgetProps {
 
 // Fullscreen resizes the same element in place: moving or re-creating the embed would reset the chart.
 const TradingViewWidget = ({ scriptUrl, config, height = 600, className, allowExpand = false }: TradingViewWidgetProps) => {
+    const { t } = useLocale();
     const [isExpanded, setIsExpanded] = useState(false);
 
     useEffect(() => {
@@ -40,11 +42,12 @@ const TradingViewWidget = ({ scriptUrl, config, height = 600, className, allowEx
             >
                 {allowExpand && (
                     <button
+                        data-testid="tradingview-fullscreen"
                         type="button"
                         onClick={() => setIsExpanded(!isExpanded)}
                         className={cn("icon-btn absolute top-2 right-2 z-10 bg-card/80", !isExpanded && "opacity-0 group-hover:opacity-100 focus-visible:opacity-100")}
-                        aria-label={isExpanded ? "Exit full screen" : "Full screen"}
-                        title={isExpanded ? "Exit full screen (Esc)" : "Full screen"}
+                        aria-label={t(isExpanded ? 'Exit full screen' : 'Full screen')}
+                        title={t(isExpanded ? 'Exit full screen (Esc)' : 'Full screen')}
                     >
                         {isExpanded ? <Minimize2 /> : <Maximize2 />}
                     </button>

@@ -24,8 +24,7 @@ export async function updateProfile(input: ProfileInput) {
         || !isOption(RISK_TOLERANCE_OPTIONS, input.riskTolerance)
         || !isOption(PREFERRED_INDUSTRIES, input.preferredIndustry)) {
         return { success: false, error: 'Pick one option in each group.' };
-    }
-
+}
     try {
         await auth.api.updateUser({
             headers: await headers(),
@@ -42,18 +41,5 @@ export async function updateProfile(input: ProfileInput) {
     } catch (e) {
         console.error('Profile update failed', e);
         return { success: false, error: 'Couldn’t save your profile.' };
-    }
-}
-
-export async function changePassword({ currentPassword, newPassword }: { currentPassword: string; newPassword: string }) {
-    try {
-        await auth.api.changePassword({
-            headers: await headers(),
-            body: { currentPassword, newPassword, revokeOtherSessions: true },
-        });
-        return { success: true };
-    } catch (e) {
-        console.error('Password change failed', e);
-        return { success: false, error: 'Current password is incorrect, or the new one is too short.' };
     }
 }

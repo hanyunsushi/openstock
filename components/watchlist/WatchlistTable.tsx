@@ -12,11 +12,14 @@ import { SearchButton } from "@/components/SearchCommand";
 import { formatNumber, formatPrice } from "@/lib/utils";
 import { hasFinnhubQuotes } from "@/lib/markets";
 import type { getWatchlistData } from "@/lib/actions/finnhub.actions";
+import { useLocale } from '@/components/LocaleProvider';
 
 type Row = Awaited<ReturnType<typeof getWatchlistData>>[number];
 const SUGGESTIONS = ['AAPL', 'NVDA', 'MSFT', 'TSLA', 'AMZN'];
 
 export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) {
+    const { locale, t } = useLocale();
+    const numberLocale = locale === 'zh-CN' ? 'zh-CN' : 'en-US';
     const [baseRows, setBaseRows] = useState(initialRows);
     const live = useLiveQuotes(baseRows.map((r) => r.symbol));
 
@@ -32,12 +35,12 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
         return (
             <div className="empty-state">
                 <span className="empty-icon"><Star className="size-5" /></span>
-                <h3>Nothing on your watchlist yet</h3>
-                <p className="max-w-sm">Search for a company and star it to track its price here and set alerts.</p>
-                <SearchButton className="btn btn-primary mt-3"><Search /> Search stocks</SearchButton>
+                <h3>{t('Nothing on your watchlist yet')}</h3>
+                <p className="max-w-sm">{t('Search for a company and star it to track its price here and set alerts.')}</p>
+                <SearchButton className="btn btn-primary mt-3"><Search /> {t('Search stocks')}</SearchButton>
                 <div className="mt-4 flex flex-wrap justify-center gap-1.5">
                     {SUGGESTIONS.map((s) => (
-                        <Link key={s} href={`/stocks/${s}`} className="pill mono h-7 px-3 hover:bg-hover hover:text-foreground">{s}</Link>
+                        <Link data-testid={`watchlist-suggestion-${s}`} key={s} href={`/stocks/${s}`} className="pill mono h-7 px-3 hover:bg-hover hover:text-foreground">{s}</Link>
                     ))}
                 </div>
             </div>
@@ -49,19 +52,19 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
             <table className="data-table">
                 <thead>
                     <tr>
-                        <th>Company</th>
-                        <th className="is-num">Price</th>
-                        <th className="is-num">Today</th>
-                        <th className="is-num">Change</th>
-                        <th className="is-num">Market cap</th>
-                        <th className="w-[88px]"><span className="sr-only">Actions</span></th>
+                        <th>{t('Company')}</th>
+                        <th className="is-num">{t('Price')}</th>
+                        <th className="is-num">{t('Today')}</th>
+                        <th className="is-num">{t('Change')}</th>
+                        <th className="is-num">{t('Market cap')}</th>
+                        <th className="w-[88px]"><span className="sr-only">{t('Actions')}</span></th>
                     </tr>
                 </thead>
                 <tbody>
                     {rows.map((row) => (
                         <tr key={row.symbol}>
                             <td className="max-w-[320px]">
-                                <Link href={`/stocks/${row.symbol}`} className="group flex items-center gap-3">
+                                <Link data-testid={`watchlist-stock-${row.symbol}`} href={`/stocks/${row.symbol}`} className="group flex items-center gap-3">
                                     {row.logo ? (
                                         <span className="logo-well"><img src={row.logo} alt="" className="size-full object-contain p-1" /></span>
                                     ) : (
@@ -74,21 +77,21 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
                                 </Link>
                             </td>
                             <td className="is-num font-semibold text-foreground">
-                                <PriceFlash value={row.price} className="px-1">{row.price ? formatPrice(row.price, row.currency) : '—'}</PriceFlash>
+                                <PriceFlash value={row.price} className="px-1">{row.price ? formatPrice(row.price, row.currency, numberLocale) : '—'}</PriceFlash>
                             </td>
-                            <td className="is-num"><ChangePill value={row.price ? row.changePercent : null} /></td>
-                            <td className="is-num text-muted-foreground">{row.price ? `${row.change > 0 ? '+' : ''}${row.change.toFixed(2)}` : '—'}</td>
-                            <td className="is-num text-muted-foreground">{row.marketCap ? formatNumber(row.marketCap) : '—'}</td>
+                            <td className="is-num"><ChangePill value={row.price ? row.changePercent : null} locale={numberLocale} /></td>
+                            <td className="is-num text-muted-foreground">{row.price ? `${row.change > 0 ? '+' : ''}${row.change.toLocaleString(numberLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—'}</td>
+                            <td className="is-num text-muted-foreground">{row.marketCap ? formatNumber(row.marketCap, numberLocale) : '—'}</td>
                             <td>
                                 <div className="flex items-center justify-end gap-1">
                                     {hasFinnhubQuotes(row.symbol) ? (
                                         <CreateAlertModal symbol={row.symbol} currentPrice={row.price} currency={row.currency}>
-                                            <button type="button" className="icon-btn" title={`Set a price alert for ${row.symbol}`} aria-label={`Set a price alert for ${row.symbol}`}>
+                                            <button data-testid={`watchlist-alert-${row.symbol}`} type="button" className="icon-btn" title={t('Set a price alert for {symbol}', { symbol: row.symbol })} aria-label={t('Set a price alert for {symbol}', { symbol: row.symbol })}>
                                                 <Bell />
                                             </button>
                                         </CreateAlertModal>
                                     ) : (
-                                        <span className="icon-btn opacity-40" title="Alerts are available for US stocks and crypto"><Bell /></span>
+                                        <span className="icon-btn opacity-40" title={t('Alerts are available for US stocks and crypto')}><Bell /></span>
                                     )}
                                     <WatchlistButton
                                         symbol={row.symbol}
