@@ -1,11 +1,15 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
-import Sidebar from "@/components/shell/Sidebar";
-import TabBar from "@/components/shell/TabBar";
-import SearchCommand from "@/components/SearchCommand";
-import { cn } from "@/lib/utils";
+import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import Sidebar from '@/components/shell/Sidebar';
+import TabBar from '@/components/shell/TabBar';
+import SearchCommand from '@/components/SearchCommand';
+import { useLocale } from '@/components/LocaleProvider';
+import { cn } from '@/lib/utils';
+import { AnimatePresence, motion } from 'framer-motion';
+import PageTransition from '@/components/motion/PageTransition';
+import { useReducedMotion } from '@/components/motion/useReducedMotion';
 
 type AppShellProps = {
     user: User;
@@ -13,44 +17,138 @@ type AppShellProps = {
     initialStocks: StockWithWatchlistStatus[];
     children: React.ReactNode;
 };
-
-const AppShell = ({ user, watchlist, initialStocks, children }: AppShellProps) => {
+export default function AppShell({
+    user,
+    watchlist,
+    initialStocks,
+    children,
+}: AppShellProps) {
     const pathname = usePathname();
+    const { t } = useLocale();
+    const reduce = useReducedMotion();
     const [navOpen, setNavOpen] = useState(false);
+    const [collapsed, setCollapsed] = useState(false);
+    const [desktop, setDesktop] = useState(true);
     const workspaceRef = useRef<HTMLElement>(null);
-
-    // The workspace is the scroll container, so reset it on navigation
+    const drawerRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const media = matchMedia('(min-width: 1024px)');
+        const update = () => setDesktop(media.matches);
+        update();
+        media.addEventListener('change', update);
+        return () => media.removeEventListener('change', update);
+    }, []);
     useEffect(() => {
         setNavOpen(false);
         workspaceRef.current?.scrollTo({ top: 0 });
     }, [pathname]);
-
+    useEffect(() => {
+        if (!navOpen) return;
+        const previous = document.activeElement as HTMLElement | null;
+        const drawer = drawerRef.current;
+        const focusables = () =>
+            Array.from(
+                drawer?.querySelectorAll<HTMLElement>('a,button') ?? []
+            ).filter(
+                (el) =>
+                    el.getClientRects().length && !el.hasAttribute('disabled')
+            );
+        focusables()[0]?.focus();
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setNavOpen(false);
+            if (event.key !== 'Tab') return;
+            const elements = focusables();
+            const first = elements[0],
+                last = elements.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+            }
+        };
+        const onResize = () => {
+            if (window.innerWidth >= 1024) setNavOpen(false);
+        };
+        window.addEventListener('keydown', onKey);
+        window.addEventListener('resize', onResize);
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            window.removeEventListener('resize', onResize);
+            previous?.focus();
+        };
+    }, [navOpen]);
     return (
-        <div className="shell">
-            <div
-                className={cn(
-                    'min-h-0 max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-[272px] max-lg:transition-transform max-lg:duration-200',
-                    navOpen ? 'max-lg:translate-x-0' : 'max-lg:-translate-x-full',
-                )}
+        <div className={cn('shell', collapsed && 'is-collapsed')}>
+            <a
+                data-testid="skip-to-content"
+                href="#main-content"
+                className="skip-link"
             >
-                <Sidebar user={user} watchlist={watchlist} />
+                {t('Skip to content')}
+            </a>
+            <div
+                ref={drawerRef}
+                inert={(!desktop && !navOpen) || undefined}
+                data-testid="sidebar-drawer"
+                id="openstock-sidebar"
+                onClick={(event) => {
+                    if (
+                        event.target instanceof Element &&
+                        event.target.closest('a[href]')
+                    )
+                        setNavOpen(false);
+                }}
+                role={navOpen ? 'dialog' : undefined}
+                aria-modal={navOpen || undefined}
+                aria-label={navOpen ? t('Main navigation') : undefined}
+                className={cn('sidebar-drawer', navOpen && 'is-open')}
+            >
+                <Sidebar
+                    watchlist={watchlist}
+                    collapsed={collapsed && desktop}
+                    mobile={!desktop}
+                    onCollapse={() => setCollapsed((value) => !value)}
+                    onDismiss={() => setNavOpen(false)}
+                />
             </div>
-            {navOpen && (
-                <div className="fixed inset-0 z-40 bg-page/60 backdrop-blur-[2px] lg:hidden" onClick={() => setNavOpen(false)} />
-            )}
-
-            <div className="shell-container">
+            <AnimatePresence>
+                {navOpen && (
+                    <motion.div
+                        data-testid="sidebar-backdrop"
+                        aria-hidden="true"
+                        className="fixed inset-0 z-40 bg-black/20 backdrop-blur-[3px] lg:hidden"
+                        onClick={() => setNavOpen(false)}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: reduce ? 0 : 0.2 }}
+                    />
+                )}
+            </AnimatePresence>
+            <div className="shell-container" inert={navOpen || undefined}>
                 <div className="app">
-                    <TabBar onMenu={() => setNavOpen(true)} />
-                    <main ref={workspaceRef} className={cn('workspace', pathname === '/dashboard' && 'is-first-tab')}>
-                        <div className="workspace-inner">{children}</div>
+                    <TabBar
+                        user={user}
+                        onMenu={() => setNavOpen(true)}
+                        menuOpen={navOpen}
+                    />
+                    <main
+                        ref={workspaceRef}
+                        id="main-content"
+                        tabIndex={-1}
+                        className="workspace"
+                    >
+                        <div className="workspace-inner">
+                            <PageTransition routeKey={pathname}>
+                                {children}
+                            </PageTransition>
+                        </div>
                     </main>
                 </div>
             </div>
-
             <SearchCommand initialStocks={initialStocks} />
         </div>
     );
-};
-
-export default AppShell;
+}

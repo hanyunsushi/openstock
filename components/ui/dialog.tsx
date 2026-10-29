@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
-import { XIcon } from "lucide-react"
+import { XIcon } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { useLocale } from "@/components/LocaleProvider"
@@ -41,7 +41,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-page/60 backdrop-blur-[3px]",
+        "fixed inset-0 z-50 bg-black/20 backdrop-blur-[3px]",
         className
       )}
       {...props}
@@ -64,7 +64,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "bg-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border border-line p-6 shadow-[0_0_0_4px_var(--frame),0_24px_60px_oklch(0_0_0/0.55)] duration-200 sm:max-w-lg",
+          "dialog-panel",
           className
         )}
         {...props}
@@ -74,7 +74,7 @@ function DialogContent({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             data-testid="dialog-close"
-            className="absolute top-4 right-4 grid size-8 place-items-center rounded-full text-faint transition-[background-color,color,transform] hover:bg-hover hover:text-foreground active:scale-94 focus-visible:ring-2 focus-visible:ring-ring focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className="icon-btn absolute top-3 right-3"
           >
             <XIcon />
             <span className="sr-only">{t("Close")}</span>

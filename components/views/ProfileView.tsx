@@ -2,59 +2,131 @@
 
 import React from 'react';
 import { useLocale } from '@/components/LocaleProvider';
-import { Bell, ShieldCheck, Star } from 'lucide-react';
+import { Bell, ShieldCheck, Star } from '@/components/icons';
 import Panel from '@/components/Panel';
+import IdentityAvatar from '@/components/IdentityAvatar';
+import AnimatedNumber from '@/components/motion/AnimatedNumber';
 import ProfileForm from '@/components/profile/ProfileForm';
 import BinanceSettings from '@/components/profile/BinanceSettings';
+import MarketColorSettings from '@/components/profile/MarketColorSettings';
 import { alertsEnabled } from '@/lib/market-data';
-export type ProfileUser = { name:string; email:string; createdAt:string | Date; role?:string | null; country?:string | null; investmentGoals?:string | null; riskTolerance?:string | null; preferredIndustry?:string | null };
-export default function ProfileView({ user, connection, watchlist, alerts, encryptionConfigured }: { user:ProfileUser; connection:React.ComponentProps<typeof BinanceSettings>['connection']; watchlist:unknown[]; alerts:{triggered?:boolean}[]; encryptionConfigured:boolean }) {
+export type ProfileUser = {
+    name: string;
+    email: string;
+    createdAt: string | Date;
+    role?: string | null;
+    country?: string | null;
+    investmentGoals?: string | null;
+    riskTolerance?: string | null;
+    preferredIndustry?: string | null;
+};
+export default function ProfileView({
+    user,
+    connection,
+    watchlist,
+    alerts,
+    encryptionConfigured,
+}: {
+    user: ProfileUser;
+    connection: React.ComponentProps<typeof BinanceSettings>['connection'];
+    watchlist: unknown[];
+    alerts: { triggered?: boolean }[];
+    encryptionConfigured: boolean;
+}) {
     const { locale, t } = useLocale();
-    const activeAlerts = alerts.filter((a: { triggered?: boolean }) => !a.triggered).length;
-    const memberSince = new Date(user.createdAt).toLocaleDateString(locale === 'zh-CN' ? 'zh-CN' : 'en-US', { month: 'long', year: 'numeric' });
-
+    const activeAlerts = alerts.filter((a) => !a.triggered).length;
+    const memberSince = new Date(user.createdAt).toLocaleDateString(
+        locale === 'zh-CN' ? 'zh-CN' : 'en-US',
+        { month: 'long', year: 'numeric' }
+    );
     const stats = [
-        { label: t('Watching'), value: watchlist.length, icon: Star },
-        { label: alertsEnabled ? 'Active alerts' : 'Paused alerts', value: activeAlerts, icon: Bell },
-        { label: 'Access role', value: t(user.role === 'admin' ? 'Administrator' : 'User'), icon: ShieldCheck },
+        { label: 'Watching', value: watchlist.length, icon: Star },
+        {
+            label: alertsEnabled ? 'Active alerts' : 'Paused alerts',
+            value: activeAlerts,
+            icon: Bell,
+        },
+        {
+            label: 'Access role',
+            value: t(user.role === 'admin' ? 'Administrator' : 'User'),
+            icon: ShieldCheck,
+        },
     ];
-
     return (
         <>
-            <section className="hatch">
-                <div className="card flex flex-wrap items-center gap-4 p-5">
-                    <span className="grid size-14 flex-none place-items-center rounded-full bg-brand-soft text-[22px] font-bold text-brand-ink">
-                        {user.name?.[0]?.toUpperCase() ?? '?'}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                        <h1 className="truncate text-[22px] font-bold tracking-[-0.03em]">{user.name}</h1>
-                        <p className="truncate text-faint">{user.email} · {t('member since')} {memberSince}</p>
-                    </div>
+            <header className="page-head">
+                <div>
+                    <h1 className="page-title">{t('Personal settings')}</h1>
+                    <p className="page-sub">
+                        {t('Manage your account and investment preferences')}
+                    </p>
                 </div>
-                <div className="bento mt-[3px]">
+            </header>
+            {/* 展示信息模块 / 区分-身份牌：账户身份与真实权限分开呈现。 */}
+            <section className="hatch">
+                <div className="card profile-identity">
+                    <IdentityAvatar
+                        name={user.name}
+                        className="size-12 text-xl"
+                    />
+                    <div className="min-w-0 flex-1">
+                        <h2 className="truncate text-xl">{user.name}</h2>
+                        <p className="truncate text-xs text-faint">
+                            {user.email}
+                        </p>
+                    </div>
+                    <p className="text-xs text-faint">
+                        {t('member since')}{' '}
+                        <span className="num">{memberSince}</span>
+                    </p>
+                </div>
+                <div className="bento profile-stats">
                     {stats.map(({ label, value, icon: Icon }) => (
-                        <div key={label} className="bento-tile col-span-4 gap-2.5 max-lg:col-span-12">
-                            <div className="bento-head"><span className="bento-ico"><Icon /></span>{t(label)}</div>
-                            <p className="bento-value text-[26px]">{value}</p>
+                        <div key={label} className="bento-tile">
+                            <div className="bento-head">
+                                <span className="bento-ico">
+                                    <Icon aria-hidden="true" />
+                                </span>
+                                {t(label)}
+                            </div>
+                            <p
+                                className={
+                                    typeof value === 'number'
+                                        ? 'bento-value'
+                                        : 'bento-value role-value'
+                                }
+                            >
+                                {typeof value === 'number' ? <AnimatedNumber value={value} format={number => Math.round(number).toLocaleString(locale === 'zh-CN' ? 'zh-CN' : 'en-US')} /> : value}
+                            </p>
                         </div>
                     ))}
                 </div>
             </section>
-
-            <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(320px,420px)]">
-                <Panel title={t('Details')} sub={t('Your name and what your welcome email is tailored to')}>
+            <Panel title={t('Display preferences')} sub={t('Choose how price changes appear across OpenStock')}><MarketColorSettings/></Panel>
+            <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,1fr)]">
+                <Panel
+                    title={t('Details')}
+                    sub={t(
+                        'Your name and what your welcome email is tailored to'
+                    )}
+                >
                     <ProfileForm
                         initial={{
                             name: user.name,
                             country: user.country ?? 'US',
                             investmentGoals: user.investmentGoals ?? 'Growth',
                             riskTolerance: user.riskTolerance ?? 'Medium',
-                            preferredIndustry: user.preferredIndustry ?? 'Technology',
+                            preferredIndustry:
+                                user.preferredIndustry ?? 'Technology',
                         }}
                     />
                 </Panel>
-
-                <Panel title={t('Binance account')} sub={t('Connect your personal spot account with a read-only API key')}>
+                <Panel
+                    title={t('Binance account')}
+                    sub={t(
+                        'Connect your personal spot account with a read-only API key'
+                    )}
+                >
                     <BinanceSettings
                         connection={connection}
                         encryptionConfigured={encryptionConfigured}

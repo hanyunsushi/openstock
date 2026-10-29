@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BellRing, Trash2 } from "lucide-react";
+import { BellRing, Trash2 } from "@/components/icons";
 import { toast } from "sonner";
 import { deleteAlert } from "@/lib/actions/alert.actions";
 import { alertsEnabled } from "@/lib/market-data";
@@ -24,7 +24,7 @@ const statusOf = (alert: AlertRow) => {
     if (!alertsEnabled) return { label: 'Paused', className: 'pill' };
     if (alert.expiresAt && new Date(alert.expiresAt) < new Date()) return { label: 'Expired', className: 'pill' };
     if (alert.active === false) return { label: 'Paused', className: 'pill' };
-    return { label: 'Watching', className: 'pill is-up' };
+    return { label: 'Watching', className: 'pill is-success' };
 };
 
 export default function AlertsPanel({ alerts }: { alerts: AlertRow[] }) {

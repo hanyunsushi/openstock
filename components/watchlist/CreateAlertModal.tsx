@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useLocale } from '@/components/LocaleProvider';
+import LoadingIndicator from '@/components/LoadingIndicator';
 
 interface CreateAlertModalProps {
     symbol: string;
@@ -70,28 +71,18 @@ export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD
                         </div>
 
                         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                            <div className="grid grid-cols-2 gap-1 rounded-[12px] bg-page p-1" role="radiogroup" aria-label={t('Condition')}>
+                            <fieldset className="flex flex-wrap gap-2"><legend className="form-label mb-2">{t('Condition')}</legend>
                                 {CONDITIONS.map(({ value, label }) => (
-                                    <button
-                                        data-testid={`alert-condition-${value.toLowerCase()}`}
-                                        key={value}
-                                        type="button"
-                                        role="radio"
-                                        aria-checked={condition === value}
-                                        onClick={() => setCondition(value)}
-                                        className={cn(
-                                            'h-9 rounded-[9px] font-semibold transition-colors',
-                                            condition === value ? 'bg-hover text-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]' : 'text-faint hover:text-foreground',
-                                        )}
-                                    >
+                                    <label key={value} className="choice-option">
+                                        <input data-testid={`alert-condition-${value.toLowerCase()}`} type="radio" name="alert-condition" value={value} checked={condition === value} onChange={() => setCondition(value)} />
                                         {t(label)}
-                                    </button>
+                                    </label>
                                 ))}
-                            </div>
+                            </fieldset>
 
                             <label className="flex flex-col gap-2">
                                 <span className="form-label">{t('Target price')}</span>
-                                <span className="flex h-12 items-center gap-2 rounded-[11px] border border-line bg-page px-3 focus-within:border-brand">
+                                <span className="flex h-11 items-center gap-2 rounded-[18px] border border-line-strong bg-page px-3 focus-within:border-brand">
                                     <span className="mono text-faint">{currency}</span>
                                     <input
                                         data-testid="alert-target-price"
@@ -115,8 +106,8 @@ export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD
                                 </span>
                             </label>
 
-                            <button data-testid="alert-submit" type="submit" disabled={loading || !(target > 0)} className="btn btn-primary h-11">
-                                {loading ? t('Setting alert') : t('Set alert')}
+                            <button data-testid="alert-submit" type="submit" disabled={loading || !(target > 0)} aria-busy={loading} className="btn btn-primary">
+                                {loading && <LoadingIndicator small />}{loading ? t('Setting alert') : t('Set alert')}
                             </button>
                         </form>
                     </>

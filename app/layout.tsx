@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import { cookies } from 'next/headers';
 import { LOCALE_COOKIE, type Locale } from '@/lib/i18n';
 import { LocaleProvider } from '@/components/LocaleProvider';
+import {MarketPreferencesProvider} from '@/components/MarketPreferencesProvider';
+import {MARKET_COLOR_COOKIE,parseMarketColors} from '@/lib/market-colors';
 import { Analytics } from '@vercel/analytics/next';
 import {Toaster} from "@/components/ui/sonner";
 import "./globals.css";
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
 
 export const metadata: Metadata = {
   title: "OpenStock",
@@ -28,17 +18,18 @@ export default async function RootLayout({
                                    }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const localeCookie = (await cookies()).get(LOCALE_COOKIE)?.value;
+    const cookieStore=await cookies();
+    const localeCookie = cookieStore.get(LOCALE_COOKIE)?.value;
     const locale: Locale = localeCookie === 'zh-CN' ? 'zh-CN' : 'en';
 
     return (
-        <html lang={locale} className="dark">
-            <body
-                className={`${jakarta.variable} ${plexMono.variable} font-sans antialiased`}
-            >
+        <html lang={locale}>
+            <body className="font-sans antialiased">
                 <LocaleProvider initialLocale={locale}>
+                    <MarketPreferencesProvider initialScheme={parseMarketColors(cookieStore.get(MARKET_COLOR_COOKIE)?.value)}>
                     {children}
                     <Toaster />
+                    </MarketPreferencesProvider>
                 </LocaleProvider>
                 <Analytics />
             </body>

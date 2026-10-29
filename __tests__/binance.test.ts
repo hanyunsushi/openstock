@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { assertBinanceReadOnly, valueBinanceBalances } from '@/lib/binance';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { assertBinanceReadOnly, valueBinanceBalances, getBinancePortfolio } from '@/lib/binance';
 import { decryptBinanceCredentials, encryptBinanceCredentials, signBinanceQuery } from '@/lib/binance-credentials';
 
 const encryptionKey = 'a'.repeat(64);
@@ -49,6 +49,7 @@ describe('Binance read-only permission validation', () => {
 });
 
 describe('Binance spot valuation', () => {
+    afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
     it('values stablecoins and bridge pairs while leaving unsupported assets unpriced', () => {
         const result = valueBinanceBalances([
             { asset: 'USDT', free: '12', locked: '3' },
@@ -63,5 +64,32 @@ describe('Binance spot valuation', () => {
             expect.objectContaining({ asset: 'USDT', total: 15, valueUsdt: 15 }),
             expect.objectContaining({ asset: 'ODD', total: 4, priceUsdt: null, valueUsdt: null }),
         ]);
+    });
+
+    it('combines bridge-pair performance, preserves balance quantities and tolerates unavailable tickers', async () => {
+        vi.stubEnv('BINANCE_CREDENTIALS_ENCRYPTION_KEY', encryptionKey);
+        let tickerFails = false;
+        const fetchMock = vi.fn(async (input: string) => {
+            const url = new URL(input);
+            let body: unknown;
+            if (url.pathname.endsWith('apiRestrictions')) body = { enableReading: true, enableWithdrawals: false };
+            else if (url.pathname.endsWith('/account')) body = { balances: [{ asset: 'ALT', free: '2', locked: '1' }, { asset: 'USDT', free: '20', locked: '0' }] };
+            else if (url.pathname.endsWith('/price')) body = [{ symbol: 'ALTBTC', price: '.001' }, { symbol: 'BTCUSDT', price: '60000' }];
+            else {
+                if (tickerFails) return new Response('{}', { status: 503 });
+                expect(JSON.parse(url.searchParams.get('symbols')!)).toEqual(['ALTBTC', 'BTCUSDT']);
+                body = [{ symbol: 'ALTBTC', priceChangePercent: '10', closeTime: 100000 }, { symbol: 'BTCUSDT', priceChangePercent: '-5', closeTime: 99000 }];
+            }
+            return new Response(JSON.stringify(body));
+        });
+        vi.stubGlobal('fetch', fetchMock);
+        const encrypted = encryptBinanceCredentials(credentials, 'user-a', encryptionKey);
+        const portfolio = await getBinancePortfolio(encrypted, 'user-a');
+        expect(portfolio.assets[0]).toMatchObject({ asset: 'ALT', free: 2, locked: 1, valueUsdt: 180, quoteTime: 99 });
+        expect(portfolio.assets[0].changePercent).toBeCloseTo(4.5);
+        expect(portfolio.assets[1]).toMatchObject({ asset: 'USDT', changePercent: 0 });
+        tickerFails = true;
+        const partial = await getBinancePortfolio(encrypted, 'user-a');
+        expect(partial.assets[0]).toMatchObject({ valueUsdt: 180, changePercent: null });
     });
 });

@@ -10,7 +10,7 @@ OCI 部署使用 `/home/ubuntu/openstock` 和 `docker compose -p openstock`。�
 
 密钥仅保存在服务器 `.env`，不得写入提交、文档或日志。`NEXT_PUBLIC_OPENSTOCK_DATA_MODE` 是构建时设置；Finnhub key 用服务端 `FINNHUB_API_KEYS`。
 
-保持 OpenStock 既有设计。修改交互控件时补 `data-testid`，运行 `node scripts/index-frontend.mjs` 验证变更控件；旧控件缺口是基线，不在行情部署任务中全量改造。
+前端采用 `kreeper-first-design-system`，修改视觉时先读取该 skill 与受影响专页；保持 React/Next.js、OpenStock 品牌、业务接口和权限边界。功能图标沿用户确认的 SF Symbols 真实默认/Fill 配对，方向箭头与品牌保留专项例外，具体合同见 `.llm-wiki/guides/frontend-design.md`。修改交互控件时补 `data-testid`，运行 `node scripts/index-frontend.mjs` 验证变更控件；旧控件缺口是基线，不在行情部署任务中全量改造。
 
 发布前运行 `npm test`、`npx tsc --noEmit` 和适配器专项单测，保留旧镜像/配置；发布后验证容器健康、认证及 A/HK 行情。公开域名和 Finnhub key 必须来自用户，不自动创建供应商账号或猜测域名。
 

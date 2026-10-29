@@ -1,12 +1,13 @@
 'use client';
 
 import Link from "next/link";
-import { LineChart } from "lucide-react";
+import { LineChart } from "@/components/icons";
 import ChangePill from "@/components/ChangePill";
 import PriceFlash from "@/components/PriceFlash";
 import { useLiveQuotes, type LiveQuote } from "@/hooks/useLiveQuotes";
 import { formatPrice } from "@/lib/utils";
 import { useLocale } from '@/components/LocaleProvider';
+import AnimatedNumber from '@/components/motion/AnimatedNumber';
 
 const formatAmount = (value: number, locale: string) =>
     value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: value < 1 ? 4 : 2 });
@@ -20,7 +21,7 @@ export default function PulseTile({ symbol, label, initial }: { symbol: string; 
     const isCrypto = symbol.startsWith('BINANCE:');
 
     return (
-        <Link data-testid={`pulse-${symbol}`} href={`/stocks/${encodeURIComponent(symbol)}`} className="bento-tile transition-colors hover:bg-hover/60">
+        <Link data-testid={`pulse-${symbol}`} href={`/stocks/${encodeURIComponent(symbol)}`} className="bento-tile">
             <div className="bento-head">
                 <span className="bento-ico"><LineChart /></span>
                 <span className="truncate">{label}</span>
@@ -28,7 +29,7 @@ export default function PulseTile({ symbol, label, initial }: { symbol: string; 
             </div>
             <PriceFlash value={quote?.c} className="bento-value self-start">
                 {quote?.c ? (
-                    isCrypto ? <>{formatAmount(quote.c, locale === 'zh-CN' ? 'zh-CN' : 'en-US')}<small> USDT</small></> : formatPrice(quote.c, quote.currency || 'USD', locale === 'zh-CN' ? 'zh-CN' : 'en-US')
+                    isCrypto ? <><AnimatedNumber value={quote.c} format={value => formatAmount(value, locale === 'zh-CN' ? 'zh-CN' : 'en-US')} /><small> USDT</small></> : <AnimatedNumber value={quote.c} format={value => formatPrice(value, quote.currency || 'USD', locale === 'zh-CN' ? 'zh-CN' : 'en-US')} />
                 ) : '—'}
             </PriceFlash>
             <div className="bento-foot">

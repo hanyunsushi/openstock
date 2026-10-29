@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Star } from "lucide-react";
+import LoadingIndicator from '@/components/LoadingIndicator';
+import { Star } from "@/components/icons";
 import { toast } from "sonner";
 import { addToWatchlist, removeFromWatchlist } from "@/lib/actions/watchlist.actions";
 import { cn } from "@/lib/utils";
@@ -47,15 +48,15 @@ const WatchlistButton = ({ symbol, company, isInWatchlist, variant = "button", o
 
     if (variant === "icon") {
         return (
-            <button data-testid={`watchlist-toggle-${symbol}`} type="button" onClick={handleClick} disabled={loading} className={cn('icon-btn', added && 'is-on')} title={label} aria-label={label} aria-pressed={added}>
-                <Star fill={added ? 'currentColor' : 'none'} />
+            <button data-testid={`watchlist-toggle-${symbol}`} type="button" onClick={handleClick} disabled={loading} aria-busy={loading} className={cn('icon-btn watch-toggle', added && 'is-on')} title={label} aria-label={label} aria-pressed={added}>
+                {loading ? <LoadingIndicator small /> : <Star selected={added} />}
             </button>
         );
     }
 
     return (
-        <button data-testid={`watchlist-toggle-${symbol}`} type="button" onClick={handleClick} disabled={loading} className={cn('btn btn-ghost', added && 'is-on')} aria-pressed={added}>
-            <Star fill={added ? 'currentColor' : 'none'} />
+        <button data-testid={`watchlist-toggle-${symbol}`} type="button" onClick={handleClick} disabled={loading} aria-busy={loading} className={cn('btn btn-ghost watch-toggle', added && 'is-on')} aria-pressed={added}>
+            {loading ? <LoadingIndicator small /> : <Star selected={added} />}
             {t(added ? 'Watching' : 'Watch')}
         </button>
     );

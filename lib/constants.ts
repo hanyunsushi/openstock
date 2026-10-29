@@ -39,21 +39,21 @@ export const CONDITION_OPTIONS = [
 type SymbolGroup = { title: string; symbols: [symbol: string, name: string][] };
 
 export const marketOverviewConfig = (groups: SymbolGroup[], locale = 'en') => ({
-    colorTheme: 'dark',
+    colorTheme: 'light',
     dateRange: '12M',
     locale,
     largeChartUrl: '',
     isTransparent: true,
     showFloatingTooltip: true,
-    plotLineColorGrowing: '#47d9bb', // brand teal (oklch 0.80 0.13 176)
-    plotLineColorFalling: '#47d9bb',
+    plotLineColorGrowing: '#0088ff',
+    plotLineColorFalling: '#0088ff',
     gridLineColor: 'rgba(240, 243, 250, 0)',
-    scaleFontColor: '#adaba3', // --muted
-    belowLineFillColorGrowing: 'rgba(71, 217, 187, 0.12)',
-    belowLineFillColorFalling: 'rgba(71, 217, 187, 0.12)',
-    belowLineFillColorGrowingBottom: 'rgba(71, 217, 187, 0)',
-    belowLineFillColorFallingBottom: 'rgba(71, 217, 187, 0)',
-    symbolActiveColor: 'rgba(71, 217, 187, 0.08)',
+    scaleFontColor: '#666666',
+    belowLineFillColorGrowing: 'rgba(0, 136, 255, 0.12)',
+    belowLineFillColorFalling: 'rgba(0, 136, 255, 0.12)',
+    belowLineFillColorGrowingBottom: 'rgba(0, 136, 255, 0)',
+    belowLineFillColorFallingBottom: 'rgba(0, 136, 255, 0)',
+    symbolActiveColor: 'rgba(0, 136, 255, 0.08)',
     tabs: groups.map(({ title, symbols }) => ({ title, symbols: symbols.map(([s, d]) => ({ s, d })) })),
     support_host: 'https://www.tradingview.com',
     showSymbolLogo: true,
@@ -63,7 +63,7 @@ export const marketOverviewConfig = (groups: SymbolGroup[], locale = 'en') => ({
 export const marketQuotesConfig = (groups: SymbolGroup[], locale = 'en') => ({
     locale,
     showSymbolLogo: true,
-    colorTheme: 'dark',
+    colorTheme: 'light',
     isTransparent: true,
     symbolsGroups: groups.map(({ title, symbols }) => ({ name: title, symbols: symbols.map(([name, displayName]) => ({ name, displayName })) })),
 });
@@ -76,7 +76,7 @@ export const STOCK_HEATMAP_CONFIG = {
     isTransparent: true,
     locale: 'en',
     symbolUrl: '',
-    colorTheme: 'dark',
+    colorTheme: 'light',
     exchanges: [],
     hasTopBar: false,
     isDataSetEnabled: false,
@@ -91,7 +91,7 @@ export const CRYPTO_HEATMAP_CONFIG = {
     blockColor: 'change',
     locale: 'en',
     symbolUrl: '',
-    colorTheme: 'dark',
+    colorTheme: 'light',
     hasTopBar: false,
     isDataSetEnabled: false,
     isZoomEnabled: true,
@@ -103,7 +103,7 @@ export const CRYPTO_HEATMAP_CONFIG = {
 export const timelineConfig = (market: 'stock' | 'crypto' | 'forex', locale = 'en') => ({
     displayMode: 'regular',
     feedMode: 'market',
-    colorTheme: 'dark',
+    colorTheme: 'light',
     isTransparent: true,
     locale,
     market,
@@ -111,7 +111,7 @@ export const timelineConfig = (market: 'stock' | 'crypto' | 'forex', locale = 'e
 
 export const symbolInfoConfig = (symbol: string, locale = 'en') => ({
     symbol,
-    colorTheme: 'dark',
+    colorTheme: 'light',
     isTransparent: true,
     locale,
     width: '100%',
@@ -119,7 +119,7 @@ export const symbolInfoConfig = (symbol: string, locale = 'en') => ({
 
 export const singleQuoteConfig = (symbol: string, locale = 'en') => ({
     symbol,
-    colorTheme: 'dark',
+    colorTheme: 'light',
     isTransparent: true,
     locale,
 });
@@ -138,10 +138,10 @@ export const CANDLE_CHART_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     save_image: false,
     style: 1,
     symbol: symbol.toUpperCase(),
-    theme: 'dark',
+    theme: 'light',
     timezone: 'exchange',
-    backgroundColor: '#1f1e1a', // --card
-    gridColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: '#ffffff',
+    gridColor: 'rgba(0, 0, 0, 0.04)',
     watchlist: [],
     withdateranges: false,
     compareSymbols: [],
@@ -152,7 +152,7 @@ export const CANDLE_CHART_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
 
 export const TECHNICAL_ANALYSIS_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     symbol: symbol.toUpperCase(),
-    colorTheme: 'dark',
+    colorTheme: 'light',
     isTransparent: true,
     locale,
     width: '100%',
@@ -164,7 +164,7 @@ export const TECHNICAL_ANALYSIS_WIDGET_CONFIG = (symbol: string, locale = 'en') 
 // embed-widget-company-profile.js was retired by TradingView (403); symbol-profile.js takes the same config
 export const COMPANY_PROFILE_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     symbol: symbol.toUpperCase(),
-    colorTheme: 'dark',
+    colorTheme: 'light',
     isTransparent: true,
     locale,
     width: '100%',
@@ -173,7 +173,7 @@ export const COMPANY_PROFILE_WIDGET_CONFIG = (symbol: string, locale = 'en') => 
 
 export const COMPANY_FINANCIALS_WIDGET_CONFIG = (symbol: string, locale = 'en') => ({
     symbol: symbol.toUpperCase(),
-    colorTheme: 'dark',
+    colorTheme: 'light',
     isTransparent: true,
     locale,
     width: '100%',

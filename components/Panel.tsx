@@ -10,7 +10,7 @@ type PanelProps = {
     children: React.ReactNode;
 };
 
-// Concentric hatch shell: a recessed hatched frame holding one raised card.
+// 展示信息模块：一级分组使用浅灰底，二级独立内容使用白底。
 const Panel = ({ title, sub, action, className, bodyClassName, children }: PanelProps) => (
     <section className={cn('hatch', className)}>
         {title && (

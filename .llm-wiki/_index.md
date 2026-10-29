@@ -1,6 +1,6 @@
 ---
 title: OpenStock 代码 Wiki
-updated: 2026-10-22
+updated: 2026-10-29
 ---
 [项目权威文档](../docs/project-context.md)
 
@@ -28,6 +28,7 @@ updated: 2026-10-22
 
 - [配置](guides/setup.md)
 - [验证](guides/testing.md)
+- [前端设计与组件合同](guides/frontend-design.md)
 
 [Schema](_schema.md)
 

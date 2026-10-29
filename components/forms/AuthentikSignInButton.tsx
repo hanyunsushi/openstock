@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import LoadingIndicator from '@/components/LoadingIndicator';
+import { ShieldCheck } from '@/components/icons';
 import { signInWithAuthentik } from '@/lib/actions/auth.actions';
 import { useLocale } from '@/components/LocaleProvider';
 
@@ -34,12 +35,12 @@ export default function AuthentikSignInButton() {
                 type="button"
                 onClick={startSignIn}
                 disabled={pending}
-                className="btn btn-primary h-12 w-full"
+                className="btn btn-primary w-full"
             >
-                <ShieldCheck />
+                {pending ? <LoadingIndicator small /> : <ShieldCheck />}
                 {pending ? t('Redirecting to Authentik…') : t('Continue with Authentik')}
             </button>
-            {error && <p role="alert" className="text-sm text-down">{error}</p>}
+            {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         </div>
     );
 }

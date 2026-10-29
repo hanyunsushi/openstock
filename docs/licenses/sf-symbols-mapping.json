@@ -1,0 +1,212 @@
+{
+  "repository": "bradleyhodges/sfsymbols",
+  "ref": "2a0100e93e11a22ea0ff5e0530efd10e2cf0d243",
+  "weight": "Regular",
+  "mapping": {
+    "LayoutDashboard": [
+      "GridCircle",
+      "GridCircleFill"
+    ],
+    "Star": [
+      "Bookmark",
+      "BookmarkFill"
+    ],
+    "WalletCards": [
+      "WalletBifold",
+      "WalletBifoldFill"
+    ],
+    "LifeBuoy": [
+      "Lifepreserver",
+      "LifepreserverFill"
+    ],
+    "Code2": [
+      "TextDocument",
+      "TextDocumentFill"
+    ],
+    "Code": [
+      "TextDocument",
+      "TextDocumentFill"
+    ],
+    "Info": [
+      "TextBubble",
+      "TextBubbleFill"
+    ],
+    "BookOpen": [
+      "BookClosed",
+      "BookClosedFill"
+    ],
+    "LogOut": [
+      "RectanglePortraitAndArrowRight",
+      "RectanglePortraitAndArrowRightFill"
+    ],
+    "LogIn": [
+      "ArrowRightToLineCircle",
+      "ArrowRightToLineCircleFill"
+    ],
+    "PanelLeftClose": [
+      "ChevronLeftCircle",
+      "ChevronLeftCircleFill"
+    ],
+    "Menu": [
+      "Line3HorizontalCircle",
+      "Line3HorizontalCircleFill"
+    ],
+    "Search": [
+      "MagnifyingglassCircle",
+      "MagnifyingglassCircleFill"
+    ],
+    "SearchIcon": [
+      "MagnifyingglassCircle",
+      "MagnifyingglassCircleFill"
+    ],
+    "Bell": [
+      "Bell",
+      "BellFill"
+    ],
+    "BellRing": [
+      "BellAndWavesLeftAndRight",
+      "BellAndWavesLeftAndRightFill"
+    ],
+    "ShieldAlert": [
+      "CircleBadgeExclamationmark",
+      "CircleBadgeExclamationmarkFill"
+    ],
+    "ShieldCheck": [
+      "CheckmarkShield",
+      "CheckmarkShieldFill"
+    ],
+    "CalendarClock": [
+      "CalendarCircle",
+      "CalendarCircleFill"
+    ],
+    "Gauge": [
+      "GaugeWithNeedle",
+      "GaugeWithNeedleFill"
+    ],
+    "Landmark": [
+      "Building2",
+      "Building2Fill"
+    ],
+    "LineChart": [
+      "ChartLineUptrendXyaxisCircle",
+      "ChartLineUptrendXyaxisCircleFill"
+    ],
+    "CandlestickChart": [
+      "ChartLineUptrendXyaxisCircle",
+      "ChartLineUptrendXyaxisCircleFill"
+    ],
+    "BarChart2": [
+      "ChartLineUptrendXyaxisCircle",
+      "ChartLineUptrendXyaxisCircleFill"
+    ],
+    "Clock": [
+      "Clock",
+      "ClockFill"
+    ],
+    "Mail": [
+      "Envelope",
+      "EnvelopeFill"
+    ],
+    "MailOpen": [
+      "EnvelopeOpen",
+      "EnvelopeOpenFill"
+    ],
+    "Settings2": [
+      "Gearshape",
+      "GearshapeFill"
+    ],
+    "KeyRound": [
+      "Key",
+      "KeyFill"
+    ],
+    "Link2Off": [
+      "KeySlash",
+      "KeySlashFill"
+    ],
+    "AlertTriangle": [
+      "CircleBadgeExclamationmark",
+      "CircleBadgeExclamationmarkFill"
+    ],
+    "Globe": [
+      "Globe",
+      "GlobeFill"
+    ],
+    "Heart": [
+      "Heart",
+      "HeartFill"
+    ],
+    "MessageCircle": [
+      "BubbleLeft",
+      "BubbleLeftFill"
+    ],
+    "MessagesSquare": [
+      "TextBubble",
+      "TextBubbleFill"
+    ],
+    "Grid3x3": [
+      "GridCircle",
+      "GridCircleFill"
+    ],
+    "Command": [
+      "MagnifyingglassCircle",
+      "MagnifyingglassCircleFill"
+    ],
+    "Newspaper": [
+      "Newspaper",
+      "NewspaperFill"
+    ],
+    "UserRound": [
+      "PersonCropCircle",
+      "PersonCropCircleFill"
+    ],
+    "RefreshCw": [
+      "ArrowClockwiseCircle",
+      "ArrowClockwiseCircleFill"
+    ],
+    "Trash2": [
+      "Trash",
+      "TrashFill"
+    ],
+    "Maximize2": [
+      "ArrowUpLeftAndArrowDownRightRectangle",
+      "ArrowUpLeftAndArrowDownRightRectangleFill"
+    ],
+    "Minimize2": [
+      "ArrowDownRightAndArrowUpLeftRectangle",
+      "ArrowDownRightAndArrowUpLeftRectangleFill"
+    ],
+    "Language": [
+      "CharacterBubble",
+      "CharacterBubbleFill"
+    ],
+    "Plus": [
+      "PlusCircle",
+      "PlusCircleFill"
+    ],
+    "X": [
+      "XmarkCircle",
+      "XmarkCircleFill"
+    ],
+    "XIcon": [
+      "XmarkCircle",
+      "XmarkCircleFill"
+    ],
+    "Check": [
+      "CheckmarkCircle",
+      "CheckmarkCircleFill"
+    ],
+    "CheckIcon": [
+      "CheckmarkCircle",
+      "CheckmarkCircleFill"
+    ],
+    "CircleIcon": [
+      "Circle",
+      "CircleFill"
+    ]
+  },
+  "selectionNotes": {
+    "Star": "SF Bookmark/BookmarkFill represent saved watchlist entries. The pinned library does not export a bare Star pair.",
+    "Code": "SF TextDocument pair represents the API documentation.",
+    "Link2Off": "SF KeySlash pair represents revoked credential binding."
+  }
+}

@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/command';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Check, ChevronsUpDown } from 'lucide-react';
+import { Check, ChevronsUpDown } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import countryList from 'react-select-country-list';
 import { useLocale } from '@/components/LocaleProvider';
@@ -41,11 +41,13 @@ type CountrySelectProps = {
 };
 
 const CountrySelect = ({
+                           id,
                            value,
                            onChange,
                            locale,
                            t,
                        }: {
+    id: string;
     value: string;
     onChange: (value: string) => void;
     locale: string;
@@ -68,6 +70,9 @@ const CountrySelect = ({
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <Button
+                    id={id}
+                    data-testid='country-select'
+                    aria-label={t('Country')}
                     variant='outline'
                     role='combobox'
                     aria-expanded={open}
@@ -85,22 +90,24 @@ const CountrySelect = ({
                 </Button>
             </PopoverTrigger>
             <PopoverContent
-                className='w-full p-0 bg-gray-800 border-gray-600'
+                className='w-[var(--radix-popover-trigger-width)] p-1'
                 align='start'
             >
-                <Command className='bg-gray-800 border-gray-600'>
+                <Command className='bg-card'>
                     <CommandInput
+                        data-testid='country-search'
                         placeholder={t('Search countries...')}
                         className='country-select-input'
                     />
                     <CommandEmpty className='country-select-empty'>
                         {t('No country found.')}
                     </CommandEmpty>
-                    <CommandList className='max-h-60 bg-gray-800 scrollbar-hide-default'>
-                        <CommandGroup className='bg-gray-800'>
+                    <CommandList className='max-h-60 bg-card scrollbar-hide-default'>
+                        <CommandGroup className='bg-card'>
                             {COUNTRY_OPTIONS.map((country) => (
                                 <CommandItem
                                     key={country.value}
+                                    data-testid={`country-option-${country.value}`}
                                     value={`${country.value} ${countryName(country.value, country.label)}`}
                                     onSelect={() => {
                                         onChange(country.value);
@@ -110,7 +117,7 @@ const CountrySelect = ({
                                 >
                                     <Check
                                         className={cn(
-                                            'mr-2 h-4 w-4 text-teal-500',
+                                            'mr-2 h-4 w-4 text-brand',
                                             value === country.value ? 'opacity-100' : 'opacity-0'
                                         )}
                                     />
@@ -148,10 +155,10 @@ export const CountrySelectField = ({
                     required: required ? t(`Please select ${label.toLowerCase()}`) : false,
                 }}
                 render={({ field }) => (
-                    <CountrySelect value={field.value} onChange={field.onChange} locale={locale} t={t} />
+                    <CountrySelect id={name} value={field.value} onChange={field.onChange} locale={locale} t={t} />
                 )}
             />
-            {error && <p className='text-[13px] text-down'>{error.message}</p>}
+            {error && <p className='text-[13px] text-danger'>{error.message}</p>}
             <p className='text-[12.5px] text-faint'>
                 {t('Helps us show market data and news relevant to you.')}
             </p>

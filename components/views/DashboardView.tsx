@@ -4,10 +4,14 @@ import React from 'react';
 import { useLocale } from '@/components/LocaleProvider';
 import Panel from '@/components/Panel';
 import TradingViewWidget from '@/components/TradingViewWidget';
+import MarketExplorer from '@/components/MarketExplorer';
 import MarketSwitcher from '@/components/MarketSwitcher';
+import PageTransition from '@/components/motion/PageTransition';
+import { Search } from '@/components/icons';
+import { SearchButton } from '@/components/SearchCommand';
 import DataFreshness from '@/components/DataFreshness';
 import { MARKETS, isMarketOpen, type Market } from '@/lib/markets';
-import { CRYPTO_HEATMAP_CONFIG, STOCK_HEATMAP_CONFIG, marketOverviewConfig, marketQuotesConfig, timelineConfig } from '@/lib/constants';
+import { CRYPTO_HEATMAP_CONFIG, STOCK_HEATMAP_CONFIG, timelineConfig } from '@/lib/constants';
 const scriptUrl = 'https://s3.tradingview.com/external-embedding/embed-widget-';
 export default function DashboardView({ market, pulse }: { market: Market; pulse: React.ReactNode }) {
     const { locale, t } = useLocale();
@@ -25,12 +29,13 @@ export default function DashboardView({ market, pulse }: { market: Market; pulse
             <header className="page-head">
                 <div>
                     <h1 className="page-title">{t('Markets')}</h1>
-                    <p className="page-sub">{t(market.name)} · {t(open ? 'open now' : 'closed now')} · {t(market.feed)} data</p>
+                    <p className="page-sub">{t('Your research workspace')} · {t(market.name)}</p>
                 </div>
+                <div className="flex flex-wrap items-center gap-3"><span className="pill"><span className={`status-dot ${open ? 'is-open' : ''}`} aria-hidden="true" />{t(open ? 'open now' : 'closed now')}</span><SearchButton className="btn btn-primary"><Search aria-hidden="true" />{t('Search stocks')}</SearchButton></div>
             </header>
 
             <MarketSwitcher active={market.id} openIds={MARKETS.filter((m) => isMarketOpen(m)).map((m) => m.id)} />
-
+            <PageTransition routeKey={market.id}>
             <section className="hatch">
                 <div className="section-head">
                     <div>
@@ -43,10 +48,10 @@ export default function DashboardView({ market, pulse }: { market: Market; pulse
                 {pulse}
             </section>
 
-            <div key={market.id} className="flex flex-col gap-3">
-                <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-                    <Panel title={t('Leaders')} sub={t('12-month trend by group')}>
-                        <TradingViewWidget scriptUrl={`${scriptUrl}market-overview.js`} config={marketOverviewConfig(market.groups, tvLocale)} height={560} />
+            <div key={market.id} className="flex flex-col gap-5">
+                <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                    <Panel title={t('Leaders')} sub={t('Trends by group and period')}>
+                        <MarketExplorer market={market} chart />
                     </Panel>
                     {heatmap ? (
                         <Panel title={t(heatmap.title)} sub={t('Sized by market cap, coloured by today’s move')}>
@@ -54,15 +59,15 @@ export default function DashboardView({ market, pulse }: { market: Market; pulse
                         </Panel>
                     ) : (
                         <Panel title={t('Quotes')} sub={`${t(market.name)} ${t('leaders by group')}`}>
-                            <TradingViewWidget scriptUrl={`${scriptUrl}market-quotes.js`} config={marketQuotesConfig(market.groups, tvLocale)} height={560} />
+                            <MarketExplorer market={market} />
                         </Panel>
                     )}
                 </div>
 
-                <div className="grid gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                     {heatmap && (
                         <Panel title={t('Quotes')} sub={`${t(market.name)} ${t('leaders by group')}`}>
-                            <TradingViewWidget scriptUrl={`${scriptUrl}market-quotes.js`} config={marketQuotesConfig(market.groups, tvLocale)} height={560} />
+                            <MarketExplorer market={market} />
                         </Panel>
                     )}
                     <Panel title={t('Top stories')} sub={t('Newest first')} className={heatmap ? '' : 'xl:col-span-2'}>
@@ -70,6 +75,7 @@ export default function DashboardView({ market, pulse }: { market: Market; pulse
                     </Panel>
                 </div>
             </div>
+            </PageTransition>
         </>
     );
 }

@@ -1,3 +1,4 @@
+import LoadingIndicator from '@/components/LoadingIndicator';
 import PulseTile from "@/components/PulseTile";
 import TradingViewWidget from "@/components/TradingViewWidget";
 import { getLiveQuotes } from "@/lib/actions/finnhub.actions";
@@ -31,7 +32,7 @@ export default async function IndexPulse({ market = getMarket('us'), locale = 'e
 export const PulseSkeleton = () => (
     <div className="bento" aria-busy="true">
         {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="bento-tile h-[124px]"><span className="h-full animate-pulse rounded-lg bg-hover/60" /></div>
+            <div key={i} className="bento-tile h-[124px] items-center justify-center"><LoadingIndicator /></div>
         ))}
     </div>
 );

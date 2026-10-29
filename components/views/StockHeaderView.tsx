@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { useLocale } from '@/components/LocaleProvider';
-import { Bell, CalendarClock, Gauge, Landmark, MoveVertical } from "lucide-react";
+import { Bell, CalendarClock, Gauge, Landmark, MoveVertical } from "@/components/icons";
 import WatchlistButton from "@/components/WatchlistButton";
 import CreateAlertModal from "@/components/watchlist/CreateAlertModal";
 
@@ -25,7 +26,7 @@ function TradingViewHeader({ symbol, isInWatchlist }: {symbol:string; isInWatchl
         <section className="hatch">
             <div className="card flex flex-wrap items-center justify-between gap-4 p-4">
                 <div className="min-w-0">
-                    <h1 className="mono truncate text-xl font-bold tracking-[-0.02em]">{symbol}</h1>
+                    <h1 className="mono truncate text-xl font-medium tracking-[-0.02em]">{symbol}</h1>
                     <p className="text-[12.5px] text-faint">{tvSymbol.split(':')[0]} · {t('quote via TradingView')}</p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -35,7 +36,7 @@ function TradingViewHeader({ symbol, isInWatchlist }: {symbol:string; isInWatchl
                     </span>
                 </div>
             </div>
-            <div className="card mt-[3px] p-1">
+            <div className="card mt-0 p-1">
                 <TradingViewWidget scriptUrl="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" config={symbolInfoConfig(tvSymbol, tvLocale)} height={180} />
             </div>
         </section>
@@ -60,14 +61,14 @@ export default function StockHeaderView({symbol, isInWatchlist, quote, profile}:
     return (
         <section className="hatch">
             <div className="card flex flex-wrap items-center gap-x-6 gap-y-4 p-4">
-                <div className="flex min-w-0 flex-1 basis-64 items-center gap-3">
+                <div className="flex min-w-0 flex-1 basis-64 items-center gap-5">
                     {profile?.logo ? (
-                        <span className="logo-well size-11"><img src={profile.logo} alt="" className="size-full object-contain p-1.5" /></span>
+                        <span className="logo-well size-11"><Image src={profile.logo} alt="" width={44} height={44} unoptimized className="size-full object-contain p-1.5" /></span>
                     ) : (
                         <span className="logo-well is-empty size-11">{symbol[0]}</span>
                     )}
                     <div className="min-w-0">
-                        <h1 className="truncate text-xl font-bold tracking-[-0.03em]">{company}</h1>
+                        <h1 className="truncate text-xl font-medium tracking-[-0.03em]">{company}</h1>
                         <p className="mono truncate text-[12.5px] text-faint">
                             {[symbol, profile?.exchange, profile?.finnhubIndustry].filter(Boolean).join(' · ')}
                         </p>
@@ -86,9 +87,9 @@ export default function StockHeaderView({symbol, isInWatchlist, quote, profile}:
                 </div>
             </div>
 
-            <div className="bento mt-[3px]">
+            <div className="bento mt-0">
                 {stats.map(({ label, icon: Icon, value, hint }) => (
-                    <div key={label} className="bento-tile gap-2.5">
+                    <div key={label} className="bento-tile gap-3">
                         <div className="bento-head"><span className="bento-ico"><Icon /></span>{label}</div>
                         <p className="num truncate text-[17px] font-bold tracking-[-0.02em]">{value}</p>
                         <p className="text-[12px] text-faint">{hint}</p>

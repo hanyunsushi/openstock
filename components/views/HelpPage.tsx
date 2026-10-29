@@ -1,6 +1,7 @@
 'use client';
 
-import { BookOpen, ChevronDown, Github, MessageCircle } from 'lucide-react';
+import { BookOpen, Github, MessageCircle } from '@/components/icons';
+import Disclosure from '@/components/motion/Disclosure';
 import PageHero from '@/components/marketing/PageHero';
 import SectionHead from '@/components/marketing/SectionHead';
 import IconCard from '@/components/marketing/IconCard';
@@ -41,7 +42,7 @@ export default function HelpPage() {
         <>
             <PageHero kicker={t('Help')} title={t('How can we help?')} sub={t('Community-powered support for everyone.')} />
 
-            <section className="mx-auto mt-14 grid max-w-[1200px] gap-3 px-5 md:grid-cols-3">
+            <section className="public-section mx-auto mt-14 grid max-w-[1200px] gap-5 px-5 md:grid-cols-3">
                 <IconCard icon={BookOpen} title={t('How it works')} footer={<a data-testid="help-architecture" href="/api-docs" className="btn btn-ghost w-full">{t('Read the architecture')}</a>}>
                     {t('Data sources, background jobs and the AI behind the emails.')}
                 </IconCard>
@@ -53,32 +54,27 @@ export default function HelpPage() {
                 </IconCard>
             </section>
 
-            <section className="mx-auto mt-24 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-24 max-w-[1200px] px-5">
                 <SectionHead kicker={t('FAQ')} title={t('Common questions.')} />
                 <div className="hatch">
                     <div className="card row-list overflow-hidden">
-                        {FAQS.map(({ question, answer }) => (
-                            <details key={question} className="group">
-                                {/* Padding lives on the summary so the whole row is the click target, in every browser */}
-                                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-foreground transition-colors hover:bg-hover/40 [&::-webkit-details-marker]:hidden">
-                                    {t(question)}
-                                    <ChevronDown className="size-4 flex-none text-faint transition-transform duration-200 group-open:rotate-180" />
-                                </summary>
+                        {FAQS.map(({ question, answer }, index) => (
+                            <Disclosure key={question} title={t(question)} testId={`help-faq-${index}`}>
                                 <p className="max-w-3xl px-5 pb-5 text-[15px] leading-relaxed text-muted-foreground">{t(answer)}</p>
-                            </details>
+                            </Disclosure>
                         ))}
                     </div>
                 </div>
             </section>
 
-            <section className="mx-auto mt-24 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-24 max-w-[1200px] px-5">
                 <div className="hatch">
                     <div className="card flex flex-col items-start justify-between gap-5 p-8 md:flex-row md:items-center">
                         <div>
-                            <h2 className="text-[22px] font-bold tracking-[-0.03em]">{t('Still stuck?')}</h2>
+                            <h2 className="text-[22px] font-medium tracking-[-0.03em]">{t('Still stuck?')}</h2>
                             <p className="mt-1 text-muted-foreground">{t('Our team and community answer emails, for free.')}</p>
                         </div>
-                        <a data-testid="help-email-support" href="mailto:opendevsociety@gmail.com" className="btn btn-primary h-11 px-5 text-[15px]">{t('Email support')}</a>
+                        <a data-testid="help-email-support" href="mailto:opendevsociety@gmail.com" className="btn btn-primary px-5 text-[15px]">{t('Email support')}</a>
                     </div>
                 </div>
             </section>

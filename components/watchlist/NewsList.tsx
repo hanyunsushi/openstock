@@ -1,5 +1,5 @@
 import { formatDistanceToNow } from "date-fns";
-import { ArrowUpRight, Newspaper } from "lucide-react";
+import { ArrowUpRight, Newspaper } from "@/components/icons";
 import type { Locale } from '@/lib/i18n';
 import { translate } from '@/lib/i18n';
 import { zhCN } from 'date-fns/locale';

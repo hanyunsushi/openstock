@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertTriangle, Check, X } from 'lucide-react';
+import { AlertTriangle, Check, X } from '@/components/icons';
 import PageHero from '@/components/marketing/PageHero';
 import SectionHead from '@/components/marketing/SectionHead';
 import { useLocale } from '@/components/LocaleProvider';
@@ -28,12 +28,12 @@ export default function TermsPage() {
                 sub={t('Built on trust, transparency and community values. No hidden gotchas, just clear rules.')}
             />
 
-            <section className="mx-auto mt-14 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-14 max-w-[1200px] px-5">
                 <div className="hatch">
-                    <div className="card flex gap-4 p-6 shadow-[inset_0_0_0_1px_oklch(0.76_0.119_70/0.35)]">
+                    <div className="notice is-warning p-6">
                         <AlertTriangle className="mt-0.5 size-5 flex-none text-warn" />
                         <div>
-                            <h2 className="font-bold text-warn">{t('Investment disclaimer')}</h2>
+                            <h2 className="font-medium text-warn">{t('Investment disclaimer')}</h2>
                             <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
                                 <strong className="text-foreground">{t('OpenStock is an educational and analysis tool, not a financial advisor.')}</strong>{' '}
                                 {t('Data is provided as is, for information only. Never invest money you cannot afford to lose. Always do your own research or consult a certified professional before making financial decisions.')}
@@ -43,12 +43,12 @@ export default function TermsPage() {
                 </div>
             </section>
 
-            <section className="mx-auto mt-20 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-20 max-w-[1200px] px-5">
                 <SectionHead kicker={t('Our promise')} title={t('What you can count on.')} />
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-5 sm:grid-cols-2">
                     {PROMISES.map((promise) => (
                         <div key={promise} className="hatch">
-                            <div className="card flex h-full items-center gap-3 p-5">
+                            <div className="card flex h-full items-center gap-5 p-5">
                                 <span className="bento-ico bg-brand-soft text-brand-ink"><Check /></span>
                                 <span className="font-semibold">{t(promise)}</span>
                             </div>
@@ -57,10 +57,10 @@ export default function TermsPage() {
                 </div>
             </section>
 
-            <section className="mx-auto mt-20 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-20 max-w-[1200px] px-5">
                 <SectionHead kicker={t('Community rules')} title={t('Do’s and don’ts.')} />
-                <div className="grid gap-3 md:grid-cols-2">
-                    {([['Do', RULES.do, Check, 'text-up'], ['Don’t', RULES.dont, X, 'text-down']] as const).map(([title, items, Icon, tone]) => (
+                <div className="grid gap-5 md:grid-cols-2">
+                    {([['Do', RULES.do, Check, 'text-success'], ['Don’t', RULES.dont, X, 'text-danger']] as const).map(([title, items, Icon, tone]) => (
                         <div key={title} className="hatch">
                             <div className="card h-full p-5">
                                 <h3 className="kicker">{t(title)}</h3>

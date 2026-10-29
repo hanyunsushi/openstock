@@ -12,13 +12,16 @@ const InputField = ({name, label, placeholder, type ="text", register, error, va
             <Input
                 type={type}
                 id={name}
+                data-testid={`field-${name}`}
+                aria-invalid={!!error}
+                aria-describedby={error ? `${name}-error` : undefined}
                 placeholder={placeholder}
                 disabled={disabled}
                 value={value}
                 className={cn('form-input', {'opacity-50 cursor-not-allowed': disabled})}
                 {...register(name, validation)}
             />
-            {error && <p className="text-[13px] text-down">{error.message}</p>}
+            {error && <p id={`${name}-error`} role="alert" className="text-[13px] text-danger">{error.message}</p>}
         </div>
     )
 }

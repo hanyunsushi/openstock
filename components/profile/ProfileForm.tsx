@@ -3,6 +3,7 @@
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import LoadingIndicator from '@/components/LoadingIndicator';
 import InputField from "@/components/forms/InputField";
 import ChoiceChips from "@/components/forms/ChoiceChips";
 import { CountrySelectField } from "@/components/forms/CountrySelectField";
@@ -30,7 +31,7 @@ export default function ProfileForm({ initial }: { initial: ProfileInput }) {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5 p-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5 form-body">
             <InputField
                 name="name"
                 label={t('Name')}
@@ -44,8 +45,8 @@ export default function ProfileForm({ initial }: { initial: ProfileInput }) {
             <ChoiceChips name="riskTolerance" label={t('Risk tolerance')} options={RISK_TOLERANCE_OPTIONS} control={control} />
             <ChoiceChips name="preferredIndustry" label={t('Preferred industry')} options={PREFERRED_INDUSTRIES} control={control} />
             <div className="flex items-center gap-3 pt-1">
-                <button data-testid="profile-save" type="submit" disabled={isSubmitting || !isDirty} className="btn btn-primary">
-                    {isSubmitting ? t('Saving') : t('Save changes')}
+                <button data-testid="profile-save" type="submit" disabled={isSubmitting || !isDirty} aria-busy={isSubmitting} className="btn btn-primary">
+                    {isSubmitting && <LoadingIndicator small />}{isSubmitting ? t('Saving') : t('Save changes')}
                 </button>
                 {!isDirty && <span className="text-[13px] text-faint">{t('Up to date')}</span>}
             </div>

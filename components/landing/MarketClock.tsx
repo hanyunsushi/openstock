@@ -25,7 +25,7 @@ export function MarketStatus() {
     const line = session ? localizedSessionLine(session.line, locale === 'zh-CN', t) : t('NYSE · New York time');
     return (
         <span className="inline-flex h-8 items-center gap-2 rounded-full bg-card px-3.5 text-[13px] font-semibold text-muted-foreground shadow-[inset_0_0_0_1px_var(--line)]">
-            <span className={cn('size-1.5 rounded-full', session?.phase === 'open' ? 'bg-up shadow-[0_0_0_3px_oklch(0.70_0.164_150/0.2)]' : session?.phase === 'closed' ? 'bg-faint' : 'bg-warn')} />
+            <span className={cn('size-1.5 rounded-full', session?.phase === 'open' ? 'bg-up' : session?.phase === 'closed' ? 'bg-faint' : 'bg-warn')} />
             <span className="num">{line}</span>
         </span>
     );

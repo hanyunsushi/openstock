@@ -77,7 +77,8 @@ try {
     await page.getByTestId('stock-search-input').waitFor();
     assert.equal(await page.locator('.openstock-portals [data-slot="dialog-content"]').count(),1);
     await page.keyboard.press('Escape');
-    await page.getByTestId('openstock-sign-out').click();
+    await page.getByTestId('topbar-account').click();
+    await page.getByTestId('topbar-sign-out').click();
     await page.waitForFunction(()=>window.appSession?.authenticated===false);
     assert.equal(await page.evaluate(()=>window.menu.length),1);
     await page.evaluate(()=>window.handle.unmount());

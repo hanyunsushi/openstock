@@ -7,6 +7,7 @@ import {
     getChangeColorClass,
     calculateNewsDistribution,
     formatNumber,
+    formatPrice,
 } from '@/lib/utils';
 
 describe('formatSymbolForTradingView', () => {
@@ -159,7 +160,7 @@ describe('formatMarketCapValue', () => {
 describe('formatChangePercent', () => {
     it('returns empty string for undefined/null', () => {
         expect(formatChangePercent(undefined)).toBe('');
-        expect(formatChangePercent(null as any)).toBe('');
+        expect(formatChangePercent(null as unknown as number)).toBe('');
     });
 
     it('formats positive change with + sign', () => {
@@ -181,12 +182,19 @@ describe('getChangeColorClass', () => {
         expect(getChangeColorClass(undefined)).toBe('text-gray-400');
     });
 
-    it('returns green for positive', () => {
-        expect(getChangeColorClass(1.5)).toBe('text-green-500');
+    it('uses the configured market up color for positive changes', () => {
+        expect(getChangeColorClass(1.5)).toBe('text-up');
     });
 
-    it('returns red for negative', () => {
-        expect(getChangeColorClass(-0.5)).toBe('text-red-500');
+    it('uses the configured market down color for negative changes', () => {
+        expect(getChangeColorClass(-0.5)).toBe('text-down');
+    });
+});
+
+describe('formatPrice', () => {
+    it('formats token values without treating USDT as an ISO currency', () => {
+        expect(formatPrice(17000, 'USDT', 'en-US')).toBe('17,000.00 USDT');
+        expect(formatPrice(1234.5, 'USD', 'en-US')).toBe('$1,234.50');
     });
 });
 

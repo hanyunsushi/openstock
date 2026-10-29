@@ -1,6 +1,7 @@
 'use client';
 
-import { BarChart2, Clock, Mail } from 'lucide-react';
+import DataTableFrame from '@/components/DataTableFrame';
+import { BarChart2, Clock, Mail } from '@/components/icons';
 import PageHero from '@/components/marketing/PageHero';
 import SectionHead from '@/components/marketing/SectionHead';
 import IconCard from '@/components/marketing/IconCard';
@@ -51,14 +52,14 @@ export default function ArchitecturePage() {
                 <span className="pill h-8 px-3">{t('Open source · AGPL-3.0')}</span>
             </PageHero>
 
-            <section className="mx-auto mt-20 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-20 max-w-[1200px] px-5">
                 <SectionHead kicker={t('Market data')} title={t('Two data modes, one cache.')} sub={t('Charts always stream from TradingView. Everything we price ourselves goes through a shared cache with timeouts, so a slow provider never stalls a page.')} />
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid gap-5 md:grid-cols-2">
                     {DATA_MODES.map(({ name, cadence, body }) => (
                         <div key={name} className="hatch">
                             <div className="card flex h-full flex-col gap-2 p-5">
                                 <div className="flex items-center justify-between">
-                                    <h3 className="text-[16px] font-bold">{t(name)}</h3>
+                                    <h3 className="text-[16px] font-medium">{t(name)}</h3>
                                     <span className="pill is-brand">{t(cadence)}</span>
                                 </div>
                                 <p className="text-[14px] leading-relaxed text-muted-foreground">{t(body)}</p>
@@ -67,7 +68,7 @@ export default function ArchitecturePage() {
                     ))}
                 </div>
                 <div className="hatch mt-3">
-                    <div className="card overflow-x-auto">
+                    <div className="card"><DataTableFrame>
                         <table className="data-table">
                             <thead><tr><th>{t('Market')}</th><th>{t('Charts')}</th><th>{t('Quote source')}</th></tr></thead>
                             <tbody>
@@ -80,19 +81,19 @@ export default function ArchitecturePage() {
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </DataTableFrame></div>
                 </div>
                 <a data-testid="market-support-notes" href={`${REPO_URL}/blob/main/MARKET_SUPPORT.md`} target="_blank" rel="noreferrer" className="btn btn-ghost mt-4">{t('Full market support notes')}</a>
             </section>
 
-            <section className="mx-auto mt-24 grid max-w-[1200px] items-start gap-10 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <section className="public-section mx-auto mt-24 grid max-w-[1200px] items-start gap-10 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div>
                     <SectionHead kicker={t('AI')} title={t('Emails that don’t go down with a provider.')} sub={t('Welcome emails and news summaries are written by Gemini 2.5 Flash-Lite. If it fails, the request is retried on MiniMax-M3, or any OpenAI-compatible provider you configure.')} />
                 </div>
                 <div className="hatch">
                     <ol className="card flex flex-col gap-1 p-4">
                         {FLOW.map((step, i) => (
-                            <li key={step} className="flex items-center gap-3 rounded-[10px] px-2 py-2.5">
+                            <li key={step} className="flex items-center gap-5 rounded-[10px] px-2 py-2.5">
                                 <span className="mono grid size-7 flex-none place-items-center rounded-full bg-page text-[12px] text-brand-ink shadow-[inset_0_0_0_1px_var(--line)]">{i + 1}</span>
                                 <span className="font-semibold">{t(step)}</span>
                             </li>
@@ -101,16 +102,16 @@ export default function ArchitecturePage() {
                 </div>
             </section>
 
-            <section className="mx-auto mt-24 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-24 max-w-[1200px] px-5">
                 <SectionHead kicker={t('Background jobs')} title={t('Four jobs keep things moving.')} />
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     {JOBS.map(({ icon, title, trigger, body }) => (
                         <IconCard key={title} icon={icon} title={t(title)} footer={<span className="pill mono">{t(trigger)}</span>}>{t(body)}</IconCard>
                     ))}
                 </div>
             </section>
 
-            <section className="mx-auto mt-24 max-w-[1200px] px-5">
+            <section className="public-section mx-auto mt-24 max-w-[1200px] px-5">
                 <SectionHead kicker={t('Stack')} title={t('Built on services you can inspect.')} />
                 <div className="hatch">
                     <div className="card row-list">

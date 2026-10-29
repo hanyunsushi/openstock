@@ -3,7 +3,7 @@
 import React from 'react';
 import { PASSWORD_RULES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { Check, X } from 'lucide-react';
+import { Check, X } from '@/components/icons';
 
 const PasswordRequirements = ({ password }: { password: string }) => {
     return (

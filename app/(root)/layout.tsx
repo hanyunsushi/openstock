@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/better-auth/auth";
 import { redirect } from "next/navigation";
 import AppShell from "@/components/shell/AppShell";
-import { searchStocks } from "@/lib/actions/finnhub.actions";
+import { getCompanyProfile, searchStocks } from "@/lib/actions/finnhub.actions";
 import { getUserWatchlist } from "@/lib/actions/watchlist.actions";
 
 const Layout = async ({ children }: { children: React.ReactNode }) => {
@@ -20,12 +20,13 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
         searchStocks(),
         getUserWatchlist(),
     ]);
+    const sidebarWatchlist=await Promise.all(watchlist.map(async({symbol,company}:{symbol:string;company:string})=>({symbol,company,logo:(await getCompanyProfile(symbol))?.logo})));
 
     return (
         <>
             <AppShell
                 user={user}
-                watchlist={watchlist.map(({ symbol, company }: { symbol: string; company: string }) => ({ symbol, company }))}
+                watchlist={sidebarWatchlist}
                 initialStocks={initialStocks}
             >
                 {children}

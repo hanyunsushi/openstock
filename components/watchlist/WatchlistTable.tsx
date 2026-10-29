@@ -1,8 +1,10 @@
 "use client";
 
+import DataTableFrame from '@/components/DataTableFrame';
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, Search, Star } from "lucide-react";
+import Image from "next/image";
+import { Bell, Search, Star } from "@/components/icons";
 import CreateAlertModal from "./CreateAlertModal";
 import WatchlistButton from "@/components/WatchlistButton";
 import ChangePill from "@/components/ChangePill";
@@ -48,7 +50,7 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
     }
 
     return (
-        <div className="overflow-x-auto rounded-[14px]">
+        <DataTableFrame>
             <table className="data-table">
                 <thead>
                     <tr>
@@ -66,7 +68,7 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
                             <td className="max-w-[320px]">
                                 <Link data-testid={`watchlist-stock-${row.symbol}`} href={`/stocks/${row.symbol}`} className="group flex items-center gap-3">
                                     {row.logo ? (
-                                        <span className="logo-well"><img src={row.logo} alt="" className="size-full object-contain p-1" /></span>
+                                        <span className="logo-well"><Image src={row.logo} alt="" width={36} height={36} unoptimized className="size-full object-contain p-1" /></span>
                                     ) : (
                                         <span className="logo-well is-empty">{row.symbol[0]}</span>
                                     )}
@@ -108,6 +110,6 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
                     ))}
                 </tbody>
             </table>
-        </div>
+        </DataTableFrame>
     );
 }

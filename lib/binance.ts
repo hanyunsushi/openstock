@@ -149,5 +149,29 @@ export async function getBinancePortfolio(encrypted: EncryptedBinanceCredentials
         publicPrices(),
     ]);
     const portfolio = valueBinanceBalances(account.balances ?? [], priceData.prices);
-    return { ...portfolio, asOf: new Date().toISOString(), source: 'Binance Spot' };
+    // Public 24h change only; never derive P/L without cost basis. An unavailable
+    // ticker keeps a priced balance with unknown change, rather than a fake 0%.
+    const pairs = [...new Set(portfolio.assets.flatMap(a => PRICE_BRIDGES.flatMap(bridge => {
+        const pair = `${a.asset}${bridge}`;
+        return priceData.prices.has(pair) ? [pair, ...(bridge === 'USDT' ? [] : [`${bridge}USDT`])] : [];
+    })))];
+    const changes = new Map<string, { percent: number; time: number }>();
+    for (let i=0;i<pairs.length;i+=100) {
+        try {
+            const response=await fetch(`${BINANCE_API}/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(pairs.slice(i,i+100)))}`,{next:{revalidate:15},signal:AbortSignal.timeout(REQUEST_TIMEOUT_MS)});
+            if(!response.ok)continue;
+            const rows=await response.json() as {symbol:string;priceChangePercent:string;closeTime:number}[];
+            for(const row of rows)if(row.priceChangePercent!=null&&Number.isFinite(Number(row.priceChangePercent))&&Number(row.priceChangePercent)>-100&&Number.isFinite(row.closeTime))changes.set(row.symbol,{percent:Number(row.priceChangePercent),time:Math.floor(row.closeTime/1000)});
+        }catch { /* Balances remain usable when the public 24h feed fails. */ }
+    }
+    const assets=portfolio.assets.map(a=>{
+        if(a.asset==='USDT')return {...a,changePercent:0,quoteTime:null};
+        for(const bridge of PRICE_BRIDGES){
+            const change=changes.get(`${a.asset}${bridge}`);
+            const conversion=bridge==='USDT'?{percent:0,time:change?.time??0}:changes.get(`${bridge}USDT`);
+            if(change&&conversion)return {...a,changePercent:((1+change.percent/100)*(1+conversion.percent/100)-1)*100,quoteTime:Math.min(change.time,conversion.time)};
+        }
+        return {...a,changePercent:null,quoteTime:null};
+    });
+    return { ...portfolio, assets, asOf: new Date().toISOString(), source: 'Binance Spot' };
 }

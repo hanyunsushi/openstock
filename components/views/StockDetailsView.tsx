@@ -3,7 +3,7 @@
 import React from 'react';
 import { useLocale } from '@/components/LocaleProvider';
 
-import { CandlestickChart } from "lucide-react";
+import { CandlestickChart } from "@/components/icons";
 import TradingViewWidget from "@/components/TradingViewWidget";
 
 
@@ -28,8 +28,8 @@ export default function StockDetailsView({ symbol, header, sentiment }: {symbol:
         <>
             {header}
 
-            <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(320px,400px)]">
-                <div className="flex min-w-0 flex-col gap-3">
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(320px,400px)]">
+                <div className="flex min-w-0 flex-col gap-5">
                     {isChartEmbeddable(tvSymbol) ? (
                         <Panel title={t('Chart')} sub={t('Live from TradingView · switch interval and style in the chart')}>
                             <TradingViewWidget
@@ -63,7 +63,7 @@ export default function StockDetailsView({ symbol, header, sentiment }: {symbol:
                     </Panel>
                 </div>
 
-                <div className="flex min-w-0 flex-col gap-3">
+                <div className="flex min-w-0 flex-col gap-5">
                     <Panel title={t('Technicals')} sub={t('Oscillators and moving averages, 1h')}>
                         <TradingViewWidget
                             scriptUrl={`${scriptUrl}technical-analysis.js`}
@@ -72,7 +72,7 @@ export default function StockDetailsView({ symbol, header, sentiment }: {symbol:
                         />
                     </Panel>
                     {sentiment}
-                    <Panel title={t('Profile')} sub={t('What the company does')}>
+                    <Panel title={t('Company profile')} sub={t('What the company does')}>
                         <TradingViewWidget
                             scriptUrl={`${scriptUrl}symbol-profile.js`}
                             config={COMPANY_PROFILE_WIDGET_CONFIG(tvSymbol, tvLocale)}

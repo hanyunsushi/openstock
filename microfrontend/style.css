@@ -1,4 +1,4 @@
-/* 嵌入边界：保留 OpenStock 正文布局；统一外壳独占侧栏和顶栏。 */
-.openstock-content { display:flex; flex-direction:column; gap:12px; padding:24px; min-width:0; }
+/* 嵌入边界：只控制 OpenStock 正文；Console 独占侧栏和顶栏。 */
+.openstock-content { display:flex; flex-direction:column; gap:20px; padding:28px 32px 48px; min-width:0; max-width:1600px; margin-inline:auto; }
 .openstock-portals { position:relative; z-index:1000; }
-@media(max-width:768px) { .openstock-content { padding:14px 12px; } }
+@media(max-width:768px) { .openstock-content { gap:16px; padding:20px 12px 32px; } }

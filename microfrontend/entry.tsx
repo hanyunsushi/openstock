@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal, flushSync } from 'react-dom';
 import { Toaster } from 'sonner';
-import { LogIn, LogOut, UserRound } from 'lucide-react';
-import { ApplicationRuntimeContext, useApplicationRuntime } from '@/components/ApplicationRuntime';
+import { LogIn } from '@/components/icons';
+import { ApplicationRuntimeContext } from '@/components/ApplicationRuntime';
 import { LocaleProvider, useLocale } from '@/components/LocaleProvider';
 import { type Locale } from '@/lib/i18n';
 import { getMarket, type Market } from '@/lib/markets';
@@ -16,11 +16,15 @@ import StockHeaderView from '@/components/views/StockHeaderView';
 import WatchlistTable from '@/components/watchlist/WatchlistTable';
 import NewsList from '@/components/watchlist/NewsList';
 import StockSentimentCard from '@/components/stocks/StockSentimentCard';
-import BinancePortfolio from '@/components/portfolio/BinancePortfolio';
+import PortfolioView from '@/components/views/PortfolioView';
 import PulseTile from '@/components/PulseTile';
 import Panel from '@/components/Panel';
+import LoadingIndicator from '@/components/LoadingIndicator';
+import PageTransition from '@/components/motion/PageTransition';
 import TradingViewWidget from '@/components/TradingViewWidget';
+import WorkspaceActions from '@/components/shell/WorkspaceActions';
 import SearchCommand from '@/components/SearchCommand';
+import {MarketPreferencesProvider} from '@/components/MarketPreferencesProvider';
 import AuthentikSignInButton from '@/components/forms/AuthentikSignInButton';
 import AboutPage from '@/components/views/AboutPage';
 import HelpPage from '@/components/views/HelpPage';
@@ -56,14 +60,15 @@ export function normalizePath(path:string) {
     return path === '/' ? '/dashboard' : path;
 }
 function Data<T>({query,children}:{query:string;children:(value:T)=>React.ReactNode}) {
+    const {t}=useLocale();
     const [state,setState] = useState<{query:string;data?:T;error?:string}>({query});
     useEffect(() => {
         const abort = new AbortController();
         void request<T>(query,{signal:abort.signal}).then(data=>setState({query,data})).catch(error=>{if(!abort.signal.aborted)setState({query,error:error.message});});
         return ()=>abort.abort();
     },[query]);
-    if(state.query!==query || (!state.data&&!state.error)) return <div className="empty-state" aria-busy="true">…</div>;
-    return state.error ? <p role="alert" className="text-down p-4">{state.error}</p> : children(state.data!);
+    if(state.query!==query || (!state.data&&!state.error)) return <div className="empty-state" role="status" aria-label={t('Loading')} aria-busy="true" data-page-preparing="true"><LoadingIndicator /></div>;
+    return state.error ? <p role="alert" className="notice is-error">{state.error}</p> : children(state.data!);
 }
 function Pulse({market}:{market:Market}) {
     const {locale}=useLocale();
@@ -87,29 +92,28 @@ function Page({path,session}:{path:string;session:Session}) {
     }
     if(url.pathname==='/watchlist') return <Data<WatchData> query="/page?page=watchlist">{data=><WatchlistView symbols={data.items.map(item=>item.symbol)} alerts={data.alerts} symbolsContent={<WatchlistTable initialRows={data.rows}/>} newsContent={<NewsList news={data.news} locale={locale}/>}/>}</Data>;
     if(url.pathname==='/profile') return <Data<ProfileData> query="/page?page=profile">{data=><ProfileView user={session.user!} {...data}/>}</Data>;
-    if(url.pathname==='/portfolio') return <Data<ProfileData> query="/page?page=portfolio">{data=><><header className="page-head"><div><h1 className="page-title">{t('Crypto portfolio')}</h1><p className="page-sub">{t('Private Binance spot balances for your account')}</p></div></header><Panel title={t('Binance Spot')} sub={data.connection?`${t('Connected')} · ${data.connection.maskedApiKey}`:t('Not connected')}><BinancePortfolio connected={!!data.connection}/></Panel></>}</Data>;
+    if(url.pathname==='/portfolio') return <Data<ProfileData> query="/page?page=portfolio">{data=><PortfolioView connection={data.connection}/>}</Data>;
     if(url.pathname.startsWith('/stocks/')) return <Data<StockData> query={`/page?page=stock&symbol=${encodeURIComponent(decodeURIComponent(url.pathname.slice(8)))}`}>{data=><StockDetailsView symbol={data.symbol} header={<StockHeaderView {...data}/>} sentiment={data.sentiment?<Panel title={t('Sentiment')} sub={t('Reddit, X.com, news and Polymarket')}><StockSentimentCard insight={data.sentiment}/></Panel>:null}/>}</Data>;
     return <p role="alert">{t('Page not found')}</p>;
 }
 function App({session,context,path,register}:{session:Session;context:Context;path:string;register:(handler:(key:string)=>void)=>void}) {
     const {locale,t,setLocale}=useLocale();
-    const runtime=useApplicationRuntime()!;
-    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/portfolio':'Crypto portfolio'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
+    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
     useEffect(()=>{
         context.onSession?.({authenticated:session.authenticated,isAdmin:session.isAdmin,username:session.username});
         context.onNavigation?.(session.navigation.map(item=>({...item,label:t(item.label)})));
         context.onHeader?.({mounted:true,title,ready:true});
-        context.onTopbarActions([{key:'locale',label:locale==='en'?'简体中文':'English',icon:'language'}]);
+        context.onTopbarActions(context.topbarTarget ? [] : [{key:'locale',label:locale==='en'?'简体中文':'English',icon:'language'}]);
         register(key=>{if(key==='locale')setLocale(locale==='en'?'zh-CN':'en');});
     },[context,locale,session,title,t,setLocale,register]);
     const signIn=async()=>{const value=await request<{url:string}>('/sign-in',{method:'POST'});window.location.assign(value.url);};
     return <>
-        {context.topbarTarget&&createPortal(<>
-            {session.authenticated?<><button data-testid="openstock-account" className="console-topbar-action" title={t('Profile')} aria-label={t('Profile')} onClick={()=>runtime.navigate('/profile')}><UserRound size={17}/><span>{session.username}</span></button><button data-testid="openstock-sign-out" className="console-topbar-action" title={t('Sign out')} aria-label={t('Sign out')} onClick={()=>window.dispatchEvent(new CustomEvent('console-session-action',{detail:{project:'openstock',key:'logout'}}))}><LogOut size={17}/><span>{t('Sign out')}</span></button></>:<button data-testid="openstock-topbar-sign-in" className="console-topbar-action" onClick={()=>void signIn()}><LogIn size={17}/><span>{t('Sign in with Authentik')}</span></button>}
-        </>,context.topbarTarget)}
-        <div className="openstock-content" lang={locale}><Page path={path} session={session}/></div>
+        {context.topbarTarget&&createPortal(<div className="console-openstock-surface openstock-topbar-actions">
+            {session.authenticated?<WorkspaceActions user={{name:session.user?.name || session.username,email:session.user?.email}} onSignOut={()=>{window.dispatchEvent(new CustomEvent('console-session-action',{detail:{project:'openstock',key:'logout'}}));}}/>:<button data-testid="openstock-topbar-sign-in" className="console-topbar-action" onClick={()=>void signIn()}><LogIn size={17}/><span>{t('Sign in with Authentik')}</span></button>}
+        </div>,context.topbarTarget)}
+        <div className="openstock-content" lang={locale}><PageTransition routeKey={path.split('?')[0]}><Page path={path} session={session}/></PageTransition></div>
         {session.authenticated&&<SearchCommand initialStocks={session.initialStocks??[]}/>}
-        <Toaster theme="dark"/>
+        <Toaster theme="light"/>
     </>;
 }
 export async function mount(container:HTMLElement,context:Context) {
@@ -120,7 +124,7 @@ export async function mount(container:HTMLElement,context:Context) {
     portal.className='console-openstock-surface openstock-portals';document.body.append(portal);
     container.classList.add('console-openstock-surface');
     let disposed=false,revision=0;
-    let dispatch=(_key:string)=>{};
+    let dispatch:(key:string)=>void=()=>{};
     const register=(handler:(key:string)=>void)=>{dispatch=handler;};
     const navigate=(next:string)=>{path=normalizePath(next);render();context.onNavigate(path);};
     const refresh=async()=>{const next=await request<Session>('/bootstrap');if(!disposed){session=next;revision++;render();}};
@@ -128,7 +132,7 @@ export async function mount(container:HTMLElement,context:Context) {
     const render=()=>{
         if(disposed)return;
         const runtime={path,apiPrefix:'/api/openstock',navigate,refresh:()=>{void refresh();},portal};
-        flushSync(()=>root.render(<ApplicationRuntimeContext.Provider value={runtime}><LocaleProvider initialLocale={session.locale}><App key={revision} session={session} path={path} context={context} register={register}/></LocaleProvider></ApplicationRuntimeContext.Provider>));
+        flushSync(()=>root.render(<ApplicationRuntimeContext.Provider value={runtime}><LocaleProvider initialLocale={session.locale}><MarketPreferencesProvider><App key={revision} session={session} path={path} context={context} register={register}/></MarketPreferencesProvider></LocaleProvider></ApplicationRuntimeContext.Provider>));
     };
     const onClick=(event:MouseEvent)=>{
         const a=event.target instanceof Element?event.target.closest('a'):null;

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useLocale } from '@/components/LocaleProvider';
-import { Plus } from 'lucide-react';
+import { Plus } from '@/components/icons';
 import AlertsPanel from '@/components/watchlist/AlertsPanel';
 import Panel from '@/components/Panel';
 import DataFreshness from '@/components/DataFreshness';
@@ -23,8 +23,8 @@ export default function WatchlistView({ symbols, alerts, symbolsContent, newsCon
                 <SearchButton className="btn btn-primary"><Plus /> {t('Add symbol')}</SearchButton>
             </header>
 
-            <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(300px,360px)]">
-                <div className="flex min-w-0 flex-col gap-3">
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(300px,360px)]">
+                <div className="flex min-w-0 flex-col gap-5">
                     <Panel title={t('Symbols')} sub={t('Click a row for charts, technicals and financials')}>
                         {symbolsContent}
                     </Panel>

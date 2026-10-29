@@ -1,15 +1,14 @@
 import { Suspense } from "react";
-import { Plus } from "lucide-react";
+import { LayoutDashboard } from "@/components/icons";
 import IndexPulse, { PulseSkeleton } from "@/components/IndexPulse";
 import DataFreshness from "@/components/DataFreshness";
 import TradingViewWidget from "@/components/TradingViewWidget";
-import { cn } from "@/lib/utils";
 import { translate, type Locale } from '@/lib/i18n';
 
 const MINI_CHART = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
 const miniChart = (symbol: string, locale: string) => ({
-    symbol, locale, dateRange: '1M', colorTheme: 'dark', isTransparent: true, autosize: true,
-    trendLineColor: '#47d9bb', underLineColor: 'rgba(71, 217, 187, 0.14)', underLineBottomColor: 'rgba(71, 217, 187, 0)',
+    symbol, locale, dateRange: '1M', colorTheme: 'light', isTransparent: true, autosize: true,
+    trendLineColor: '#0088ff', underLineColor: 'rgba(0, 136, 255, 0.14)', underLineBottomColor: 'rgba(0, 136, 255, 0)',
 });
 
 // The real app chrome with the same live data a signed-in user sees. Used on the landing and auth pages,
@@ -18,19 +17,9 @@ export default function ProductPreview({ locale = 'en' }: { locale?: Locale }) {
     const t = (source: string) => translate(locale, source);
     const tvLocale = locale === 'zh-CN' ? 'zh_CN' : 'en';
     return (
-        <div className="overflow-hidden rounded-[18px] bg-side p-[3px] shadow-[0_0_0_1px_oklch(1_0_0/0.05),0_30px_80px_oklch(0_0_0/0.55)]">
-            <div className="flex items-end gap-1 px-3 pt-2" aria-hidden>
-                {[[t('Overview'), true], ['AAPL', false], ['NVDA', false]].map(([label, active]) => (
-                    <span
-                        key={label as string}
-                        className={cn('flex h-9 min-w-[104px] items-center rounded-t-xl px-4 font-semibold', active ? 'bg-canvas text-foreground' : 'text-faint', active === false && 'mono text-[13px]')}
-                    >
-                        {label}
-                    </span>
-                ))}
-                <span className="chrome-btn"><Plus /></span>
-            </div>
-            <div className="flex flex-col gap-3 rounded-[15px] bg-canvas p-3 md:p-4">
+        <div className="product-preview">
+            <div className="product-preview-header"><LayoutDashboard className="size-4 text-brand" aria-hidden="true" /><span>OpenStock</span><span aria-hidden="true">/</span><span>{t('Overview')}</span></div>
+            <div className="product-preview-content">
                 <section className="hatch">
                     <div className="section-head">
                         <div>
