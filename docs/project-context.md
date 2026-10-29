@@ -6,7 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-29
 ---
 
-## 前端与持仓发布（2026-10-29）
+## 币安多账户与资金估值（2026-10-29，已发布）
+
+当前应用源码 `9b412ae20ca47aa432db0c6aa8cd97e71806a862` 已推送 main/openstock-kreeper；Web为 `openstock-openstock:binance-9b412ae`，OCI manifest `sha256:af0941e9b643099dc1d610e6638a198475f4fd826e63bc8924345f185d742c27`，config `9fb3ad57f4c7`。Console当前 `console-20261029-openstock-binance-c`，previous回到稳定版 `console-20261029-openstock-design-d`；从真实current顺序派生，Host及其他应用1188文件原字节。账户、分页、负债与估值合同归[个人组合](../.llm-wiki/modules/personal-portfolio.md)。
+
+171项JS测试通过/4跳过、7项Adapter专项、类型/定向lint、100个TSX/111 locator/零缺口、ARM64 Next与ESM构建及CI通过。前序44项完整公网页面/API/资源摘要验证，最终35项接口/资源验证含2个变化资源SHA-256，未变资源复用经相同manifest验证的摘要并检查新URL。双入口PKCE/nonce/host-only Secure Cookie/无效码拒绝通过；两个真实会话均读取现货、资金、活期/定期理财、全仓/逐仓杠杆，资金账户股票类持仓已按币安BTC参考估值换算。两类合约被币安拒绝（访问/IP限制），不声称真实合约持仓已通过；未改API权限、凭据或写入测试持仓。生产1280px桌面无横溢、缺涨跌权益为灰色；手机390px由本地合成fixture验证，生产手机视口未验收。
+
+12容器healthy，仅替换Web；其他11容器、三项服务、服务器.env及Mongo正式挂载保持。恢复点OpenStock `20261029T144033Z`（Mongo dryRun）、Console `20261029T144040Z`；普通代码回退不覆盖数据库。Web保留 `rollback-20261029T144304Z`、`rollback-20261029T095939Z`、`rollback-20261022T164900Z` 三份回滚，Adapter当前及原三份历史保持。Console保留当前加design-d、zoom-field-b、controls-a三份回滚；4840项manifest、569项含递归静态引用及443项外部兼容资源摘要核对，seal/apply仅移除退役/中间候选、本次暂存和重复tag。回执 `/home/ubuntu/oci-recovery/receipts/openstock-binance-20261029/`。
+
+私有异机 `~/.local/share/oci-recovery/20261029-openstock-binance/` 保存两份一致性基线、当前313文件源码、1220文件完整Console包和Web镜像，按文件摘要及OCI index/config/10层核对，0700/0600、未另加密、未演练完整恢复启动。原生US仍缺Finnhub key，期权/组合保证金/Web3及非Simple Earn产品不在当前接入范围。详细验证与限制见[多账户发布回执](../.llm-wiki/guides/binance-release-20261029.json)。下方为历史批次快照。
+
+## 前端与持仓发布（2026-10-29，历史批次）
 
 用户授权“提交发布”。前端、手动持仓/币安统一涨跌面板、账户行情配色、SF图形、Console同款Logo及表格背景交替规则已提交并推送 `main` / `openstock-kreeper`；应用源码 `9dad1f551700d9a8b609920c2a5fcee2dfebf919`。Web镜像 `openstock-openstock:release-9dad1f5`，OCI manifest `sha256:ef8f1daf5e352634af66e05e1b70c04c1755c65bd422d666035b55bb7fafbf4a`，config `16d11dc8aea0`；Console为 `console-20261029-openstock-design-d`，previous为 `console-20261029-marketing-zoom-field-b`。从该真实current派生，仅替换OpenStock，其他应用和Host资源1188文件保持原字节。
 

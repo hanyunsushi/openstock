@@ -65,6 +65,8 @@ sources:
 
 `PortfolioDashboard` 增加手动股票记录与统一币安持仓，热力图与表格共享同一服务端估值快照。金额递增沿用 `AnimatedNumber`，矩形尺寸/位置400ms过渡，配色250ms；减少动态规则取消几何过渡。`HoldingEditor` 保留cmdk键盘股票选择与Radix焦点约束，股数支持小数；保存中禁用重复操作。详情与接口边界归[个人组合](../modules/personal-portfolio.md)。
 
+币安账户面板使用共享 `BinanceAccountDetails`，逐项显示现货、资金、Simple Earn、杠杆和合约的读取状态。各账户/币种净额、负债与合约仓位分别列示；失败不伪装为空余额。热力图只分配正净值，负债扣减合计，合约权益用灰色而不展示抵押币涨跌。资金账户股票类资产可按币安BTC估值换算，界面说明参考估值，缺少涨跌时保持灰色。账户表继续遵循实际承载背景交替规则与18px完整圆角，移动端由680px表格内部滚动。
+
 自有行情使用 `MarketPreferencesProvider` 的涨跌变量，默认红涨绿跌，个人设置按账户保存反向习惯；错误/成功/在线状态独立于市场色。TradingView仅传支持的方向色配置，不对跨域固定调色板作统一保证。表格按实际币种显示金额，热力图面积使用USD估值，不将不同币种直接相加。
 
 `Brand` 使用 `public/brand/kreeper-logo.png`，40px contain与8px圆角；`app/icon.svg` 为Console同源圆形标签页标志，ICO由该SVG生成。侧栏、认证、公开页面共用主标志。`CompanyLogo` 优先供应商Logo，茅台、腾讯、Apple和Microsoft有已知资源映射，失败回退公司首字，不显示状态圆点；侧栏真实watchlist补齐可用profile.logo。来源和哈希见 `docs/licenses/BRAND-ASSETS-NOTICE.md`。
@@ -118,3 +120,5 @@ Console 只接共享正文和独立作用域的应用顶栏操作；不创建第
 - [页面与自选股](../modules/ui-watchlist.md)
 - [验证](testing.md)
 - [项目权威文档](../../docs/project-context.md)
+
+多账户本地合成验证见 `work/binance-accounts-review/`：1280/390px无文档横溢，手机299px表框内滚动，表头F2F2F7、正文白色，8项状态及负债/合约计算有独立单测。该证据不代表真实私人账户读取成功。

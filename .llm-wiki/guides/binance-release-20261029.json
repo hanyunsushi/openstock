@@ -1,0 +1,138 @@
+{
+  "date": "2026-10-29",
+  "sourceCommit": "9b412ae20ca47aa432db0c6aa8cd97e71806a862",
+  "pushedBranches": [
+    "main",
+    "openstock-kreeper"
+  ],
+  "imageReference": "openstock-openstock:binance-9b412ae",
+  "ociManifest": "sha256:af0941e9b643099dc1d610e6638a198475f4fd826e63bc8924345f185d742c27",
+  "console": {
+    "releaseId": "console-20261029-openstock-binance-c",
+    "base": "console-20261029-openstock-binance-b",
+    "preserved": 1188,
+    "files": 1220,
+    "archiveSha256": "138e0a84d98ad0821fbdc8552e412fea521143f3472680f242cc90d37aa20fa5",
+    "source": {
+      "head": "9b412ae20ca47aa432db0c6aa8cd97e71806a862",
+      "dirty": false,
+      "sourceSha256": "091cd42fa69cf5fbd6969b4ef4c762953f1e395195222ba52b3793a101e24478"
+    }
+  },
+  "verification": {
+    "jsPassed": 171,
+    "jsSkipped": 4,
+    "adapterPassed": 7,
+    "types": true,
+    "targetedEslint": true,
+    "nextArm64Build": true,
+    "esmBuild": true,
+    "frontendFiles": 100,
+    "locators": 111,
+    "locatorGaps": 0,
+    "ci": "https://github.com/hanyunsushi/openstock/actions/runs/40899182276",
+    "publicFinalChecks": 35,
+    "publicChangedAssetHashes": 2,
+    "priorPublicChecks": 44,
+    "unchangedPublicAssets": "Previous full public hashes reused only when final manifests match; final URLs checked with HEAD",
+    "oidcBothEntries": {
+      "pkce": true,
+      "nonce": true,
+      "hostOnlySecureCookie": true,
+      "invalidCodeRejected": true
+    },
+    "realBinance": {
+      "retrieved": [
+        "spot",
+        "funding",
+        "earn-flexible",
+        "earn-locked",
+        "cross-margin",
+        "isolated-margin"
+      ],
+      "denied": [
+        "usd-m-futures",
+        "coin-m-futures"
+      ],
+      "fundingEquityValuation": true,
+      "realHoldingsOrPermissionWrites": false,
+      "privateAmountsInReceipt": false
+    },
+    "browser": {
+      "realSessionRead": [
+        "standalone",
+        "console"
+      ],
+      "productionDesktopWidth": 1280,
+      "productionDesktopOverflow": false,
+      "equityTilesGray": true,
+      "syntheticMobileWidth": 390,
+      "productionMobileVerified": false,
+      "evidence": "work/binance-accounts-review/"
+    }
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261029T144033Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261029T144040Z",
+      "validation": "no database in this project"
+    }
+  },
+  "limits": [
+    "Futures actual balances and open positions were denied by Binance access/IP restrictions; integration validated with fixtures",
+    "Options, Portfolio Margin, Web3 and non-Simple-Earn product categories are not integrated",
+    "LD receipt assets without quotes remain excluded; no arbitrary USD peg or duplicate Earn principal",
+    "Funding equity values are Binance BTC estimates converted at BTC/USDT; unavailable changes stay gray",
+    "Native US quotes still require Finnhub server key",
+    "Inngest/Zod 3 chain retains 2 high advisories",
+    "Full startup restore drill not performed"
+  ],
+  "ociConfig": "sha256:9fb3ad57f4c702251aeee0885e338583b46a80cc982f2205b846d8426a822c9b",
+  "preservation": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:af0941e9b643099dc1d610e6638a198475f4fd826e63bc8924345f185d742c27",
+    "revision": "9b412ae20ca47aa432db0c6aa8cd97e71806a862",
+    "console": "console-20261029-openstock-binance-c"
+  },
+  "rollback": {
+    "webTags": [
+      "rollback-20261029T144304Z",
+      "rollback-20261029T095939Z",
+      "rollback-20261022T164900Z"
+    ],
+    "console": [
+      "console-20261029-openstock-design-d",
+      "console-20261029-marketing-zoom-field-b",
+      "console-20261029-marketing-controls-a"
+    ],
+    "databaseRestoreOnCodeRollback": false
+  },
+  "retention": {
+    "applied": true,
+    "removedPaths": 5,
+    "removedImageTags": 5,
+    "runtimeUnchanged": true,
+    "manifestFilesVerified": 4840,
+    "staticReferences": 569,
+    "compatibilityResourcesVerified": 443,
+    "volumePrune": false,
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-binance-20261029/"
+  },
+  "privateCopy": {
+    "directory": "~/.local/share/oci-recovery/20261029-openstock-binance/",
+    "twoBaselineManifestsVerified": true,
+    "sourceFilesVerified": 313,
+    "consoleFilesVerified": 1220,
+    "imageIndexConfigAndLayersVerified": true,
+    "permissions": "0700 directories / 0600 files",
+    "extraEncryption": false,
+    "startupRestoreDrill": false
+  }
+}

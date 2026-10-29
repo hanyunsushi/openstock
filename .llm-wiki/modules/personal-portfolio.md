@@ -9,6 +9,9 @@ sources:
   - lib/portfolio.server.ts
   - lib/actions/binance.actions.ts
   - lib/binance.ts
+  - lib/binance-accounts.ts
+  - lib/binance-portfolio-types.ts
+  - components/portfolio/BinanceAccountDetails.tsx
   - lib/binance-credentials.ts
   - database/models/holding.model.ts
   - database/models/market-preference.model.ts
@@ -29,15 +32,25 @@ sources:
 
 `/api/portfolio` GET 返回当前会话的 `PortfolioSnapshot`，PUT upsert 持仓，DELETE 按 symbol 移除。所有数据库条件使用 session userId；客户端身份、价格和金额不参与授权或估值。写入要求精确同源，响应均 `private, no-store`。Console 使用 `/api/openstock/portfolio` 经原网关代理；另有 `/api/microfrontend/portfolio` 同处理器入口。
 
-`getPortfolioSnapshot` 并行读取手动股票的现有 `getLiveQuotes` 与已绑定 Binance 现货账户。手动金额为股数乘报价，保留实际币种、delayed/stale 标记；美元统一估值用于合计和矩形面积。非美元使用 Frankfurter/ECB USD 基准每日参考汇率，服务器缓存一小时，并显示汇率日期；USDT 按 USD 近似。没有价格或汇率的资产显示缺价并排除面积，不编造零价或等权；Binance 失败保留股票并明确合计未包含币安。页面可见时每分钟、恢复可见和手动操作后刷新；背景失败保留上次成功快照，离开取消请求和计时器。
+`getPortfolioSnapshot` 并行读取手动股票的现有 `getLiveQuotes` 与已绑定 Binance 多账户。手动金额为股数乘报价，保留实际币种、delayed/stale 标记；美元统一估值用于合计和矩形面积。非美元使用 Frankfurter/ECB USD 基准每日参考汇率，服务器缓存一小时，并显示汇率日期；USDT 按 USD 近似。没有价格或汇率的资产显示缺价并排除面积，不编造零价或等权；Binance 失败保留股票并明确合计未包含币安。页面可见时每分钟、恢复可见和手动操作后刷新；背景失败保留上次成功快照，离开取消请求和计时器。
 
 `layoutHoldings` 按估值排序、递归二分分配矩形，不设置最小面积改变权重。面积表示统一 USD 金额；股票颜色是相对昨收涨跌，币安是滚动 24 小时价格变化，不是持仓盈亏。颜色深浅对应幅度，持平或缺少涨跌数据用灰色。悬浮、点击与键盘聚焦提供资产、金额、占比和涨跌详情；小矩形隐藏挤压文字但保留可访问名称。
 
-## Binance Spot
+## Binance 多账户只读查询
 
 个人设置调用 `saveBinanceConnection`、`disconnectBinance` 管理单用户连接。输入只经服务器 action 校验，验证前加 AES-256-GCM；32-byte key 来自服务端 `BINANCE_CREDENTIALS_ENCRYPTION_KEY`，userId 同时作为 GCM AAD，防止跨用户搬移密文。Mongo 凭据字段 `select: false`，只有资产请求显式选择 ciphertext/IV/tag。
 
-`/api/binance/portfolio` 和统一持仓查询每次要求 Better Auth session，再以 session userId 查询；响应不缓存。服务端验证 Binance API permissions 要求 enableReading，明确允许只读布尔 false 与已知元数据，其余权限/未知字段拒绝。现货 free/locked 数量通过 public Spot ticker 配对估算 USDT；无交易对资产保留 not priced。原有可用/冻结/合计数量在统一资产表保留。无成交、成本、手续费与转账历史，故不估算盈亏。
+`/api/binance/portfolio` 和统一持仓查询每次要求 Better Auth session，再以 session userId 查询；响应不缓存。服务端验证 API permissions 要求 enableReading，拒绝可写权限和未知字段，包含开启交易的 enableFutures；不会为了读取合约放宽为交易密钥。各账户实际读取仍取决于 Binance 对该 key、IP、区域和账户类型的支持。
+
+`BINANCE_ACCOUNT_ENDPOINTS` 固定限定八种 USER_DATA 查询：现货 `/api/v3/account`；资金 `/sapi/v1/asset/get-funding-asset`；Simple Earn 活期/定期 `/sapi/v1/simple-earn/{flexible,locked}/position`；全仓/逐仓杠杆 `/sapi/v1/margin/{account,isolated/account}`；USDⓈ-M `fapi.binance.com/fapi/v3/account`；COIN-M `dapi.binance.com/dapi/v1/account`。资金查询是官方 POST 只读接口，不执行划转。Earn 按100条分页并间隔350ms；后页失败、重复ID或不完整数据不作为完整余额计入。
+
+八类读取独立失败隔离，单次请求8秒、私人账户总期限25秒。`accounts` 给出 ok/unavailable 与 access、rate-limit、network、invalid-response 或 unavailable，不将原始供应商错误、key或签名返回浏览器。`partial` 和界面账户列表明确说明缺失；成功空账户与读取失败不同。当前未接入期权、组合保证金、Web3和其他非Simple Earn理财产品。
+
+现货使用 free+locked；资金另计 freeze/withdrawing，并请求 needBtcValuation=true；杠杆扣除 borrowed+interest，逐仓按交易对保留独立记录，负债可为负。合约按各结算资产 walletBalance+unrealizedProfit 计净权益，不重复叠加名义持仓金额或初始保证金。`futuresPositions` 单独提供方向、数量、保证金和未实现盈亏，作为明细展示，不加进总资产。账户/资产/逐仓交易对组成稳定ID，相同币种跨账户不覆盖。资产标识接受Unicode字母、数字与下划线，兼容 EQ_AAPL 与中文代币；只验证英文大写会误拒整个资金/杠杆账户。零余额会过滤，未有报价的合法标识保留缺价状态。
+
+`BinanceAccountDetails` 在当前和保留的旧版资产入口共享账户状态、币种净额/负债和合约持仓表。统一热力图只布局正净值，面积分母为正值合计；负债仍扣减总净值且界面明确说明。合约净权益不以抵押币的24小时价格冒充账户收益，涨跌未知显示灰色。其他币种24小时价格变化也不代表账户投资盈亏；没有成交、成本、费用与划转历史，不计算持仓回报。
+
+无现货交易对的资金账户资产（含 EQ 股票标识）优先保留币安返回的 btcValuation；当其为正且有 BTC/USDT 报价时换算USDT估值并除以净数量得到参考单价。已有现货价格优先，不用未知涨跌伪造0%，界面标注估值方法。BTC报价或供应商估值缺失时继续保留缺价；LD收据类资产不擅自按1美元计价，避免与Earn本金重复。
 
 公共 Binance ticker 与私人账户调用分离。公共 quote 可加入共享行情缓存，私人余额不缓存且不跨用户共享。统一持仓额外按已存在交易对分批查询 24hr ticker；跨 BTC/ETH/BNB 的涨跌按转换链乘积计算，缺失 ticker 保留估值但涨跌未知，USDT 对 USDT 为零。
 

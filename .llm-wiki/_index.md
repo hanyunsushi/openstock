@@ -26,6 +26,8 @@ updated: 2026-10-29
 
 # 开发指南
 
+- [币安多账户发布验收](guides/binance-release-20261029.json)
+
 - [前端与持仓发布验收](guides/design-release-20261029.json)
 
 - [配置](guides/setup.md)
