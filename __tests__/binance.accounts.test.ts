@@ -30,6 +30,14 @@ function mockBinance(data=fixtures()){
 async function getPortfolio(){const {getBinancePortfolio}=await import('@/lib/binance');return getBinancePortfolio(encryptBinanceCredentials(credentials,'owner',key),'owner');}
 
 describe('multi-account Binance assets',()=>{
+    it('values Funding equities using the provider BTC estimate without inventing a 24h change',async()=>{
+        const data=fixtures();
+        (data.funding as unknown[]).push({asset:'EQ_AAPL',free:'2',locked:'0',freeze:'0',withdrawing:'0',btcValuation:'.001'});
+        mockBinance(data);
+        const p=await getPortfolio();
+        expect(p.assets.find(a=>a.asset==='EQ_AAPL')).toMatchObject({total:2,priceUsdt:30,valueUsdt:60,changePercent:null});
+        expect(p.warnings).toContain('Funding assets without Spot pairs use Binance BTC valuation converted to USDT. These are estimates; unavailable price changes stay gray.');
+    });
     it('accepts Binance equity and Unicode token IDs without discarding other wallet balances',async()=>{
         const data=fixtures();
         (data.funding as unknown[]).push({asset:'EQ_AAPL',free:'0',locked:'0',freeze:'0',withdrawing:'0'});
@@ -65,7 +73,7 @@ describe('multi-account Binance assets',()=>{
         for(const {url,init}of requests.filter(r=>!r.url.pathname.includes('ticker'))){
             const sig=url.searchParams.get('signature');url.searchParams.delete('signature');expect(sig).toBe(signBinanceQuery(url.searchParams.toString(),credentials.apiSecret));
             expect(init.cache).toBe('no-store');expect(init.headers).toEqual({'X-MBX-APIKEY':credentials.apiKey});
-            if(url.pathname===BINANCE_ACCOUNT_ENDPOINTS.funding.path)expect(init.method).toBe('POST');
+            if(url.pathname===BINANCE_ACCOUNT_ENDPOINTS.funding.path){expect(init.method).toBe('POST');expect(url.searchParams.get('needBtcValuation')).toBe('true');}
             else expect(init.method??'GET').toBe('GET');
             if(url.pathname.startsWith('/fapi'))expect(url.origin).toBe('https://fapi.binance.com');
             if(url.pathname.startsWith('/dapi'))expect(url.origin).toBe('https://dapi.binance.com');

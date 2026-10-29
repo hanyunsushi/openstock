@@ -168,12 +168,19 @@ export async function getBinancePortfolio(encrypted: EncryptedBinanceCredentials
         loadBinanceAccounts((account,params)=>readAccount(account,params,credentials,deadline)),
         publicPrices().catch(()=>{warnings.push('Binance prices are unavailable. Unpriced assets are excluded from the total.');return {prices:new Map<string,number>()};}),
     ]);
+    let usesFundingValuation=false;
     const valued=snapshot.balances.map(balance=>{
         const priced=valueBinanceBalances([{asset:balance.asset,free:'1',locked:'0'}],priceData.prices).assets[0];
-        const priceUsdt=priced?.priceUsdt??null;
+        let priceUsdt=priced?.priceUsdt??null;
+        const btcPrice=priceData.prices.get('BTCUSDT');
+        if(priceUsdt==null&&balance.account==='funding'&&balance.total>0&&(balance.btcValuation??0)>0&&btcPrice){
+            priceUsdt=balance.btcValuation!*btcPrice/balance.total;
+            usesFundingValuation=true;
+        }
         return {...balance,priceUsdt,valueUsdt:priceUsdt==null?null:balance.total*priceUsdt};
     }).sort((a,b)=>(b.valueUsdt??0)-(a.valueUsdt??0));
     const portfolio={assets:valued,totalEstimatedUsdt:valued.reduce((sum,a)=>sum+(a.valueUsdt??0),0)};
+    if(usesFundingValuation)warnings.push('Funding assets without Spot pairs use Binance BTC valuation converted to USDT. These are estimates; unavailable price changes stay gray.');
     // Public 24h change only; never derive P/L without cost basis. An unavailable
     // ticker keeps a priced balance with unknown change, rather than a fake 0%.
     const pairs = [...new Set(portfolio.assets.flatMap(a => PRICE_BRIDGES.flatMap(bridge => {

@@ -18,6 +18,7 @@ export const BINANCE_ACCOUNT_LABELS:Record<BinanceAccountKind,string> = {
 export type BinanceAccountBalance = {
     id:string;account:BinanceAccountKind;asset:string;free:number;locked:number;total:number;
     borrowed?:number;interest?:number;unrealizedProfit?:number;pair?:string;
+    btcValuation?:number;
 };
 export type BinanceFuturesPosition = {
     account:'usd-m-futures'|'coin-m-futures';symbol:string;side:'LONG'|'SHORT';quantity:number;
@@ -73,9 +74,13 @@ async function loadAccount(account:BinanceAccountKind,read:BinanceAccountRead){
         const data=await earnRows(account,read);
         for(const row of data){const amount=number(row[account==='earn-flexible'?'totalAmount':'amount']);balances.push(balance(account,{asset:row.asset,free:0,locked:amount}));}
     }else{
-        const data=await read(account,account==='spot'?{omitZeroBalances:'true'}:undefined);
+        const data=await read(account,account==='spot'?{omitZeroBalances:'true'}:account==='funding'?{needBtcValuation:'true'}:undefined);
         if(account==='spot')balances.push(...rows(record(data).balances).map(row=>balance(account,row)));
-        if(account==='funding')for(const row of rows(data))balances.push(balance(account,{...row,locked:number(row.locked)+number(row.freeze)+number(row.withdrawing)}));
+        if(account==='funding')for(const row of rows(data)){
+            const value=balance(account,{...row,locked:number(row.locked)+number(row.freeze)+number(row.withdrawing)});
+            if(row.btcValuation!=null){value.btcValuation=number(row.btcValuation);if(value.btcValuation<0)throw new BinanceAccountError('invalid-response');}
+            balances.push(value);
+        }
         if(account==='cross-margin'){
             const value=record(data);
             if(value.created!==false)balances.push(...rows(value.userAssets).map(row=>balance(account,row)));

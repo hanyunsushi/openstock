@@ -316,6 +316,7 @@ const ZH: Record<string, string> = {
     "Area uses positive net asset values. Debts reduce the total but have no tile. Stocks compare with previous close; crypto uses 24h prices. Futures equity stays gray. USDT approximates USD.": "面积按正净值资产计算；负债减少总额但不绘制方块。股票对比昨收，加密资产使用 24 小时价格涨跌，合约净权益显示灰色。USDT 按美元近似。",
     "Binance prices are unavailable. Unpriced assets are excluded from the total.": "币安行情暂不可用，无报价资产未计入总额。",
     "Some Binance accounts could not be read. The total includes retrieved accounts only.": "部分币安账户未能读取，当前总额仅包含成功读取的账户。",
+    "Funding assets without Spot pairs use Binance BTC valuation converted to USDT. These are estimates; unavailable price changes stay gray.": "无现货交易对的资金账户资产按币安 BTC 估值换算 USDT，仅供参考；缺少涨跌数据时显示灰色。",
     "Connect your personal Binance accounts with a read-only API key": "使用只读 API 密钥绑定个人币安账户",
     "Estimated Binance net value": "币安资产净估值",
     "Balances across accessible Binance accounts": "可读取的币安各账户余额",
