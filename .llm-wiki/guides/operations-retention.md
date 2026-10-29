@@ -5,7 +5,7 @@ updated: 2026-10-23
 
 # 入口与优先级
 
-按用户2026-10-22统一决定落地project-development-workflow。当前运行版另计，最多保留三个真实可用回滚版本；历史误删不追补，之后随实际发布自然积累。本文替代历史段落中无上限保留/只保留tag的清理描述；实时版本、恢复点数量及验收归[项目权威](../../agent.md)，不能从目录数量推断恢复能力。
+按用户2026-10-22统一决定落地project-development-workflow。当前运行版另计，最多保留三个真实可用回滚版本；历史误删不追补，之后随实际发布自然积累。本文替代历史段落中无上限保留/只保留tag的清理描述；实时版本、恢复点数量及验收归[项目权威](../../docs/project-context.md)，不能从目录数量推断恢复能力。
 
 # 项目合同
 
@@ -45,9 +45,9 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py openstock --apply
 
 # See Also
 
-- [项目权威](../../agent.md)
+- [项目权威](../../docs/project-context.md)
 - [Wiki索引](../_index.md)
 
 # 验收边界
 
-当前活动 digest、恢复清单、私有副本、认证验收及未验范围归[项目权威](../../agent.md)。历史 tag 数量不等于数据库恢复验收，Mongo 当前凭据和正式卷保持。共享 OCI 结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。
+当前活动 digest、恢复清单、私有副本、认证验收及未验范围归[项目权威](../../docs/project-context.md)。历史 tag 数量不等于数据库恢复验收，Mongo 当前凭据和正式卷保持。共享 OCI 结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。

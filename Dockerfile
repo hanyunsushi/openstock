@@ -10,7 +10,9 @@ COPY package*.json ./
 # COPY pnpm-lock.yaml ./
 
 # Install dependencies (choose npm or pnpm)
-RUN npm ci
+# Keep native CSS packages available on Linux ARM64/musl and fail before the build if installation is incomplete.
+RUN npm ci --include=optional \
+    && node -e "require('lightningcss'); require('@tailwindcss/oxide')"
 # If using pnpm, replace with:
 # RUN npm install -g pnpm && pnpm install
 
