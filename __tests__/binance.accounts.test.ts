@@ -30,6 +30,18 @@ function mockBinance(data=fixtures()){
 async function getPortfolio(){const {getBinancePortfolio}=await import('@/lib/binance');return getBinancePortfolio(encryptBinanceCredentials(credentials,'owner',key),'owner');}
 
 describe('multi-account Binance assets',()=>{
+    it('accepts Binance equity and Unicode token IDs without discarding other wallet balances',async()=>{
+        const data=fixtures();
+        (data.funding as unknown[]).push({asset:'EQ_AAPL',free:'0',locked:'0',freeze:'0',withdrawing:'0'});
+        (data['cross-margin'] as {userAssets:unknown[]}).userAssets.push({asset:'币安人生',free:'2',locked:'0',borrowed:'0',interest:'0'});
+        mockBinance(data);
+        const p=await getPortfolio();
+        expect(p.accounts.filter(a=>['funding','cross-margin'].includes(a.account))).toEqual([
+            {account:'funding',status:'ok'},{account:'cross-margin',status:'ok'},
+        ]);
+        expect(p.assets.find(a=>a.account==='funding'&&a.asset==='USDT')).toMatchObject({valueUsdt:32});
+        expect(p.assets.find(a=>a.asset==='币安人生')).toMatchObject({total:2,valueUsdt:null});
+    });
     it('adds separate wallets, frozen Funding funds, paginated Earn and signed margin equity without duplicating futures notional',async()=>{
         const data=fixtures();const {requests,fetch}=mockBinance(data);const ordinary=fetch.getMockImplementation()!;
         fetch.mockImplementation(async(input,init)=>{

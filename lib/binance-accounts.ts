@@ -40,7 +40,8 @@ function number(value:unknown){
     const parsed=Number(value);if(!Number.isFinite(parsed))throw new BinanceAccountError('invalid-response');return parsed;
 }
 function asset(value:unknown){
-    if(typeof value!=='string'||! /^[A-Z0-9]{1,30}$/.test(value))throw new BinanceAccountError('invalid-response');return value;
+    // Binance also returns equity IDs such as EQ_AAPL and Unicode token names.
+    if(typeof value!=='string'||! /^[\p{L}\p{N}_]{1,64}$/u.test(value))throw new BinanceAccountError('invalid-response');return value;
 }
 function balance(account:BinanceAccountKind,row:Record<string,unknown>,pair?:string):BinanceAccountBalance{
     const coin=asset(row.asset);const free=number(row.free);const locked=number(row.locked);
