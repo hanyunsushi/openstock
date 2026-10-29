@@ -6,7 +6,7 @@ import { BellRing, Trash2 } from "@/components/icons";
 import { toast } from "sonner";
 import { deleteAlert } from "@/lib/actions/alert.actions";
 import { alertsEnabled } from "@/lib/market-data";
-import { formatPrice } from "@/lib/utils";
+import Money from "@/components/Money";
 import { useLocale } from '@/components/LocaleProvider';
 
 type AlertRow = {
@@ -78,7 +78,7 @@ export default function AlertsPanel({ alerts }: { alerts: AlertRow[] }) {
                             <div className="min-w-0 flex-1">
                                 <p className="mono font-semibold text-foreground">{alert.symbol}</p>
                                 <p className="num truncate text-[12.5px] text-faint">
-                                    {t(alert.condition === 'ABOVE' ? 'Above' : 'Below')} {formatPrice(alert.targetPrice, 'USD', locale === 'zh-CN' ? 'zh-CN' : 'en-US')}
+                                    {t(alert.condition === 'ABOVE' ? 'Above' : 'Below')} <Money value={alert.targetPrice} currency={alert.symbol.startsWith('BINANCE:')?'USDT':'USD'}/>
                                     {alert.expiresAt && !alert.triggered && ` · ${t('until')} ${new Date(alert.expiresAt).toLocaleDateString(locale === 'zh-CN' ? 'zh-CN' : 'en-US', { month: 'short', day: 'numeric' })}`}
                                 </p>
                             </div>

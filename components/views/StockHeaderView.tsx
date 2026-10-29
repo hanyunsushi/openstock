@@ -8,10 +8,11 @@ import WatchlistButton from "@/components/WatchlistButton";
 import CreateAlertModal from "@/components/watchlist/CreateAlertModal";
 
 
+import Money from '@/components/Money';
 import StockLivePrice from "@/components/stocks/StockLivePrice";
 
 
-import { formatNumber, formatPrice, formatSymbolForTradingView } from "@/lib/utils";
+import { formatSymbolForTradingView } from "@/lib/utils";
 import { hasFinnhubQuotes, hasOpenStockQuotes } from "@/lib/markets";
 import { symbolInfoConfig } from "@/lib/constants";
 import TradingViewWidget from "@/components/TradingViewWidget";
@@ -44,18 +45,17 @@ function TradingViewHeader({ symbol, isInWatchlist }: {symbol:string; isInWatchl
 }
 
 export default function StockHeaderView({symbol, isInWatchlist, quote, profile}: {symbol:string; isInWatchlist:boolean; quote:LiveQuote | null; profile:Awaited<ReturnType<typeof getCompanyProfile>>}) {
-    const {locale,t} = useLocale();
-    const numberLocale = locale === 'zh-CN' ? 'zh-CN' : 'en-US';
+    const {t} = useLocale();
     if (!hasOpenStockQuotes(symbol)) return <TradingViewHeader symbol={symbol} isInWatchlist={isInWatchlist} />;
-    const currency = profile?.currency || 'USD';
+    const currency = quote?.currency||profile?.currency||(symbol.startsWith('BINANCE:')?'USDT':symbol.startsWith('HKEX:')?'HKD':/^(SSE|SZSE):/.test(symbol)?'CNY':'USD');
     const company = profile?.name || symbol;
-    const money = (value?: number) => (value ? formatPrice(value, currency, numberLocale) : '—');
+    const money = (value?: number) => <Money value={value} currency={currency}/>;
 
     const stats = [
         { label: t('Open'), icon: CalendarClock, value: money(quote?.o), hint: t('First trade of the session') },
-        { label: t('Day range'), icon: MoveVertical, value: quote?.l && quote?.h ? `${money(quote.l)} – ${money(quote.h)}` : '—', hint: t('Low to high') },
+        { label: t('Day range'), icon: MoveVertical, value: quote?.l && quote?.h ? <>{money(quote.l)} – {money(quote.h)}</> : '—', hint: t('Low to high') },
         { label: t('Prev close'), icon: Gauge, value: money(quote?.pc), hint: t('Last session') },
-        { label: t('Market cap'), icon: Landmark, value: profile?.marketCapitalization ? formatNumber(profile.marketCapitalization, numberLocale) : '—', hint: currency },
+        { label: t('Market cap'), icon: Landmark, value: profile?.marketCapitalization ? <Money value={profile.marketCapitalization*1e6} currency={currency} compact/> : '—', hint: t('Reference valuation') },
     ];
 
     return (

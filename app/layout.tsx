@@ -4,6 +4,7 @@ import { LOCALE_COOKIE, type Locale } from '@/lib/i18n';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import {MarketPreferencesProvider} from '@/components/MarketPreferencesProvider';
 import {MARKET_COLOR_COOKIE,parseMarketColors} from '@/lib/market-colors';
+import {DISPLAY_CURRENCY_COOKIE,parseDisplayCurrency} from '@/lib/currency';
 import { Analytics } from '@vercel/analytics/next';
 import {Toaster} from "@/components/ui/sonner";
 import "./globals.css";
@@ -26,7 +27,7 @@ export default async function RootLayout({
         <html lang={locale}>
             <body className="font-sans antialiased">
                 <LocaleProvider initialLocale={locale}>
-                    <MarketPreferencesProvider initialScheme={parseMarketColors(cookieStore.get(MARKET_COLOR_COOKIE)?.value)}>
+                    <MarketPreferencesProvider initialScheme={parseMarketColors(cookieStore.get(MARKET_COLOR_COOKIE)?.value)} initialCurrency={parseDisplayCurrency(cookieStore.get(DISPLAY_CURRENCY_COOKIE)?.value)}>
                     {children}
                     <Toaster />
                     </MarketPreferencesProvider>

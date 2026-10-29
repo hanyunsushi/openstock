@@ -2,6 +2,21 @@ export type Locale = 'en' | 'zh-CN';
 export const LOCALE_COOKIE = 'openstock-locale';
 
 const ZH: Record<string, string> = {
+    "Display currency": "显示货币",
+    "Display currency saved.": "显示货币已保存。",
+    "Original currency (default)": "原币种（默认）",
+    "Original currency": "原币种",
+    "Choose currencies and price colors across OpenStock": "设置全站显示货币与涨跌配色",
+    "Applies to asset values, stock prices, price changes and market caps. Quantities and percentages stay unchanged.": "用于资产金额、股价、涨跌金额与市值；股数和涨跌百分比保持不变。",
+    "Preview": "预览",
+    "Conversions use daily reference rates. Original currencies remain available on hover; third-party charts and alert inputs keep their quote currency.": "按每日参考汇率换算；悬停可查看原币金额。第三方图表和提醒输入仍使用报价原币种。",
+    "Exchange rate refresh failed. Showing the dated reference rates.": "汇率刷新失败，继续使用所标日期的参考汇率。",
+    "Exchange rates unavailable. Amounts remain in their original currencies.": "暂时无法获取汇率，金额保留原币种显示。",
+    "FX unavailable": "汇率不可用",
+    "Enter the alert target in its original quote currency.": "提醒目标价请按原报价币种填写。",
+    "Reference valuation": "参考估值",
+    "Net value": "净值",
+
     'Cancel': '取消',
     'Unable to load Binance assets.': '暂时无法加载 Binance 资产，请重试。',
     'Loading chart': '正在加载图表', 'Chart unavailable. Try again.': '图表暂不可用，请重试。', 'Retry chart': '重新加载图表',

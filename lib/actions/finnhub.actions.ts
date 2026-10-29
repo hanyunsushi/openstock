@@ -230,10 +230,11 @@ export async function getWatchlistData(symbols: string[]) {
             price: quote?.c || 0,
             change: quote?.d || 0,
             changePercent: quote?.dp || 0,
-            currency: profile?.currency || 'USD',
+            currency: quote?.currency || profile?.currency || (sym.startsWith('BINANCE:') ? 'USDT' : sym.startsWith('HKEX:') ? 'HKD' : /^(SSE|SZSE):/.test(sym) ? 'CNY' : 'USD'),
             name: profile?.name || sym,
             logo: profile?.logo,
-            marketCap: profile?.marketCapitalization ?? quote?.marketCap,
+            // Row contract uses millions, matching Finnhub profiles and the stock header.
+            marketCap: profile?.marketCapitalization ?? (quote?.marketCap ? quote.marketCap / 1_000_000 : undefined),
             peRatio: 0 // Finnhub 'quote' and 'profile2' don't easily give real-time PE. Might need 'metric' endpoint, but skipping for now to save rate limits.
         };
     });

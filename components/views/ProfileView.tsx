@@ -9,6 +9,7 @@ import AnimatedNumber from '@/components/motion/AnimatedNumber';
 import ProfileForm from '@/components/profile/ProfileForm';
 import BinanceSettings from '@/components/profile/BinanceSettings';
 import MarketColorSettings from '@/components/profile/MarketColorSettings';
+import CurrencySettings from '@/components/profile/CurrencySettings';
 import { alertsEnabled } from '@/lib/market-data';
 export type ProfileUser = {
     name: string;
@@ -102,7 +103,7 @@ export default function ProfileView({
                     ))}
                 </div>
             </section>
-            <Panel title={t('Display preferences')} sub={t('Choose how price changes appear across OpenStock')}><MarketColorSettings/></Panel>
+            <Panel title={t('Display preferences')} sub={t('Choose currencies and price colors across OpenStock')}><CurrencySettings/><MarketColorSettings/></Panel>
             <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,1fr)]">
                 <Panel
                     title={t('Details')}

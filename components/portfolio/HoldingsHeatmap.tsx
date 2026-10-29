@@ -1,13 +1,14 @@
 'use client';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {layoutHoldings,type HoldingPosition} from '@/lib/holdings';
+import {useMoney} from '@/components/Money';
 import {useLocale} from '@/components/LocaleProvider';
 import {useMarketPreferences} from '@/components/MarketPreferencesProvider';
 import {BINANCE_ACCOUNT_LABELS} from '@/lib/binance-accounts';
 import {marketPalette} from '@/lib/market-colors';
 
 export default function HoldingsHeatmap({positions}:{positions:HoldingPosition[];totalUsd:number}){
-    const {locale,t}=useLocale();const {scheme}=useMarketPreferences();const palette=marketPalette(scheme);
+    const {t}=useLocale();const {scheme}=useMarketPreferences();const palette=marketPalette(scheme);
     const ref=useRef<HTMLDivElement>(null);const [size,setSize]=useState({width:0,height:0});const [active,setActive]=useState<string|null>(null);
     useEffect(()=>{const element=ref.current;if(!element)return;const resize=new ResizeObserver(([entry])=>setSize({width:entry.contentRect.width,height:entry.contentRect.height}));resize.observe(element);return()=>resize.disconnect();},[]);
     const tiles=layoutHoldings(positions,size.width,size.height);
@@ -15,7 +16,7 @@ export default function HoldingsHeatmap({positions}:{positions:HoldingPosition[]
     const current=priced.find(p=>p.id===active)??priced[0];
     const positiveTotal=priced.reduce((sum,p)=>sum+p.valueUsd!,0);
     const accountName=(p:HoldingPosition)=>t(p.source==='manual'?'Custom stocks':BINANCE_ACCOUNT_LABELS[p.account??'spot']);
-    const money=(value:number)=>new Intl.NumberFormat(locale==='zh-CN'?'zh-CN':'en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
+    const {format:money}=useMoney();
     const percent=(value:number|null)=>value==null?'—':`${value>0?'+':''}${value.toFixed(2)}%`;
     const tileColor=(value:number|null)=>value==null?'#8E8E93':value===0?'#E5E5EA':`color-mix(in srgb, ${value>0?palette.up:palette.down} ${Math.min(100,45+Math.abs(value)*11)}%, white)`;
     return <div className="holdings-heatmap-module">

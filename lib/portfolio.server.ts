@@ -5,6 +5,7 @@ import { getLiveQuotes } from '@/lib/actions/finnhub.actions';
 import { getBinancePortfolio } from '@/lib/binance';
 import { valueManualHoldings, type ManualHolding, type PortfolioSnapshot, type HoldingPosition } from '@/lib/holdings';
 import type {LiveQuote} from '@/hooks/useLiveQuotes';
+import {getExchangeRates} from '@/lib/exchange-rates.server';
 
 export async function getPortfolioSnapshot(userId: string): Promise<PortfolioSnapshot> {
     await connectToDatabase();
@@ -23,11 +24,7 @@ export async function getPortfolioSnapshot(userId: string): Promise<PortfolioSna
     let fxDate: string | null=null;
     if(holdings.some(h=>quotes[h.symbol]?.currency && quotes[h.symbol]?.currency!=='USD')) {
         try {
-            const response=await fetch('https://api.frankfurter.dev/v1/latest?base=USD',{next:{revalidate:3600},signal:AbortSignal.timeout(5000)});
-            if(!response.ok)throw new Error('FX unavailable');
-            const data=await response.json() as {base:string;date:string;rates:Record<string,number>};
-            if(data.base!=='USD'||!data.rates||typeof data.date!=='string')throw new Error('Invalid FX');
-            rates={...data.rates,USD:1};fxDate=data.date;
+            const data=await getExchangeRates();rates=data.rates;fxDate=data.date;
         }catch {warnings.push('Exchange rates are unavailable. Unconverted holdings are excluded from the total and heatmap.');}
     }
     const manual=valueManualHoldings(holdings,quotes,rates);

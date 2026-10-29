@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useLocale } from '@/components/LocaleProvider';
+import {useMoney} from '@/components/Money';
 import LoadingIndicator from '@/components/LoadingIndicator';
 
 interface CreateAlertModalProps {
@@ -24,7 +25,7 @@ const CONDITIONS = [
 ] as const;
 
 export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD', children, onAlertCreated }: CreateAlertModalProps) {
-    const { locale, t } = useLocale();
+    const { locale, t } = useLocale();const {format:money,displayCurrency}=useMoney();
     const [open, setOpen] = useState(false);
     const [condition, setCondition] = useState<'ABOVE' | 'BELOW'>('ABOVE');
     const [targetPrice, setTargetPrice] = useState('');
@@ -97,12 +98,13 @@ export default function CreateAlertModal({ symbol, currentPrice, currency = 'USD
                                         className="num w-full bg-transparent text-lg font-semibold text-foreground outline-none"
                                     />
                                 </span>
+                                {displayCurrency!=='native'&&<span className="text-xs text-faint">{t('Enter the alert target in its original quote currency.')} ({currency})</span>}
                                 <span className={cn('num text-[12.5px]', alreadyMet ? 'text-warn' : 'text-faint')}>
                                     {!hasPrice
                                         ? t('Current price unavailable')
                                         : alreadyMet
                                             ? t('Already {direction} this — it will fire on the next check', { direction: t(condition === 'ABOVE' ? 'above' : 'below') })
-                                            : `${t('Now')} ${formatPrice(currentPrice!, currency, locale === 'zh-CN' ? 'zh-CN' : 'en-US')}${distance === null ? '' : ` · ${distance > 0 ? '+' : ''}${distance.toFixed(2)}% ${t('away')}`}`}
+                                            : `${t('Now')} ${money(currentPrice!,currency)}${distance === null ? '' : ` · ${distance > 0 ? '+' : ''}${distance.toFixed(2)}% ${t('away')}`}`}
                                 </span>
                             </label>
 

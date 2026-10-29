@@ -11,7 +11,7 @@ import ChangePill from "@/components/ChangePill";
 import PriceFlash from "@/components/PriceFlash";
 import { useLiveQuotes } from "@/hooks/useLiveQuotes";
 import { SearchButton } from "@/components/SearchCommand";
-import { formatNumber, formatPrice } from "@/lib/utils";
+import Money from "@/components/Money";
 import { hasFinnhubQuotes } from "@/lib/markets";
 import type { getWatchlistData } from "@/lib/actions/finnhub.actions";
 import { useLocale } from '@/components/LocaleProvider';
@@ -79,11 +79,11 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
                                 </Link>
                             </td>
                             <td className="is-num font-semibold text-foreground">
-                                <PriceFlash value={row.price} className="px-1">{row.price ? formatPrice(row.price, row.currency, numberLocale) : '—'}</PriceFlash>
+                                <PriceFlash value={row.price} className="px-1">{row.price ? <Money value={row.price} currency={row.currency}/> : '—'}</PriceFlash>
                             </td>
                             <td className="is-num"><ChangePill value={row.price ? row.changePercent : null} locale={numberLocale} /></td>
-                            <td className="is-num text-muted-foreground">{row.price ? `${row.change > 0 ? '+' : ''}${row.change.toLocaleString(numberLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—'}</td>
-                            <td className="is-num text-muted-foreground">{row.marketCap ? formatNumber(row.marketCap, numberLocale) : '—'}</td>
+                            <td className="is-num text-muted-foreground">{row.price ? <Money value={row.change} currency={row.currency} signed/> : '—'}</td>
+                            <td className="is-num text-muted-foreground">{row.marketCap ? <Money value={row.marketCap*1e6} currency={row.currency} compact/> : '—'}</td>
                             <td>
                                 <div className="flex items-center justify-end gap-1">
                                     {hasFinnhubQuotes(row.symbol) ? (
