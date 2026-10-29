@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-30",
+  "sourceCommit": "994d94947f5474270d4af0b1eb72387e1c04a205",
+  "pushedBranches": [
+    "main",
+    "openstock-kreeper"
+  ],
+  "imageReference": "openstock-openstock:currency-994d949",
+  "ociManifest": "sha256:d9506b864fc045d501866ab5c0a80d27d5b524819fc29ff9a43a65e477f180b4",
+  "ociConfig": "sha256:8a24c20e54ebc1eb74bde88bb750a8309259470c0d8ffa28c8401ee2d99c396f",
+  "console": {
+    "releaseId": "console-20261030-openstock-currency-b",
+    "base": "console-20261029-openstock-binance-c",
+    "preserved": 1188,
+    "files": 1220,
+    "archiveSha256": "6f91d35e21699858fc7725b33944f0f5818109fd6fc6facc0225d745256586e2",
+    "source": {
+      "head": "994d94947f5474270d4af0b1eb72387e1c04a205",
+      "dirty": false,
+      "sourceSha256": "9000a6551665775c0dd795329acc4c8f69d81699071e189dbf979bd3142e0804"
+    }
+  },
+  "verification": {
+    "jsPassed": 178,
+    "jsSkipped": 4,
+    "adapterPassed": 7,
+    "types": true,
+    "targetedEslint": true,
+    "nextArm64Build": true,
+    "esmBuild": true,
+    "frontendFiles": 102,
+    "locators": 114,
+    "locatorGaps": 0,
+    "ci": "https://github.com/hanyunsushi/openstock/actions/runs/40913182459",
+    "publicChecks": 46,
+    "allOpenstockPublicAssetHashes": true,
+    "oidcBothEntries": {
+      "pkce": true,
+      "nonce": true,
+      "hostOnlySecureCookie": true,
+      "invalidCodeRejected": true
+    },
+    "browser": {
+      "productionSettingsRead": [
+        "standalone",
+        "console"
+      ],
+      "productionCurrencyOptionsRead": true,
+      "authenticatedExchangeRatesRead": true,
+      "fxDate": "2026-10-29",
+      "realPreferenceWrites": false,
+      "synthetic": [
+        "currency save and reload",
+        "cross conversion CNY JPY",
+        "prices changes caps assets heatmap",
+        "save and FX failure fallback",
+        "390px compiled MFE, 375px content, internal table scroll"
+      ],
+      "evidence": "work/currency-review/"
+    },
+    "nativeQuotes": [
+      "SSE:600519",
+      "HKEX:00700"
+    ]
+  },
+  "preservation": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:d9506b864fc045d501866ab5c0a80d27d5b524819fc29ff9a43a65e477f180b4",
+    "revision": "994d94947f5474270d4af0b1eb72387e1c04a205",
+    "console": "console-20261030-openstock-currency-b"
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261029T163950Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261029T163957Z",
+      "validation": "no database in this project"
+    }
+  },
+  "rollback": {
+    "webTags": [
+      "rollback-20261029T164015Z",
+      "rollback-20261029T144304Z",
+      "rollback-20261029T095939Z"
+    ],
+    "console": [
+      "console-20261029-openstock-binance-c",
+      "console-20261029-openstock-design-d",
+      "console-20261029-marketing-zoom-field-b"
+    ],
+    "databaseRestoreOnCodeRollback": false
+  },
+  "retention": {
+    "applied": true,
+    "manifestFilesVerified": 4860,
+    "staticReferences": 574,
+    "compatibilityResourcesVerified": 456,
+    "volumePrune": false,
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-currency-20261030/",
+    "removedPaths": 5,
+    "removedImageTags": 4,
+    "runtimeUnchanged": true
+  },
+  "privateCopy": {
+    "directory": "~/.local/share/oci-recovery/20261030-openstock-currency/",
+    "twoBaselineManifestsVerified": true,
+    "sourceFilesVerified": 322,
+    "consoleFilesVerified": 1220,
+    "imageIndexConfigAndLayersVerified": true,
+    "layersVerified": 10,
+    "standaloneImageArchive": true,
+    "permissions": "0700 directories / 0600 files",
+    "extraEncryption": false,
+    "startupRestoreDrill": false
+  },
+  "limits": [
+    "Daily reference exchange rates, not intraday FX",
+    "TradingView cross-origin charts and alert inputs retain quote currency",
+    "Real account currency save not mutated during production checks; synthetic persistence tested",
+    "Native US quotes still require Finnhub key",
+    "Existing Binance futures access restrictions and Inngest/Zod dependency debt unchanged",
+    "Full startup restore drill not performed"
+  ]
+}

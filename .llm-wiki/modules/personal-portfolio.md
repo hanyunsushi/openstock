@@ -6,6 +6,11 @@ sources:
   - app/api/preferences/route.ts
   - app/api/binance/portfolio/route.ts
   - lib/holdings.ts
+  - lib/currency.ts
+  - lib/exchange-rates.server.ts
+  - app/api/exchange-rates/route.ts
+  - components/Money.tsx
+  - components/profile/CurrencySettings.tsx
   - lib/portfolio.server.ts
   - lib/actions/binance.actions.ts
   - lib/binance.ts
@@ -54,9 +59,19 @@ sources:
 
 公共 Binance ticker 与私人账户调用分离。公共 quote 可加入共享行情缓存，私人余额不缓存且不跨用户共享。统一持仓额外按已存在交易对分批查询 24hr ticker；跨 BTC/ETH/BNB 的涨跌按转换链乘积计算，缺失 ticker 保留估值但涨跌未知，USDT 对 USDT 为零。
 
+## 显示货币
+
+个人设置的 `CurrencySettings` 提供原币种默认项与30种法币（包括USD、CNY、HKD、EUR、GBP、JPY）。`MarketPreference.displayCurrency` 按账户持久化；`/api/preferences` PUT可独立更新displayCurrency或marketColors，仅对提供字段做原子 $set，防止币种与配色相互覆盖。来源仍是session userId，拒绝非法枚举，要求同源，保持private/no-store；显示cookie仅初始化独立站首屏，数据库是账户来源。初始读取与保存按字段分别使用revision，旧读取不覆盖已开始的保存。
+
+`getExchangeRates` 复用Frankfurter/ECB USD基准日参考汇率，服务器缓存一小时；`/api/exchange-rates` 和对应microfrontend入口要求真实会话，返回过滤后的正有限汇率及日期，无供应商错误透传。`MarketPreferencesProvider` 仅在自选币种时请求，并每小时/可见性恢复刷新；卸载取消请求和定时器。首次失败不编造单位汇率；刷新失败可继续使用带日期的既有参考汇率。
+
+`Money`/`useMoney` 在显示层按 amount / rates[source] × rates[target] 交叉换算，源/目标同币种无需汇率，USDT按既有估值合同近似USD，未知加密资产不挂钩法币。转换金额以≈标识、title保留原金额/币种与汇率日期；缺汇率保留原币金额并明确标识不可换算。股数、币数量、涨跌百分比、后台报价、持仓估值/热力图权重和提醒触发条件不被显示偏好改写。
+
+覆盖资产总额、手动持仓价格/金额、币安净值、合约保证金/PnL、热力图详情与可访问名称、原生市场表/摘要、自选价格/金额涨跌/市值、股票当前/开盘/区间/昨收/市值、提醒列表。合约币本位明细如有已读取结算币的USD参考价格，可借助该估值显示；否则明确保留原单位。市值先从既有millions合同还原货币基本单位再换算，报价fallback保留真实currency。第三方TradingView跨域图表保持供应商原币种，提醒编辑目标继续明确使用报价原币种。
+
 ## 行情配色与语言
 
-全站自有行情默认红涨绿跌，个人设置可选绿涨红跌。`/api/preferences` 使用当前会话读取和保存独立的 `MarketPreference`，默认 red-up，PUT 只接受两个枚举并要求同源；cookie 只负责首屏初始化，账户数据库是持久来源。`MarketPreferencesProvider` 将 --up/--down 与 soft 变量应用到正文和浮层；初始读取不会覆盖已发起的保存。成功、错误与在线状态使用独立语义变量，不随行情习惯翻转。
+全站自有行情默认红涨绿跌，个人设置可选绿涨红跌。`/api/preferences` 使用当前会话读取和保存独立的 `MarketPreference`，默认 red-up，PUT 的配色字段只接受两个枚举并要求同源；cookie 只负责首屏初始化，账户数据库是持久来源。`MarketPreferencesProvider` 将 --up/--down 与 soft 变量应用到正文和浮层；初始读取不会覆盖已发起的保存。成功、错误与在线状态使用独立语义变量，不随行情习惯翻转。
 
 Console 正文通过 provider 继承变量，portal 只修改应用专属 overlay root，卸载恢复原样；不改宿主 html。TradingView 仅按供应商支持的颜色字段传参，跨域固定调色板组件仍遵循第三方行为，不声称整张 iframe 已统一。
 

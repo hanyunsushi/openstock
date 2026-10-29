@@ -3,8 +3,20 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-10-29
+updated: 2026-10-30
 ---
+
+## 账户显示货币（2026-10-30，已发布）
+
+个人设置新增“显示货币”，支持原币种及30种法币，按账户保存。资产/币安金额、股价、涨跌金额、市值及热力图文字统一参考换算，股数/百分比和估值权重保持。每日参考汇率、失败回退、第三方图表与提醒输入边界由[个人组合](../.llm-wiki/modules/personal-portfolio.md)管理。
+
+当前干净应用源码 `994d94947f5474270d4af0b1eb72387e1c04a205` 已推送main/openstock-kreeper；Web `openstock-openstock:currency-994d949`，OCI manifest `sha256:d9506b864fc045d501866ab5c0a80d27d5b524819fc29ff9a43a65e477f180b4`，config `8a24c20e54eb`。Console当前 `console-20261030-openstock-currency-b`，previous为 `console-20261029-openstock-binance-c`；从该真实current派生，Host及其他应用1188文件原字节，1220项manifest通过。
+
+178项JS测试通过/4跳过、7项Adapter专项、类型/定向lint、102个TSX/114 locator零缺口、ARM64 Next与ESM构建及CI通过。公网46项页面/API/全部OpenStock资源摘要、双入口PKCE/nonce/host-only Cookie/无效码拒绝、A/HK真实报价通过。两端真实会话只读确认设置及货币选项，认证FX接口返回2026-10-29日汇率；未改真实账户偏好。保存/刷新/失败回退与各处金额同步用本地合成持仓验证，390px编译MFE内容375px无页面横溢；生产手机与真实偏好写入不在本次验收范围。
+
+12容器healthy，仅替换Web；其余11容器/三服务/服务器.env与正式挂载保持。发布前恢复点OpenStock `20261029T163950Z`（Mongo dryRun）、Console `20261029T163957Z`；普通代码回滚不覆盖数据库。Web三个回滚为 `rollback-20261029T164015Z`、`rollback-20261029T144304Z`、`rollback-20261029T095939Z`；Adapter原当前及三份历史保持。Console保留当前及binance-c、design-d、zoom-field-b三份回滚；4860项manifest、574项递归静态引用和456项兼容资源核对，清理结果见[本批回执](../.llm-wiki/guides/currency-release-20261030.json)。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-currency/` 保存两份一致性基线、322文件源码、完整1220文件Console包及独立Web镜像；文件摘要与OCI index/config/10层核对，0700/0600、未另加密、未演练完整启动恢复。日参考汇率不等于盘中外汇；既有US Finnhub缺key、币安合约访问限制与依赖审计债务保持。下方为历史批次快照。
 
 ## 币安多账户与资金估值（2026-10-29，已发布）
 
