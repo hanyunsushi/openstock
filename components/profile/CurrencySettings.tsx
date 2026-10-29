@@ -10,7 +10,7 @@ export default function CurrencySettings(){
     const {locale,t}=useLocale();const {displayCurrency,saveCurrency,exchangeRates,fxStatus,ready}=useMarketPreferences();const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');
     const names=new Intl.DisplayNames([locale==='zh-CN'?'zh-CN':'en'],{type:'currency'});
     const change=async(next:string)=>{if(!isDisplayCurrency(next))return;setBusy(true);setMessage('');try{await saveCurrency(next);setMessage(t('Display currency saved.'));}catch{setMessage(t('Unable to save preferences.'));}finally{setBusy(false);}};
-    return <div className="form-body currency-settings">
+    return <div className="form-body currency-settings flex flex-col gap-3">
         {/* 选择下拉菜单 / 数字展示：选择参考显示币种，保留账户持久化、失败和原币说明。 */}
         <label id="display-currency-label" className="form-label">{t('Display currency')}</label>
         <Select value={displayCurrency} onValueChange={next=>void change(next)} disabled={busy||!ready}><SelectTrigger data-testid="display-currency" aria-labelledby="display-currency-label" className="w-full sm:max-w-sm"><SelectValue/></SelectTrigger><SelectContent><SelectItem data-testid="display-currency-native" value="native">{t('Original currency (default)')}</SelectItem>{DISPLAY_CURRENCIES.map(code=><SelectItem data-testid={`display-currency-${code}`} key={code} value={code}>{code} · {names.of(code)}</SelectItem>)}</SelectContent></Select>
