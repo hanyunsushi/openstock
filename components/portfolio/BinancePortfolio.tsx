@@ -1,6 +1,8 @@
 'use client';
 
-import DataTableFrame from '@/components/DataTableFrame';
+import {BinanceAccountCoverage,BinanceBalancesTable,BinanceFuturesTable} from './BinanceAccountDetails';
+import type {BinancePortfolioData} from '@/lib/binance-portfolio-types';
+import type {HoldingPosition} from '@/lib/holdings';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { WalletCards } from '@/components/icons';
 import Link from 'next/link';
@@ -9,13 +11,6 @@ import { useLocale } from '@/components/LocaleProvider';
 import { useApiPrefix } from '@/components/ApplicationRuntime';
 import RefreshButton from '@/components/RefreshButton';
 import AnimatedNumber from '@/components/motion/AnimatedNumber';
-
-type BinancePortfolioData = {
-    assets: { asset: string; free: number; locked: number; total: number; priceUsdt: number | null; valueUsdt: number | null }[];
-    totalEstimatedUsdt: number;
-    asOf: string;
-    source: string;
-};
 
 export default function BinancePortfolio({ connected }: { connected: boolean }) {
     const apiPrefix = useApiPrefix();
@@ -48,41 +43,23 @@ export default function BinancePortfolio({ connected }: { connected: boolean }) 
     useEffect(() => { void refresh(); return () => requestRef.current?.abort(); }, [refresh]);
 
     if (!connected) {
-        return <div className="empty-state py-14"><span className="empty-icon"><WalletCards aria-hidden="true" /></span><h2>{t('Connect Binance in Personal settings')}</h2><p>{t('Your spot balances will appear here after you connect a read-only API key.')}</p><Link data-testid="portfolio-connect" href="/profile" className="btn btn-primary mt-2">{t('Go to settings')}</Link></div>;
+        return <div className="empty-state py-14"><span className="empty-icon"><WalletCards aria-hidden="true" /></span><h2>{t('Connect Binance in Personal settings')}</h2><p>{t('Your balances will appear here after you connect a read-only API key.')}</p><Link data-testid="portfolio-connect" href="/profile" className="btn btn-primary mt-2">{t('Go to settings')}</Link></div>;
     }
 
     return (
         <section className="portfolio-body flex flex-col gap-4" data-page-preparing={loading && !data} aria-busy={loading}>
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
                 <div>
-                    <p className="kicker text-faint">{t('Estimated spot value')}</p>
+                    <p className="kicker text-faint">{t('Estimated Binance net value')}</p>
                     <p className="num mt-1 text-3xl font-bold">{data ? <>≈ <AnimatedNumber value={data.totalEstimatedUsdt} format={value => value.toLocaleString(numberLocale, { maximumFractionDigits: 2 })} /> USDT</> : '—'}</p>
-                    <p className="mt-1 text-xs text-faint">{data ? `${t('Source: Binance Spot')} · ${new Date(data.asOf).toLocaleString(numberLocale)}` : t('Values use public Binance spot prices.')}</p>
+                    <p className="mt-1 text-xs text-faint">{data ? `${t('Balances across accessible Binance accounts')} · ${new Date(data.asOf).toLocaleString(numberLocale)}` : t('Values use public Binance spot prices.')}</p>
                 </div>
                 <RefreshButton testId="binance-portfolio-refresh" loading={loading} onRefresh={() => void refresh()} label="Refresh balances" />
             </div>
             {error && <p role="alert" className="notice is-error">{t(error)}</p>}
             {!error && loading && !data && <p role="status" className="flex items-center justify-center gap-3 py-8 text-sm text-faint"><LoadingIndicator />{t('Loading Binance balances…')}</p>}
-            {data && (
-                data.assets.length === 0 ? <div className="empty-state py-12"><h2>{t('No spot balances')}</h2><p>{t('This account has no non-zero spot assets.')}</p></div> :
-                    <DataTableFrame>
-                        <table className="data-table min-w-[620px]">
-                            <thead><tr><th>{t('Asset')}</th><th className="text-right">{t('Available')}</th><th className="text-right">{t('In orders')}</th><th className="text-right">{t('Total')}</th><th className="text-right">{t('Est. value (USDT)')}</th></tr></thead>
-                            <tbody>
-                                {data.assets.map((asset) => (
-                                    <tr key={asset.asset}>
-                                        <td className="font-semibold">{asset.asset}</td>
-                                        <td className="num text-right">{asset.free.toLocaleString(numberLocale, { maximumSignificantDigits: 12 })}</td>
-                                        <td className="num text-right">{asset.locked.toLocaleString(numberLocale, { maximumSignificantDigits: 12 })}</td>
-                                        <td className="num text-right">{asset.total.toLocaleString(numberLocale, { maximumSignificantDigits: 12 })}</td>
-                                        <td className="num text-right">{asset.valueUsdt == null ? t('Not priced') : asset.valueUsdt.toLocaleString(numberLocale, { maximumFractionDigits: 2 })}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </DataTableFrame>
-            )}
-            <p className="text-xs leading-relaxed text-faint">{t('Spot account only. Approximate values use USDT market pairs; assets without a supported pair are shown as not priced. Cost basis and profit/loss are not estimated.')}</p>
+            {data&&<><BinanceAccountCoverage accounts={data.accounts}/>{data.warnings.map(w=><p key={w} className="notice is-warning" role="status">{t(w)}</p>)}<BinanceBalancesTable positions={data.assets.map((a):HoldingPosition=>({id:a.id,source:'binance',symbol:a.asset,company:a.asset,quantity:a.total,currency:'USDT',price:a.priceUsdt,value:a.valueUsdt,valueUsd:a.valueUsdt,changePercent:a.changePercent,quoteTime:a.quoteTime,stale:false,delayed:false,account:a.account,available:a.account==='spot'||a.account==='funding'?a.free:undefined,locked:a.account.endsWith('futures')?undefined:a.locked,borrowed:a.borrowed,interest:a.interest,pair:a.pair}))}/><BinanceFuturesTable positions={data.futuresPositions}/></>}
+            <p className="text-xs leading-relaxed text-faint">{t('Unavailable accounts are excluded. Asset values use public spot prices; derivatives use account equity.')}</p>
         </section>
     );
 }

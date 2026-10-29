@@ -40,4 +40,9 @@ describe('Binance portfolio HTTP route', () => {
         expect(response.headers.get('Cache-Control')).toBe('private, no-store, max-age=0');
         expect(await response.json()).toEqual(expect.objectContaining({ assets: [], source: 'Binance Spot' }));
     });
+    it('returns partial-account coverage without credentials or provider error details', async () => {
+        getBinancePortfolio.mockResolvedValue({assets:[],accounts:[{account:'funding',status:'unavailable',error:'access'}],futuresPositions:[],partial:true,warnings:['Some Binance accounts could not be read. The total includes retrieved accounts only.'],source:'Binance'});
+        const response=await GET();expect(response.status).toBe(200);expect(await response.json()).toMatchObject({partial:true,accounts:[{account:'funding',status:'unavailable',error:'access'}]});expect(response.headers.get('Cache-Control')).toContain('no-store');
+    });
+
 });

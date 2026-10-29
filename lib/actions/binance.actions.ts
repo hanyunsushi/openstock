@@ -74,6 +74,6 @@ export async function getBinancePortfolioForCurrentUser() {
         .select('+ciphertext +iv +authTag version')
         .lean();
     if (!connection) return { connected: false as const };
-    const { assets, totalEstimatedUsdt, asOf, source } = await getBinancePortfolio(connection, userId);
-    return { connected: true as const, assets, totalEstimatedUsdt, asOf, source };
+    const portfolio = await getBinancePortfolio(connection, userId);
+    return { connected: true as const, ...portfolio };
 }

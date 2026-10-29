@@ -1,15 +1,17 @@
 import type { LiveQuote } from '@/hooks/useLiveQuotes';
+import type {BinanceAccountKind,BinanceAccountStatus,BinanceFuturesPosition} from '@/lib/binance-accounts';
 
 export type ManualHolding = { symbol: string; company: string; shares: number };
 export type HoldingPosition = {
     id: string; source: 'manual' | 'binance'; symbol: string; company: string; quantity: number;
     currency: string; price: number | null; value: number | null; valueUsd: number | null;
     changePercent: number | null; quoteTime: number | null; stale: boolean; delayed: boolean;
-    available?: number; locked?: number;
+    available?: number; locked?: number; account?:BinanceAccountKind; borrowed?:number;interest?:number;pair?:string;
 };
 export type PortfolioSnapshot = {
     holdings: ManualHolding[]; positions: HoldingPosition[]; totalUsd: number;
     binanceConnected: boolean; warnings: string[]; asOf: string; fxDate: string | null;
+    binanceAccounts?:BinanceAccountStatus[];futuresPositions?:BinanceFuturesPosition[];
 };
 export function normalizeHoldingSymbol(input: string) {
     let symbol = input.trim().toUpperCase().replace(/^(NASDAQ|NYSE|AMEX):/, '');

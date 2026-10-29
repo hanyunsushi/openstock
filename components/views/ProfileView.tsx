@@ -124,7 +124,7 @@ export default function ProfileView({
                 <Panel
                     title={t('Binance account')}
                     sub={t(
-                        'Connect your personal spot account with a read-only API key'
+                        'Connect your personal Binance accounts with a read-only API key'
                     )}
                 >
                     <BinanceSettings

@@ -32,11 +32,12 @@ export async function getPortfolioSnapshot(userId: string): Promise<PortfolioSna
     }
     const manual=valueManualHoldings(holdings,quotes,rates);
     const crypto: HoldingPosition[]=(binance?.assets??[]).map(a=>({
-        id:`binance:${a.asset}`,source:'binance',symbol:a.asset,company:a.asset,quantity:a.total,
-        available:a.free,locked:a.locked,
+        id:`binance:${a.id}`,source:'binance',symbol:a.asset,company:a.asset,quantity:a.total,
+        available:a.account==='spot'||a.account==='funding'?a.free:undefined,locked:a.account?.endsWith('futures')?undefined:a.locked,account:a.account,borrowed:a.borrowed,interest:a.interest,pair:a.pair,
         currency:'USDT',price:a.priceUsdt,value:a.valueUsdt,valueUsd:a.valueUsdt,
         changePercent:a.changePercent,quoteTime:a.quoteTime,stale:false,delayed:false,
     }));
     const positions=[...manual,...crypto];
-    return {holdings,positions,totalUsd:positions.reduce((sum,p)=>sum+(p.valueUsd??0),0),binanceConnected:!!connection,warnings,asOf:new Date().toISOString(),fxDate};
+    warnings.push(...binance?.warnings??[]);
+    return {holdings,positions,totalUsd:positions.reduce((sum,p)=>sum+(p.valueUsd??0),0),binanceConnected:!!connection,warnings,binanceAccounts:binance?.accounts??[],futuresPositions:binance?.futuresPositions??[],asOf:new Date().toISOString(),fxDate};
 }

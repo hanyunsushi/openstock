@@ -1,4 +1,6 @@
 import { decryptBinanceCredentials, signBinanceQuery, type EncryptedBinanceCredentials } from '@/lib/binance-credentials';
+import {BINANCE_ACCOUNT_ENDPOINTS,BinanceAccountError,loadBinanceAccounts,type BinanceAccountKind} from '@/lib/binance-accounts';
+import type {BinancePortfolioData} from '@/lib/binance-portfolio-types';
 
 const BINANCE_API = 'https://api.binance.com';
 const REQUEST_TIMEOUT_MS = 8000;
@@ -70,14 +72,30 @@ export async function getBinancePublicQuote(symbol: string, ttlSeconds = 15) {
     }
 }
 
-function signedUrl(path: string, apiKey: string, apiSecret: string) {
+function signedUrl(path: string, apiKey: string, apiSecret: string, host=BINANCE_API) {
     const [endpoint, initialQuery] = path.split('?', 2);
     const params = new URLSearchParams(initialQuery);
     params.set('timestamp', String(Date.now()));
     params.set('recvWindow', '5000');
     const query = params.toString();
     const signature = signBinanceQuery(query, apiSecret);
-    return `${BINANCE_API}${endpoint}?${query}&signature=${signature}`;
+    return `${host}${endpoint}?${query}&signature=${signature}`;
+}
+
+async function readAccount(account:BinanceAccountKind,params:Record<string,string>|undefined,credentials:{apiKey:string;apiSecret:string},signal:AbortSignal){
+    if(signal.aborted)throw new BinanceAccountError('network');
+    const endpoint=BINANCE_ACCOUNT_ENDPOINTS[account];
+    const url=signedUrl(endpoint.path+(params?'?'+new URLSearchParams(params):''),credentials.apiKey,credentials.apiSecret,endpoint.host);
+    let response:Response;
+    try{response=await fetch(url,{method:endpoint.method,headers:{'X-MBX-APIKEY':credentials.apiKey},cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(REQUEST_TIMEOUT_MS)])});}
+    catch{throw new BinanceAccountError('network');}
+    if(!response.ok){
+        const error=await response.json().catch(()=>null) as {code?:number}|null;
+        if(response.status===401||response.status===403||[-2014,-2015,-1002].includes(error?.code??0))throw new BinanceAccountError('access');
+        if(response.status===429||response.status===418)throw new BinanceAccountError('rate-limit');
+        throw new BinanceAccountError('unavailable');
+    }
+    try{return await response.json() as unknown;}catch{throw new BinanceAccountError('invalid-response');}
 }
 
 async function signedGet<T>(path: string, credentials: { apiKey: string; apiSecret: string }): Promise<T> {
@@ -140,15 +158,22 @@ export async function verifyBinanceReadOnlyCredentials(encrypted: EncryptedBinan
     return true;
 }
 
-export async function getBinancePortfolio(encrypted: EncryptedBinanceCredentials, ownerId: string) {
+export async function getBinancePortfolio(encrypted: EncryptedBinanceCredentials, ownerId: string):Promise<BinancePortfolioData> {
     const credentials = decryptBinanceCredentials(encrypted, ownerId);
     const restrictions = await signedGet<BinanceApiRestrictions>('/sapi/v1/account/apiRestrictions', credentials);
     assertBinanceReadOnly(restrictions);
-    const [account, priceData] = await Promise.all([
-        signedGet<{ balances?: BinanceBalance[] }>('/api/v3/account?omitZeroBalances=true', credentials),
-        publicPrices(),
+    const deadline=AbortSignal.timeout(25000);
+    const warnings:string[]=[];
+    const [snapshot, priceData] = await Promise.all([
+        loadBinanceAccounts((account,params)=>readAccount(account,params,credentials,deadline)),
+        publicPrices().catch(()=>{warnings.push('Binance prices are unavailable. Unpriced assets are excluded from the total.');return {prices:new Map<string,number>()};}),
     ]);
-    const portfolio = valueBinanceBalances(account.balances ?? [], priceData.prices);
+    const valued=snapshot.balances.map(balance=>{
+        const priced=valueBinanceBalances([{asset:balance.asset,free:'1',locked:'0'}],priceData.prices).assets[0];
+        const priceUsdt=priced?.priceUsdt??null;
+        return {...balance,priceUsdt,valueUsdt:priceUsdt==null?null:balance.total*priceUsdt};
+    }).sort((a,b)=>(b.valueUsdt??0)-(a.valueUsdt??0));
+    const portfolio={assets:valued,totalEstimatedUsdt:valued.reduce((sum,a)=>sum+(a.valueUsdt??0),0)};
     // Public 24h change only; never derive P/L without cost basis. An unavailable
     // ticker keeps a priced balance with unknown change, rather than a fake 0%.
     const pairs = [...new Set(portfolio.assets.flatMap(a => PRICE_BRIDGES.flatMap(bridge => {
@@ -165,6 +190,7 @@ export async function getBinancePortfolio(encrypted: EncryptedBinanceCredentials
         }catch { /* Balances remain usable when the public 24h feed fails. */ }
     }
     const assets=portfolio.assets.map(a=>{
+        if(a.account==='usd-m-futures'||a.account==='coin-m-futures')return {...a,changePercent:null,quoteTime:null};
         if(a.asset==='USDT')return {...a,changePercent:0,quoteTime:null};
         for(const bridge of PRICE_BRIDGES){
             const change=changes.get(`${a.asset}${bridge}`);
@@ -173,5 +199,7 @@ export async function getBinancePortfolio(encrypted: EncryptedBinanceCredentials
         }
         return {...a,changePercent:null,quoteTime:null};
     });
-    return { ...portfolio, assets, asOf: new Date().toISOString(), source: 'Binance Spot' };
+    const partial=snapshot.accounts.some(a=>a.status!=='ok');
+    if(partial)warnings.push('Some Binance accounts could not be read. The total includes retrieved accounts only.');
+    return { ...portfolio,assets,accounts:snapshot.accounts,futuresPositions:snapshot.futuresPositions,partial,warnings,asOf:new Date().toISOString(),source:'Binance' };
 }
