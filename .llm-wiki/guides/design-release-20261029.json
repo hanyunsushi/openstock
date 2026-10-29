@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-29",
+  "sourceCommit": "9dad1f551700d9a8b609920c2a5fcee2dfebf919",
+  "pushedBranches": [
+    "main",
+    "openstock-kreeper"
+  ],
+  "webImage": "openstock-openstock:release-9dad1f5",
+  "ociManifest": "sha256:ef8f1daf5e352634af66e05e1b70c04c1755c65bd422d666035b55bb7fafbf4a",
+  "ociConfig": "sha256:16d11dc8aea0eb0fcde1bf630960db784010df82644b8aaf2b80f281de6b19b5",
+  "console": {
+    "releaseId": "console-20261029-openstock-design-d",
+    "base": "console-20261029-marketing-zoom-field-b",
+    "preserved": 1188,
+    "files": 1220,
+    "archiveSha256": "6bab45959fcd6570a60ff8d2458158728c57c716f9fdd8310fda32394f9feeee",
+    "source": {
+      "head": "9dad1f551700d9a8b609920c2a5fcee2dfebf919",
+      "dirty": false,
+      "sourceSha256": "69a71a11f9d47858d5c85de9ac46af43fe30aaecf4468b9166b8e39b4087fc9d"
+    }
+  },
+  "verification": {
+    "jsPassed": 159,
+    "jsSkipped": 4,
+    "adapterPassed": 7,
+    "types": true,
+    "changedLint": true,
+    "nextArm64Build": true,
+    "esmBuild": true,
+    "frontendFiles": 99,
+    "locators": 110,
+    "locatorGaps": 0,
+    "ci": "https://github.com/hanyunsushi/openstock/actions/runs/40852820274",
+    "publicChecks": 44,
+    "publicAssetHashes": true,
+    "oidcBothEntries": {
+      "pkce": true,
+      "nonce": true,
+      "hostOnlySecureHttpOnly": true,
+      "invalidCodeRejected": true
+    },
+    "browser": {
+      "realLogin": [
+        "standalone",
+        "console"
+      ],
+      "assetsEmptyState": true,
+      "stockSearch": "SSE:600519 returned from production",
+      "editingCancelledWithoutSaving": true,
+      "standaloneDesktopWidth": 1167,
+      "consoleMobileWidth": 390,
+      "consoleMobileScrollWidth": 390,
+      "standaloneTableHeader": "F2F2F7",
+      "standaloneWhiteCarrierTableBody": "FAFAFA",
+      "tableRadiusPx": 18,
+      "tablePaddingPx": "8 12 12"
+    },
+    "quotes": [
+      "SSE:600519 via Tencent",
+      "HKEX:00700 via Tencent"
+    ]
+  },
+  "preservation": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:ef8f1daf5e352634af66e05e1b70c04c1755c65bd422d666035b55bb7fafbf4a",
+    "revision": "9dad1f551700d9a8b609920c2a5fcee2dfebf919",
+    "console": "console-20261029-openstock-design-d"
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261029T095853Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261029T095900Z",
+      "validation": "no database in this project"
+    }
+  },
+  "rollback": {
+    "webTags": [
+      "rollback-20261029T095939Z",
+      "rollback-20261022T164900Z",
+      "rollback-20261021T160958Z"
+    ],
+    "console": [
+      "console-20261029-marketing-zoom-field-b",
+      "console-20261029-marketing-controls-a",
+      "console-20261029-marketing-pagination-a"
+    ],
+    "databaseRestoreOnCodeRollback": false
+  },
+  "retention": {
+    "applied": true,
+    "removedPaths": 7,
+    "removedImageTags": 5,
+    "runtimeUnchanged": true,
+    "manifestFilesVerified": 4820,
+    "staticReferences": 580,
+    "compatibilityFilesVerified": 1172,
+    "volumePrune": false,
+    "diskAfter": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   60G   37G  62% /"
+  },
+  "privateCopy": {
+    "directory": "~/.local/share/oci-recovery/20261029-openstock-design/",
+    "filesSha256Verified": true,
+    "imageIndexConfigAndLayersVerified": true,
+    "permissions": "0700 directories / 0600 files",
+    "extraEncryption": false,
+    "scheduledCloudBackup": false,
+    "startupRestoreDrill": false
+  },
+  "limits": [
+    "No real holdings or preference writes made for verification",
+    "No private Binance credentials supplied",
+    "Native US quotes still require Finnhub server key",
+    "Physical touch devices and system reduced-motion switch not tested",
+    "npm audit retains 2 high advisories in Inngest/Zod 3 dependency chain"
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Apple SF Symbols
 
-All original SF Symbols artwork remains subject to Apple's applicable license. This local study does not grant a new license to Apple artwork. It is not a cross-platform icon distribution, an Apple endorsement, a logo asset, or an App icon.
+All original SF Symbols artwork remains subject to Apple's applicable license. This implementation does not grant a new license to Apple artwork. It does not imply Apple endorsement. Functional glyphs are not used as logo assets or App icons.
 
 Regular glyph contours are taken from the data-only exports of `bradleyhodges/sfsymbols`, pinned to `2a0100e93e11a22ea0ff5e0530efd10e2cf0d243`. Source URLs and SHA-256 of each original export are recorded in `components/icons/sf-glyphs.json`. The export metadata describes the upstream collection as SF Symbols 8.0; this is source attribution, not a claim that it is Apple's current release or that the SF Symbols app was run locally.
 
@@ -31,5 +31,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-Local OpenStock design implementation only. Cross-platform publication rights have not been established.
+OpenStock was deployed at the user's request on 2026-10-29. Cross-platform publication rights have not been established by this implementation or the wrapper license.
 Source contours and SHA-256 are retained in components/icons/sf-glyphs.json.

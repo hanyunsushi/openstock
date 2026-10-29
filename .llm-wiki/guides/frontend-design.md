@@ -39,7 +39,7 @@ sources:
 
 行情、自选、资产和架构页表格共用 `DataTableFrame`：外框 18px 圆角并裁切，内距上8px、左右12px、下12px；`.table-scroll` 只负责内部横向滚动。表头固定 F2F2F7；数据区通过 `--table-body-surface` 与实际承载背景交替：白色背景用 FAFAFA，FAFAFA 背景用白色。`.hatch` 提供白色数据区，真实白色 `.card` 提供 FAFAFA；只包裹 `DataTableFrame` 的 `.card` 背景透明并继承承载合同，不增加白色内容层。表格外框下部留白和数据单元格共用该变量。分割线与横向轨道内缩12px，底部留白保留圆角；数值右对齐，无斑马线或行悬浮染色。表头色带通过 ResizeObserver 测量真实 thead 高度，紧凑表格不会留下固定高度的错误色带。
 
-表格配色证据位于 `work/design-review/table-colors-20261029/after-*` 与 `responsive-after.json`：资产页浅灰承载/白色数据区，行情页白色内容卡/FAFAFA数据区，表头色带均为F2F2F7。独立站桌面及390/360px检查保留18px外角、8/12px内距和独立横向滚动；资产680px宽表在299/269px滚动容器中完整保留列。编译Console资产页在1167/390/360px使用同一白色数据区，宿主哨兵前景/底色保持；实际行悬浮仍为白色。canonical示范包含两种承载配色，不以透明包装推断新层级；该规范修改不代表其他消费项目或生产已迁移。
+表格配色证据位于 `work/design-review/table-colors-20261029/after-*` 与 `responsive-after.json`：资产页浅灰承载/白色数据区，行情页白色内容卡/FAFAFA数据区，表头色带均为F2F2F7。独立站桌面及390/360px检查保留18px外角、8/12px内距和独立横向滚动；资产680px宽表在299/269px滚动容器中完整保留列。编译Console资产页在1167/390/360px使用同一白色数据区，宿主哨兵前景/底色保持；实际行悬浮仍为白色。canonical示范包含两种承载配色，不以透明包装推断新层级；本规则已随OpenStock独立站与Console发布；其他消费项目未迁移，运行产物归项目权威。
 
 ## 导航、表单与反馈
 
@@ -109,7 +109,7 @@ TradingView 使用官方浅色参数与蓝色趋势线，仍为第三方 iframe�
 
 功能图标按用户明确要求使用真实Apple SF Symbols Regular默认/Fill配对：`components/icons/index.tsx` 保留50个语义映射，复用 `sf-glyphs.json` 的80个原始图形。40个来自设计系统已有原始子集，其余40个来自同源仓库固定提交 `2a0100e93e11a22ea0ff5e0530efd10e2cf0d243` 的data-only导出；保持原path属性、viewBox与纵横比例，每个图形保留来源URL和原导出SHA-256。DOM标注真实导出名、Regular及变体；默认轮廓，真实选中/展开/加载才Fill，hover只变色。所固定集合没有裸Star/StarFill导出，自选语义使用真实Bookmark/BookmarkFill，不伪造SF名称或改画路径。
 
-方向箭头沿设计系统例外保留Lucide单变体几何，不加外圈或切Fill；侧栏footer仍使用SF圆形方向配对。GitHub品牌沿用Ionicons logo-github原图与MIT许可。OpenStock主Logo与favicon沿用户要求共用Console的Kreeper资源，保持OpenStock应用名称；企业Logo属于数据品牌图形，不使用功能SF符号代替。映射和第三方条款在 `docs/licenses/sf-symbols-mapping.json`、`SF-SYMBOLS-NOTICE.md`、`LUCIDE-LICENSE.txt`、`IONICONS-LICENSE.txt`。本次仅为Apple平台本地设计实现，Apple图形条款独立于封装MIT许可，尚未确立跨平台发布权；未发布到生产。
+方向箭头沿设计系统例外保留Lucide单变体几何，不加外圈或切Fill；侧栏footer仍使用SF圆形方向配对。GitHub品牌沿用Ionicons logo-github原图与MIT许可。OpenStock主Logo与favicon沿用户要求共用Console的Kreeper资源，保持OpenStock应用名称；企业Logo属于数据品牌图形，不使用功能SF符号代替。映射和第三方条款在 `docs/licenses/sf-symbols-mapping.json`、`SF-SYMBOLS-NOTICE.md`、`LUCIDE-LICENSE.txt`、`IONICONS-LICENSE.txt`。Apple图形条款独立于封装MIT许可，尚未确立跨平台发布权；本次用户授权部署不视为图形授权证明。
 
 Console 只接共享正文和独立作用域的应用顶栏操作；不创建第二套侧栏/顶栏。资源包需连同 `fonts/` 一起安装，并保持 `CONSOLE_MFE_ASSET_BASE` 的版本路径。样式隔离与生命周期见 [Console 接入](../modules/console-microfrontend.md)。
 

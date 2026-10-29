@@ -26,6 +26,8 @@ updated: 2026-10-29
 
 # 开发指南
 
+- [前端与持仓发布验收](guides/design-release-20261029.json)
+
 - [配置](guides/setup.md)
 - [验证](guides/testing.md)
 - [前端设计与组件合同](guides/frontend-design.md)

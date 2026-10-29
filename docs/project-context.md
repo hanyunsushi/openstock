@@ -6,11 +6,21 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-29
 ---
 
+## 前端与持仓发布（2026-10-29）
+
+用户授权“提交发布”。前端、手动持仓/币安统一涨跌面板、账户行情配色、SF图形、Console同款Logo及表格背景交替规则已提交并推送 `main` / `openstock-kreeper`；应用源码 `9dad1f551700d9a8b609920c2a5fcee2dfebf919`。Web镜像 `openstock-openstock:release-9dad1f5`，OCI manifest `sha256:ef8f1daf5e352634af66e05e1b70c04c1755c65bd422d666035b55bb7fafbf4a`，config `16d11dc8aea0`；Console为 `console-20261029-openstock-design-d`，previous为 `console-20261029-marketing-zoom-field-b`。从该真实current派生，仅替换OpenStock，其他应用和Host资源1188文件保持原字节。
+
+验证：159项JS测试通过/4跳过、7项Adapter专项测试、TypeScript、定向ESLint、99文件/110 locator/零缺口、Next ARM64镜像及原生ESM构建和GitHub CI通过。临时容器检查发现新brand/fonts/icon路径被旧middleware拦截，现已精确放行，保护页面仍重定向；公网44项页面/API/资源摘要检查和双入口PKCE、nonce、host-only Secure Cookie、无效code拒绝通过。两端真实Authentik登录成功，资产空态、搜索股票与取消编辑正常；未向真实账户写入测试持仓或偏好，未提供真实币安key，故私人持仓/币安数据及真实保存链路仍未验收。Console390px手机资产页无页面横溢，独立站桌面Logo/白色侧栏/红涨绿跌变量实测通过；本地合成完整持仓与多宽度证据仍见前端指南。A/HK真实Tencent报价返回，US原生报价仍缺Finnhub key，外部TradingView与自有组件验收分开。
+
+仅替换Web；其余11个容器ID/image/StartedAt/restart/正式挂载、三项服务和服务器.env摘要保持，12容器healthy，Mongo与Adapter未重建。发布前恢复点OpenStock `20261029T095853Z`（mongorestore dryRun）、Console `20261029T095900Z`；普通镜像回滚不覆盖现有数据。Web回滚标签 `rollback-20261029T095939Z`、`rollback-20261022T164900Z`、`rollback-20261021T160958Z`；Adapter保留自身当前及三份原有历史，新增重复当前tag已移除。Console当前加zoom-field-b、controls-a、pagination-a三份完整回滚；4820项manifest、580项静态依赖和1172兼容资源摘要核对后，通过seal/apply只移除退役树、候选镜像、重复tag及本次传输/解包目录。回执 `/home/ubuntu/oci-recovery/receipts/openstock-design-20261029/`，全局catalog绑定实际产物与恢复基线。
+
+私有异机副本 `~/.local/share/oci-recovery/20261029-openstock-design/` 包含数据/配置恢复点、当前完整Console包、应用源码包和Web镜像，按OCI index、config、layers与文件SHA-256验证；0700/0600、未另加密、未配置云端定时备份、未做完整启动恢复演练。依赖更新为Next15.5.28、Nodemailer10.3.0、Vitest4.1.12；审计仍有Inngest/Zod3链上的2项high，不以不兼容强制升级伪称清零。完整运行与验证摘要见[发布回执](../.llm-wiki/guides/design-release-20261029.json)。
+
 ## 本机服务状态（2026-10-23）
 
 本机27028开发MongoDB已关闭。容器openstock-dev-mongodb在stop后自动移除，原/data/db与/data/configdb两个匿名卷随后均不存在；项目和既有本机恢复目录未找到可确认属于该开发库的备份，未宣称恢复成功。停机前未充分核对自动清理设置；后续必须先检查AutoRemove并备份开发数据。OCI的web、adapter、MongoDB及正式卷未操作。
 
-## 当前认证状态（2026-10-23）
+## 认证基线（2026-10-23，运行产物以页首为准）
 
 用户明确要求删除旧本地账号、只使用新的 Authentik 身份；该指令覆盖下方历史迁移的保留门槛。备份 `/home/ubuntu/oci-recovery/openstock/20261022T163327Z/` 已通过 manifest/hash 与 Mongo restore dry-run；按固定 ID 和 dry-run 摘要定向清理 1 个旧用户、7 条 credential account（含旧测试孤儿）、7 条旧 session 和 3 条旧 watchlist，alerts/Binance 为零，未删库或卷。未开启邮箱隐式关联。新登录仅创建一名 Authentik 用户及一条 issuer+subject 绑定，credential account 为零。
 
@@ -25,7 +35,7 @@ Web 运行镜像 `sha256:c43c92381d2f822ff54262b115395e70bc36cf0d0cb2c2a1644a42d
 本节维护恢复与保留合同；当前认证与运行产物见页首。下方历史发布段落只解释技术来由，不作为现存备份库存。规则来自[[ai/agent-skills/custom/project-development-workflow/SKILL|项目开发Skill]]，具体入口见[发布、备份与保留合同](../.llm-wiki/guides/operations-retention.md)。当前运行版另计，最多三个回滚；历史误删不追补，随今后的真实发布积累。
 
 - 历史发布源码检查点：`303cf43`；当前认证修复及运行身份以上方认证状态为准。
-- 当前运行产物：web `c43c92381d2f`；adapter `21bfa311ba3f`。
+- 当前运行产物与恢复库存见页首发布节；认证基线镜像仅作为历史证据。
 - 验证：认证修复仅重建和替换 Web，Adapter 与 Mongo 未重建；文档收尾不触发应用重建。/sign-in 为实际 Web 健康入口，/api/health 不存在。
 - 保留与收尾：web/adapter各保留当前及三个历史tag，按一套发布核对；历史恢复未完整演练，tag数量不等于三次数据库恢复验收。Mongo当前实际凭据和数据保持，旧初始化密码不能覆盖当前配置。
 - 数据/配置恢复点：`/home/ubuntu/oci-recovery/openstock/`中的有效manifest；全局`/home/ubuntu/oci-recovery/catalog.json`绑定当前artifact、数据时间点与恢复入口。统一恢复工具和默认只读的精确清理工具在`/usr/local/lib/kreeper-oci-operations/`，源码由Console仓库维护。
@@ -67,32 +77,32 @@ Node 版本见 .nvmrc（22）；组合验证 npm run verify，覆盖单测、类
 - 安装：`npm ci`；开发：`npm run dev`；构建：`npm run build`；生产：`npm start`。
 - 测试：`npm test`；类型：`npx tsc --noEmit`；针对改动文件运行 ESLint；格式：`git diff --check`。
 - Python 验证：容器内 `python -m unittest -v test_adapter`，测试文件以只读 bind mount 提供。不得在没有 FastAPI 依赖的系统 Python 上把 import 失败当作功能失败。
-- 验证：行情部署的 103 个 JS 测试、7 个 Python 专项测试通过，4 个上游测试跳过。域名/依赖更新再次通过 103 个 JS 测试、TypeScript、认证代码 ESLint 和 OCI production build；本轮没有修改 Python provider。运行 Node 22.23.3，Next 15.5.27、React 19.1.9、Better Auth 1.7.7、Mongoose 8.24.5、Nodemailer 10.1.0；PostCSS/Sharp 以 overrides 使用补丁版本。
+- 验证：行情部署的 103 个 JS 测试、7 个 Python 专项测试通过，4 个上游测试跳过。域名/依赖更新再次通过 103 个 JS 测试、TypeScript、认证代码 ESLint 和 OCI production build；本轮没有修改 Python provider。当前Web运行Node22.23.4、Next15.5.28、React19.1.9、BetterAuth1.7.7、Mongoose8.24.5、Nodemailer10.3.0；PostCSS/Sharp 以 overrides 使用补丁版本。
 - 源码构建不依赖运行中的 MongoDB；`NEXT_PHASE=phase-production-build` 只在构建命令设置，运行时仍连接 MongoDB。
 
 ## 前端设计与 Locator
 
-2026-10-29 用户明确授权根据设计系统全面重构前端，覆盖旧的保留上游深色视觉约定，并明确要求功能图形使用 SF Symbols。OpenStock 保持 Next.js / React / Tailwind，采用 Kreeper 第一设计系统的浅色模块层级、字体、表格与交互合同；具体代码入口、分类与项目例外由 [前端设计指南](../.llm-wiki/guides/frontend-design.md) 管理。功能图形现为50个语义映射、80个真实SF Regular默认/Fill原轮廓，保留来源与SHA-256；方向箭头和品牌沿设计系统例外。此前以Ionicons替代功能图形的选择已由用户要求覆盖。Apple图形条款独立于封装代码许可，本次为Apple平台本地设计实现，跨平台发布权尚未确立。
+2026-10-29 用户明确授权根据设计系统全面重构前端，覆盖旧的保留上游深色视觉约定，并明确要求功能图形使用 SF Symbols。OpenStock 保持 Next.js / React / Tailwind，采用 Kreeper 第一设计系统的浅色模块层级、字体、表格与交互合同；具体代码入口、分类与项目例外由 [前端设计指南](../.llm-wiki/guides/frontend-design.md) 管理。功能图形现为50个语义映射、80个真实SF Regular默认/Fill原轮廓，保留来源与SHA-256；方向箭头和品牌沿设计系统例外。此前以Ionicons替代功能图形的选择已由用户要求覆盖。Apple图形条款独立于封装代码许可，Apple图形的跨平台发布权尚未确立；用户授权本次部署不替代独立图形条款。
 
-本地源码覆盖工作台、自选、股票详情、资产、个人设置、登录、公开首页/帮助/关于/条款/架构及 Console 共享视图。公开/登录页面的服务端会话读取与身份验证保持在路由层；视觉层不生成生产账户或代替授权。前端迁移尚未发布到 OCI 或 Console，页首生产镜像与历史认证证据不代表本地新界面已上线。
+本地源码覆盖工作台、自选、股票详情、资产、个人设置、登录、公开首页/帮助/关于/条款/架构及 Console 共享视图。公开/登录页面的服务端会话读取与身份验证保持在路由层；视觉层不生成生产账户或代替授权。前端迁移已发布至OCI与Console，应用源码与生产验收见页首；合成数据验证仍保留其边界。
 
 本地验证：132项JS测试通过、4项跳过，类型/变更文件ESLint、Next与原生ESM构建通过；前端索引为93个TSX文件、94个locator、零缺口。全量迁移阶段的66组独立站和27组嵌入布局与后续动效/细节快照分开记录，不将此前图形视为当前SF验收。预览身份和原生行情/资产为合成数据；TradingView为外部iframe，不代表生产SSO或私人持仓验收。
 
-本地细节与动效补齐：引入固定 framer-motion14.3.0，覆盖侧栏共享面/折叠错峰、跟随滑块/标签底线、请求就绪后的页面揭示、数字递增、刷新旋转、FAQ、搜索/确认弹窗、图表加载重试和同iframe全屏。取消/卸载、手机菜单与搜索焦点回归有独立检查；新增六宽度24组原生页面及三宽度9组编译嵌入布局无溢出/残留遮罩。减少动态React分支使用本地模拟media验证，CSS媒体规则已核对，未修改系统设置或替代物理系统开关验收。动效来源、精确时序、请求/第三方边界与证据归前端指南。仍为本地未提交工作树，不代表生产部署。
+本地细节与动效补齐：引入固定 framer-motion14.3.0，覆盖侧栏共享面/折叠错峰、跟随滑块/标签底线、请求就绪后的页面揭示、数字递增、刷新旋转、FAQ、搜索/确认弹窗、图表加载重试和同iframe全屏。取消/卸载、手机菜单与搜索焦点回归有独立检查；新增六宽度24组原生页面及三宽度9组编译嵌入布局无溢出/残留遮罩。减少动态React分支使用本地模拟media验证，CSS媒体规则已核对，未修改系统设置或替代物理系统开关验收。动效来源、精确时序、请求/第三方边界与证据归前端指南。相关实现已随页首版本发布，逐帧与低动态证据仍属于本地验证。
 
 前端细节的本地源码包含统一顶栏资源/语言/账户菜单、SF图形、原生分组行情表和真实图表时间范围；分组使用“切换路由”的圆角滑块外观，时间选择器保持16px/12px内距，表格有18px外圆角与12px内缩线。侧栏根Motion独占宽度动画，文字在同一variants树错峰，footer仅保留完整折叠按钮；手机执行关闭菜单与焦点回归。普通/强调按钮按300ms灰色/蓝色提亮合同悬浮，强调外圈1px→2px且命中盒不移动。当前合同复核覆盖五宽度工作台、四宽度编译Console、390px自选/公开架构页、实际分组和3M参数、SF菜单与卸载清理、侧栏展开逐帧和反向切换；证据在work/design-review/contracts-20261029/。此前缺价/失败与供应商切换验证保留其本地边界；US原生报价仍依赖服务端Finnhub key，不以布局样本推断生产数据覆盖。
 
 字体自托管于 public/fonts，保留 OFL 原文；构建不再从 Google Fonts 获取字体。前端交互修改需维护 data-testid 并运行 node scripts/index-frontend.mjs；生成目录不提交。验证入口与供应商、真实 SSO/私人 Binance 持仓验收边界见 [验证指南](../.llm-wiki/guides/testing.md)。
 
-搜索弹窗的本地修正使用内缩圆角填写框与独立关闭区，结果按公司名/完整代码与市场类型分层，保留cmdk键盘待选、真实请求与Radix焦点约束。1167/768/390/360px及390×300短视口验证无页面横向溢出，方向键/Enter、查询/空结果、Escape/关闭焦点回归通过；编译Console的1167/390/360px布局与portal隔离/卸载清理通过。当前仅为本地合成搜索数据与未发布源码，未验收物理触摸设备。组件尺寸与样式所有权见前端设计指南。
+搜索弹窗的本地修正使用内缩圆角填写框与独立关闭区，结果按公司名/完整代码与市场类型分层，保留cmdk键盘待选、真实请求与Radix焦点约束。1167/768/390/360px及390×300短视口验证无页面横向溢出，方向键/Enter、查询/空结果、Escape/关闭焦点回归通过；编译Console的1167/390/360px布局与portal隔离/卸载清理通过。布局与键盘证据来自本地合成搜索；生产真实搜索另有页首验收，未验收物理触摸设备。组件尺寸与样式所有权见前端设计指南。
 
-个人资产扩展（本地未发布）：用户可搜索并保存股票与持仓股数，统一展示手动股票和币安现货；金额与热力图面积由服务端报价、实际币种和参考汇率计算。全站自有行情默认红涨绿跌，个人设置按账户保存反向习惯，错误/成功状态色独立；TradingView固定调色板组件仍受供应商限制。主Logo与圆形favicon和Console资源逐字节一致，自选股票使用公司Logo及首字回退。数据模型、估值、刷新与接口权限归[个人组合](../.llm-wiki/modules/personal-portfolio.md)，品牌来源归前端指南。
+个人资产扩展（已发布）：用户可搜索并保存股票与持仓股数，统一展示手动股票和币安现货；金额与热力图面积由服务端报价、实际币种和参考汇率计算。全站自有行情默认红涨绿跌，个人设置按账户保存反向习惯，错误/成功状态色独立；TradingView固定调色板组件仍受供应商限制。主Logo与圆形favicon和Console资源逐字节一致，自选股票使用公司Logo及首字回退。数据模型、估值、刷新与接口权限归[个人组合](../.llm-wiki/modules/personal-portfolio.md)，品牌来源归前端指南。
 
-该扩展149项JS测试通过、4项跳过，TypeScript、定向ESLint与Next/原生ESM构建通过；前端索引99个TSX文件、110个locator、零缺口。独立站和编译Console分别在1440/768/390/360px无文档横向溢出，宽表保留内部滚动；小数股添加、编辑金额更新、刷新持久、取消移除、手机键盘选择/非法股数和配色保存恢复已用合成fixture验证。Console只修改应用色变量，宿主哨兵/HTML保持，卸载后scope与dialog归零。汇率公共入口实测可返回USD/CNY/HKD与日期；合成资产金额、mock API/数据库测试不代表真实SSO、正式数据库写入或私人Binance持仓验收。当前源码未提交、未部署，未触碰OCI与正式卷。
+该扩展149项JS测试通过、4项跳过，TypeScript、定向ESLint与Next/原生ESM构建通过；前端索引99个TSX文件、110个locator、零缺口。独立站和编译Console分别在1440/768/390/360px无文档横向溢出，宽表保留内部滚动；小数股添加、编辑金额更新、刷新持久、取消移除、手机键盘选择/非法股数和配色保存恢复已用合成fixture验证。Console只修改应用色变量，宿主哨兵/HTML保持，卸载后scope与dialog归零。汇率公共入口实测可返回USD/CNY/HKD与日期；合成资产金额、mock API/数据库测试不代表真实SSO、正式数据库写入或私人Binance持仓验收。源码已提交部署；OCI正式数据与卷的保护和生产验收范围见页首。
 
-侧栏配色按设计系统合同修正：白色壳层、中性hover/selected、正文选中文字与蓝色功能图标，品牌区和主顶栏共用玻璃材质/底线；收起40px品牌和导航/footer中线一致。1167px桌面与390px手机抽屉、展开/收起、键盘焦点和导航关闭已本地验证；原生ESM构建、类型、locator与文档检查通过。具体变量、几何与证据归前端指南；仅未发布CSS修正，不改认证或资产接口。
+侧栏配色按设计系统合同修正：白色壳层、中性hover/selected、正文选中文字与蓝色功能图标，品牌区和主顶栏共用玻璃材质/底线；收起40px品牌和导航/footer中线一致。1167px桌面与390px手机抽屉、展开/收起、键盘焦点和导航关闭已本地验证；原生ESM构建、类型、locator与文档检查通过。具体变量、几何与证据归前端指南；该CSS已随页首版本发布，认证接口保持。
 
-用户明确修订表格配色规范：表头不变，数据区按实际白/浅灰承载背景交替。canonical规范和示范、OpenStock源码与本地验证已同步，具体配色token及证据由前端指南维护。仅本地视觉合同更新，未迁移其他消费应用或部署生产。
+用户明确修订表格配色规范：表头不变，数据区按实际白/浅灰承载背景交替。canonical规范和示范、OpenStock源码与本地验证已同步，具体配色token及证据由前端指南维护。该合同已随OpenStock和Console资产发布；没有迁移其他消费应用。
 
 # 部署与运行
 

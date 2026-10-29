@@ -1,6 +1,6 @@
 ---
 title: 认证与数据库
-updated: 2026-10-23
+updated: 2026-10-29
 sources:
   - lib/better-auth/auth.ts
   - lib/authentik-role-hooks.ts
@@ -15,6 +15,8 @@ Authentik 的 discovery ID Token 在库内验签 issuer/nonce 后，profile mapp
 MongoDB 持久化数据归部署卷；role 与 roleClaimExpiresAt 不允许客户端设置。
 
 独立站与 Console 使用精确 Host 选择的两套固定 baseURL/basePath 与 host-only Cookie，不配置 `.kreeper.cc` 父域共享会话。OIDC 配置保留 `email_verified` 的真实值（不伪造邮箱验证状态），身份仍以已验证 issuer+subject 为准。Console HTTP/回调细节见[微前端接入](console-microfrontend.md)。
+
+middleware仅检查cookie存在；公开页面以及`/brand/`、`/fonts/`、精确`/icon.svg`不经登录门槛，业务路由仍要求会话。资源matcher与匿名私有页面重定向由`__tests__/middleware.test.ts`覆盖；API在各处理器验证真实session与写入Origin。
 
 # See Also
 
