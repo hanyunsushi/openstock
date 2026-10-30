@@ -115,7 +115,7 @@ TradingView脚本/iframe load提供模块点阵，脚本错误或15秒未加载�
 
 走势和报价各自保留分组选择，使用设计系统“切换路由”的圆角滑块外观，不使用“二级切换路由”的下划线。`.route-switch` 高40px、内距4px、外角16px，选项高32px、6px/14px内距、13px/20px正文；轨道F0F0F0、跟随面FAFAFA、内角12px。`FollowingSurface` 按真实几何240ms跟随悬浮/键盘焦点，离开回归选择；悬浮不提交分组。触摸轨道52px、选项44px。
 
-走势表内股票按钮驱动选中图表；时间范围复用同一圆角滑块，绑定官方 mini-symbol-overview 的 dateRange 1D/1M/3M/12M/60M/ALL。`.market-explorer` 的16px内距（768px以下12px）与16px间距保证选择器不贴卡片边缘。股票或范围变化更新真实 iframe 配置，保留 TradingView 图形和署名。热图、新闻和股票详情的其他 embed 保留。原生报价可切到官方 TradingView 报价；未覆盖的 IN/DE/CA/AU/FX 继续使用官方报价。跨域供应商内部表格不注入 CSS，不承诺其字体或授权范围与本地表格相同；US 原生报价仍需已有服务端 Finnhub key。
+走势表内股票按钮驱动选中图表；时间范围复用同一圆角滑块，绑定官方 mini-symbol-overview 的 dateRange 1D/1M/3M/12M/60M/ALL。`.market-explorer` 的16px内距（768px以下12px）与16px间距保证选择器不贴卡片边缘。股票或范围变化更新真实 iframe 配置，保留 TradingView 图形和署名。热图、新闻和股票详情的其他 embed 保留。原生报价可切到官方 TradingView 报价；未覆盖的 IN/DE/CA/AU/FX 继续使用官方报价。跨域供应商内部表格不注入 CSS，不承诺其字体或授权范围与本地表格相同；US 原生报价优先使用已有服务端 Finnhub key，缺失/失败/空报价由 Adapter 腾讯备用，备用带延迟标识。
 
 当前合同复核位于 `work/design-review/contracts-20261029/`：1440/1167/768/390/360五宽度独立工作台、1440/768/390/360四宽度编译Console布局无页面横向溢出；18px表格圆角、12px内缩线及表头实测色带、16px/12px时间选择器内距通过。自选和公开架构页在390px继续保持内部横向滚动。展开逐帧证据保留30ms文字错峰，快速反向切换恢复264px和全部文字；强调按钮实际悬浮进出改变底色/1px→2px外圈，位置和95×32px命中盒保持。实际分组和3M供应商参数、SF账户菜单及portal卸载清理通过。合成身份/报价用于本地布局，真实供应商图表与合成表格证据分开，不代替生产身份或私人资产验收。`details-20261029/` 是此前细节阶段证据，其中Ionicons图形不代表当前SF实现。
 

@@ -1,0 +1,145 @@
+{
+  "applicationCommit": "71f1c3e34d300df7a33442b273fcfb15231dec66",
+  "consoleRelease": "console-20261030-openstock-change-a",
+  "previousConsole": "console-20261030-openstock-etf-a",
+  "web": {
+    "manifest": "sha256:317853f3f92376026ba390b89eec85ee79a915f4bd5f80c9eb4c1d22b0af99d7",
+    "config": "sha256:80806009e97f67aae1b9a6f77595803bbd284626c2522eec18849b0355f5d655",
+    "runtimeImage": "sha256:317853f3f92376026ba390b89eec85ee79a915f4bd5f80c9eb4c1d22b0af99d7",
+    "layersVerified": 10,
+    "revision": "71f1c3e34d300df7a33442b273fcfb15231dec66",
+    "sourceFilesVerified": 335,
+    "consoleFilesVerified": 1220,
+    "baselineManifestsVerified": 2,
+    "standaloneImageArchive": true
+  },
+  "adapter": {
+    "manifest": "sha256:9ef4aec34d71a42058b4773840b2a61a6b039cb8efd06dc7dcc3d21564216bee",
+    "config": "sha256:7f805ee14503b9d79894eb82c537304fb1e30519c9fef0f3b02becc6d88d04c8",
+    "runtimeImage": "sha256:9ef4aec34d71a42058b4773840b2a61a6b039cb8efd06dc7dcc3d21564216bee",
+    "layersVerified": 8,
+    "revision": "71f1c3e34d300df7a33442b273fcfb15231dec66",
+    "standaloneImageArchive": true
+  },
+  "validation": {
+    "javascriptPassed": 195,
+    "javascriptSkipped": 4,
+    "adapterPassed": 12,
+    "typecheck": true,
+    "scopedEslint": true,
+    "frontendIndex": {
+      "files": 104,
+      "locators": 117,
+      "gaps": 0
+    },
+    "githubCi": [
+      41003430317,
+      41003430205
+    ],
+    "publicChecks": 84,
+    "oidcBothOrigins": true,
+    "browser": {
+      "console": {
+        "selectedChange": "+1.48%标的今日涨跌",
+        "stocks": [
+          {
+            "background": "color(srgb 1 0.521776 0.531388)",
+            "change": "+1.48%",
+            "symbol": "AAPL"
+          },
+          {
+            "background": "color(srgb 0.561202 0.878952 0.64118)",
+            "change": "-0.92%",
+            "symbol": "SPCX"
+          },
+          {
+            "background": "color(srgb 0.203922 0.780392 0.34902)",
+            "change": "-12.64%",
+            "symbol": "GOOGL"
+          },
+          {
+            "background": "color(srgb 0.57171 0.881851 0.649773)",
+            "change": "-0.80%",
+            "symbol": "NVDA"
+          }
+        ],
+        "underlyingLabels": [
+          "标的今日涨跌 · 延迟",
+          "标的今日涨跌 · 延迟",
+          "标的今日涨跌 · 延迟",
+          "标的今日涨跌 · 延迟"
+        ]
+      },
+      "standalone": {
+        "change": "+1.48%",
+        "heading": "Apple Inc.",
+        "quoteVisible": true
+      },
+      "productionWrites": false,
+      "screenshot": "holdings-changes.png",
+      "amountsRedacted": true
+    },
+    "syntheticValuationPreserved": true,
+    "underlyingMissingValuesRemainNull": true
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261030T043812Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261030T043830Z",
+      "validation": "no database in this project"
+    }
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 10,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "adapterImage": "sha256:9ef4aec34d71a42058b4773840b2a61a6b039cb8efd06dc7dcc3d21564216bee",
+    "image": "sha256:317853f3f92376026ba390b89eec85ee79a915f4bd5f80c9eb4c1d22b0af99d7",
+    "revision": "71f1c3e34d300df7a33442b273fcfb15231dec66",
+    "console": "console-20261030-openstock-change-a"
+  },
+  "rollback": {
+    "stamp": "20261030T043848Z",
+    "webImage": "sha256:e98520d4e80e3f94a17ad6bb543144fbd5918b1b09ebf2c175c06c4c70cfd535",
+    "webTag": "openstock-openstock:rollback-20261030T043848Z",
+    "adapterImage": "sha256:682905ea40c2c64eaf2224e9c79b8fe3817a10cf25ae9ce217f80a05448cbc31",
+    "adapterTag": "openstock-market-adapter:rollback-20261030T043848Z",
+    "recovery": {
+      "openstock": {
+        "path": "/home/ubuntu/oci-recovery/openstock/20261030T043812Z",
+        "validation": "mongorestore dryRun"
+      },
+      "console": {
+        "path": "/home/ubuntu/oci-recovery/console/20261030T043830Z",
+        "validation": "no database in this project"
+      }
+    }
+  },
+  "offhost": {
+    "directory": "~/.local/share/oci-recovery/20261030-openstock-change",
+    "baselineFilesVerified": 11,
+    "permissions": "0700/0600",
+    "additionalEncryption": false,
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "applied": true,
+    "removedPaths": 4,
+    "removedImageTags": 4,
+    "retainedConsole": [
+      "console-20261030-openstock-change-a",
+      "console-20261030-openstock-etf-a",
+      "console-20261030-openstock-circle-a",
+      "console-20261030-openstock-details-b"
+    ],
+    "verifiedManifestFiles": 4880,
+    "staticReferences": 594,
+    "aliasFilesCompared": 475,
+    "runtimeRechecked": true
+  }
+}

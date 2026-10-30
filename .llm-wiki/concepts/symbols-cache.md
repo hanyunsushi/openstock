@@ -14,7 +14,7 @@ A股和沪深场内ETF接受六位代码 + SS/SZ/SH/CN 后缀或 SSE/SZSE 前缀
 CNY/HKD 与 USD 分开格式化。t 只用供应商成交时间，fetchedAt 表示抓取时间；stale 只在上游失败且旧值未超过 600 秒时返回。
 
 Adapter cache 60 秒、失败 cooldown 30 秒、搜索一天、日线一小时、最多 1000 cache/failure key；默认每源 quote timeout 四秒、search 五秒、history 十五秒，最多四个 provider child 并发。同 key 请求去重。
-US 保留 Finnhub 独立缓存/队列。Web cached/realtime 模式分别决定 US quote TTL 3600/15 秒及前端 polling；公有 env 值需在镜像构建时一致。
+US 主源保留 Finnhub 独立缓存/队列，cached/realtime 模式分别决定其TTL 3600/15秒及前端polling；美股腾讯备用沿用Adapter的60秒cache与10分钟stale边界。公有env需在镜像构建时一致。
 
 # See Also
 

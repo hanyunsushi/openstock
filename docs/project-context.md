@@ -6,9 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
-## 币安股票标的涨跌（2026-10-30，待发布）
+## 币安股票标的涨跌（2026-10-30，已发布）
 
-线上只读确认EQ_AAPL/EQ_SPCX/EQ_GOOGL/EQ_NVDA因无现货交易对而缺涨跌；两只手动A股的0.00%与供应商一致。统一资产快照已补按标的股票读取涨跌并保留币安估值；美股原生主源缺失或空报价时新增腾讯Adapter备用，合同归[个人组合](../.llm-wiki/modules/personal-portfolio.md)与[行情](../.llm-wiki/modules/market-data.md)。候选真实美股四只报价含USD/涨跌/纽约成交时间通过，195项JS/4跳过与12项Adapter通过；发布结果待核验。
+统一资产页对缺失涨跌的EQ_股票补读标的较昨收涨跌，四只美股原先没有现货交易对而显示—。数量/参考单价/估值/热图面积继续使用币安；既有涨跌优先，合约与普通加密资产不混用股票数据。Web原生美股主源未配置、失败或空报价时，新增腾讯Adapter备用，USD/交易所/延迟标识与纽约夏令时成交时间正确映射。合同归[个人组合](../.llm-wiki/modules/personal-portfolio.md)与[行情](../.llm-wiki/modules/market-data.md)。
+
+应用 `71f1c3e34d300df7a33442b273fcfb15231dec66` 已推送main/openstock-kreeper；Web `openstock-openstock:change-71f1c3e`，manifest `sha256:317853f3f92376026ba390b89eec85ee79a915f4bd5f80c9eb4c1d22b0af99d7`、config `80806009e97f`；Adapter `openstock-market-adapter:change-71f1c3e`，manifest `sha256:9ef4aec34d71a42058b4773840b2a61a6b039cb8efd06dc7dcc3d21564216bee`、config `7f805ee14503`。Console `console-20261030-openstock-change-a`，previous `console-20261030-openstock-etf-a`；从真实current派生，宿主及其他应用1188文件原字节，1220项manifest通过。
+
+195项JS/4跳过、12项Adapter、类型/lint、104TSX/117locator零缺口、干净Next ARM64/ESM构建及两条CI通过。合成测试覆盖跨账户去重、币安金额保持、原生涨跌优先、合约隔离、无有效标的报价保持null，以及美股无key/失败/空价备用和冬夏令时。真实Console会话四只EQ股票显示AAPL +1.48%、SPCX −0.92%、GOOGL −12.64%、NVDA −0.80%，红涨绿跌及“标的今日涨跌·延迟”说明正确；两只手动A股0.00%与源一致。独立站AAPL原生报价/涨跌和显示货币换算可见；未写实际自选、持仓或偏好，截图金额已遮盖。84项公网资源/双入口OIDC通过，生产Adapter的US/A/HK、ETF搜索及日线保持。仅桌面真实会话新增验收，不宣称移动端或跨引擎新增验收。
+
+12容器healthy，仅替换Web/Adapter；其他10容器/三服务/.env/Mongo正式挂载保持。恢复点OpenStock `20261030T043812Z`（Mongo dryRun）、Console `20261030T043830Z`。Web保留rollback-20261030T043848Z、rollback-20261030T041343Z、rollback-20261030T034159Z；Adapter保留rollback-20261030T043848Z、rollback-20261030T041343Z、rollback-20261021T160958Z。Console当前加etf-a/circle-a/details-b三份回滚；4880项manifest、594递归引用、475兼容文件核对后seal/apply清理4路径/4tag，再核对健康及挂载。普通代码回滚保留用户记录，不覆盖数据库。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-change/` 保存两份11文件基线、335文件源码、完整1220文件Console包及独立Web/Adapter镜像；OCI index/config/10层与8层及SHA核对、0700/0600、未另加密、未演练完整启动恢复。证据归[本批回执](../.llm-wiki/guides/change-release-20261030.json)。下方为历史快照。
 
 ## 沪深ETF搜索与行情（2026-10-30，已发布）
 
