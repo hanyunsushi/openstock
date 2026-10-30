@@ -6,9 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
-## QDII-ETF搜索（2026-10-30，待发布）
+## QDII-ETF搜索（2026-10-30，已发布）
 
-补齐腾讯QDII-ETF资产类型，159632/513500归为ETF；空主源继续备用，非空目录缓存一天、已查询空目录仅60秒，全源失败仍503。仅Adapter更新，Web/Console和用户记录保持；合同归[行情](../.llm-wiki/modules/market-data.md)。
+腾讯将159632纳斯达克ETF华安和513500标普500ETF博时标为QDII-ETF；旧搜索仅认ETF而误过滤，空结果跳过备用且缓存一天。现接受两种ETF类型、保持交易所校验；主源空结果继续东方财富，非空缓存一天，已查询空结果仅默认60秒，全源异常仍503。合同归[行情](../.llm-wiki/modules/market-data.md)。
+
+干净源码 `dc91ac5633490454d39897ef786c3b0d0d2862b2` 已推送main/openstock-kreeper，仅Adapter更新为 `openstock-market-adapter:qdii-dc91ac5`；manifest `sha256:62131645fc6ff6f033f8b63591ceccf3cee81c592a1203720ee9ee73f01d9475`、config `22dacb95ccf7`。Web仍native-menu-d9719be，Console保留并行营销 `console-20261030-marketing-targets-a`（Host720351d/OpenStockMFE93c2796）；旧menu-a指针检查在备份前拒绝，重核后捕获基线继续，没有回退营销更新。
+
+旧代码3项回归失败；修复后16Adapter、195应用/4跳过、类型及干净Adapter构建通过。候选与生产各11项搜索/报价通过，包含两个代码、完整中文名称、纳斯达克关键字和A/HK/US报价；独立站和Console真实会话都搜到两只ETF的正确名称、交易所与类型，未写真实自选/持仓/偏好。14公网页面/API和双入口OIDC通过；未新增移动触摸、低动态或跨引擎验收。
+
+12容器healthy，仅Adapter替换；Web为Mongo一致性备份短暂停写并恢复同容器/镜像，其余10容器身份/镜像/启动/重启、三服务、全部正式挂载与.env保持。OpenStock恢复点 `20261030T075051Z`（Mongo dryRun）；Adapter保留rollback-20261030T075058Z、rollback-20261030T043848Z、rollback-20261030T041343Z；Web与Console保留集合保持。seal/apply仅清理本批暂存和最旧Adapter回滚tag，无数据库/卷删除。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-qdii/` 保存6文件基线、338文件源码及独立Adapter镜像；manifest/config/8层、文件SHA和未变Web恢复镜像核对，0700/0600、未另加密、未演练完整启动恢复。证据见[本批回执](../.llm-wiki/guides/qdii-release-20261030.json)。下方为历史快照。
 
 ## 独立站自选股紧凑菜单（2026-10-30，已发布）
 

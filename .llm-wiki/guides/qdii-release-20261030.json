@@ -1,0 +1,96 @@
+{
+  "date": "2026-10-30",
+  "status": "published and verified",
+  "source": "dc91ac5633490454d39897ef786c3b0d0d2862b2",
+  "artifacts": {
+    "adapter": "openstock-market-adapter:qdii-dc91ac5",
+    "manifest": "sha256:62131645fc6ff6f033f8b63591ceccf3cee81c592a1203720ee9ee73f01d9475",
+    "config": "sha256:22dacb95ccf75b345958cea9a55855c73d5db7343185c82e8ad0f8eef89be872",
+    "webUnchanged": "openstock-openstock:native-menu-d9719be",
+    "consolePreserved": "console-20261030-marketing-targets-a",
+    "consoleOpenstockMfeUnchanged": "93c2796de86c4ed1c9f1155d78ff773f3355726b"
+  },
+  "rootCause": [
+    "Tencent lists159632/513500 asQDII-ETF, excluded by exactETF type filter.",
+    "Filtered empty result counted as success, skipped Eastmoney fallback and cached for24h."
+  ],
+  "behavior": [
+    "Accept exactETF andQDII-ETF with existing code/exchange checks; normalizedtypeETF.",
+    "Empty primary search tries backup; nonempty results cached24h; successful empty search cached default60s; total provider failure remains503.",
+    "LOF,QDII-LOF,OTCfund and invalid exchange remain excluded."
+  ],
+  "verification": {
+    "oldCodeRegressionFailures": 3,
+    "adapterTestsPassed": 16,
+    "applicationTestsPassed": 195,
+    "applicationTestsSkipped": 4,
+    "typescript": true,
+    "cleanAdapterBuild": true,
+    "canaryAndLiveChecksEach": 11,
+    "liveQueries": [
+      "159632",
+      "513500",
+      "纳斯达克ETF华安",
+      "标普500ETF博时",
+      "510300",
+      "纳斯达克"
+    ],
+    "nativeAndConsoleAuthenticatedBrowser": "Both codes return correct company name, suffix, exchange andETFtype; read-only, no actual watchlist/holding/preferences writes.",
+    "quotes": [
+      "159632.SZ",
+      "513500.SS",
+      "600519.SS",
+      "00700.HK",
+      "AAPL"
+    ],
+    "publicChecks": 14,
+    "oidc": "Both origins PKCE/nonce/Secure HttpOnly host-only cookie/invalid code refusal.",
+    "browserNewMobileTouchOtherEngineChecks": false
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 10,
+    "webIdentityAndImageUnchanged": true,
+    "webRestartedForBackup": true,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:62131645fc6ff6f033f8b63591ceccf3cee81c592a1203720ee9ee73f01d9475",
+    "revision": "dc91ac5633490454d39897ef786c3b0d0d2862b2",
+    "console": "console-20261030-marketing-targets-a"
+  },
+  "recovery": {
+    "baselines": {
+      "openstock": {
+        "path": "/home/ubuntu/oci-recovery/openstock/20261030T075051Z",
+        "validation": "mongorestore dryRun"
+      }
+    },
+    "privateCopy": "~/.local/share/oci-recovery/20261030-openstock-qdii/",
+    "verified": {
+      "manifest": "sha256:62131645fc6ff6f033f8b63591ceccf3cee81c592a1203720ee9ee73f01d9475",
+      "config": "sha256:22dacb95ccf75b345958cea9a55855c73d5db7343185c82e8ad0f8eef89be872",
+      "runtimeImage": "sha256:62131645fc6ff6f033f8b63591ceccf3cee81c592a1203720ee9ee73f01d9475",
+      "layersVerified": 8,
+      "revision": "dc91ac5633490454d39897ef786c3b0d0d2862b2",
+      "sourceFilesVerified": 338,
+      "baselineFilesVerified": 6,
+      "mongoDryRun": true,
+      "standaloneAdapterImage": true,
+      "unchangedWebArchiveVerified": "/Users/hinaw/.local/share/oci-recovery/20261030-openstock-native-menu/web-d9719be.tar.gz",
+      "permissions": "0700/0600",
+      "separatelyEncrypted": false,
+      "restoreStartupDrill": false
+    },
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-qdii-20261030",
+    "adapterRollbacks": [
+      "openstock-market-adapter:rollback-20261030T075058Z",
+      "openstock-market-adapter:rollback-20261030T043848Z",
+      "openstock-market-adapter:rollback-20261030T041343Z"
+    ],
+    "webRollbacks": "Current native-menu and three previous tags preserved.",
+    "cleanup": "Seal/apply one staging path and oldest Adapter rollback tag; no databases/volumes removed.",
+    "restore": "Ordinary code rollback preserves user records; database restoration is separate."
+  },
+  "concurrentRelease": "Old Console menu-a guard stopped before mutation; rechecked currentmarketing-targets-a retaining Host720351d andOpenStockMFE93c2796, recaptured stable baseline, preserved marketing update."
+}
