@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-30",
+  "status": "published and verified",
+  "scope": "Console Host + OpenStock MFE static resources only",
+  "source": {
+    "host": "720351dabba331d40eada3f7cbc32d398e3c8e26",
+    "openstockMfe": "93c2796de86c4ed1c9f1155d78ff773f3355726b",
+    "cleanGitArchives": true
+  },
+  "artifacts": {
+    "console": "console-20261030-openstock-menu-a",
+    "previous": "console-20261030-openstock-change-a",
+    "manifestFiles": 1220,
+    "otherApplicationFilesPreserved": 1151,
+    "webAndAdapterUnchanged": true
+  },
+  "changes": {
+    "rowHeight": 32,
+    "imageSize": 16,
+    "imageShape": "circle;cover;0padding",
+    "name": "single company name; nowrap;ellipsis; no ticker subtitle",
+    "standaloneSidebar": "unchanged"
+  },
+  "verification": {
+    "openstockTestsPassed": 195,
+    "skipped": 4,
+    "hostTestsPassed": 49,
+    "adapterTestsPassed": 12,
+    "types": true,
+    "scopedLint": true,
+    "builds": [
+      "clean Console Host",
+      "clean OpenStock MFE"
+    ],
+    "frontendIndex": {
+      "tsx": 104,
+      "locators": 117,
+      "gaps": 0
+    },
+    "publicResourceChecks": 84,
+    "productionBrowser": {
+      "height": 32,
+      "logoWidth": 16,
+      "logoHeight": 16,
+      "font": 13,
+      "name": "Apple",
+      "circle": true,
+      "cover": true,
+      "padding": 0,
+      "parentClickAndKeyboardEnter": true
+    },
+    "syntheticBrowser": {
+      "desktopAnd390pxDrawer": true,
+      "longNameEllipsis": true,
+      "routeSelectionClosesDrawer": true,
+      "railCollapseExpand": true
+    },
+    "financialDataWrites": false,
+    "limits": [
+      "No new physical touch, OS reduced motion or other engine acceptance.",
+      "Public HTML has Cloudflare JSD injection; original src/href verified; other assets exact SHA256."
+    ]
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "containersUnchanged": 12,
+    "mountsUnchanged": true,
+    "envUnchanged": true,
+    "servicesUnchanged": 3
+  },
+  "recovery": {
+    "consoleBaseline": "/home/ubuntu/oci-recovery/console/20261030T070654Z",
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-menu-20261030",
+    "privateCopy": "~/.local/share/oci-recovery/20261030-openstock-menu/",
+    "privateVerified": {
+      "baselineManifestFiles": 5,
+      "baselineContentFiles": 1222,
+      "consoleFiles": 1220,
+      "sources": {
+        "host-source.tar.gz": {
+          "sha256": "dc0020d604706612b23b24b3dc3689b9bad276e8d1b1a0278fefa9d052b1c442",
+          "files": 169
+        },
+        "openstock-source.tar.gz": {
+          "sha256": "8ce9316a91fd462b83613e9f17fd986fda1e273b2786109643139c67846fcc94",
+          "files": 336
+        }
+      },
+      "sha256Verified": true,
+      "separatelyEncrypted": false,
+      "restoreStartupDrill": false
+    },
+    "kept": [
+      "console-20261030-openstock-menu-a",
+      "console-20261030-openstock-change-a",
+      "console-20261030-openstock-etf-a",
+      "console-20261030-openstock-circle-a"
+    ],
+    "retentionManifestFiles": 4880,
+    "recursiveReferences": 591,
+    "compatibleFilesCompared": 451,
+    "retiredTree": "console-20261030-openstock-details-b",
+    "removedPaths": 2,
+    "removedImageTags": 0,
+    "normalRollback": "Static code only, no database restoration."
+  }
+}

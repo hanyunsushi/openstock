@@ -26,6 +26,8 @@ updated: 2026-10-30
 
 # 开发指南
 
+- [Console自选股紧凑菜单](guides/menu-release-20261030.json) - 32px菜单、16pxLogo、单行名称与静态发布验收。
+
 - [圆形资产Logo与自选折叠验收](guides/circle-release-20261030.json)
 
 - [导航与资产标识发布验收](guides/details-release-20261030.json)

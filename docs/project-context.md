@@ -6,9 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
-## Console自选股紧凑菜单（2026-10-30，待发布）
+## Console自选股紧凑菜单（2026-10-30，已发布）
 
-Console股票子项按现有普通菜单32px行高、16px圆形Logo与单行公司名展示；Host限制图片真实尺寸，垂直居中，长名称省略，不显示第二行代码。仅Console Host及OpenStock MFE变化，不重建Web/Adapter或操作持仓。规范与代码合同归[Console接入](../.llm-wiki/modules/console-microfrontend.md)。验证/发布待核对。
+股票子项统一为普通32px菜单行、16px正圆Logo与单行公司名；长名称省略，无代码第二行，原导航/折叠/Motion及移动抽屉保持。仅Console Host与OpenStock MFE静态发布，独立站侧栏及Web/Adapter运行镜像保持。
+
+Console当前 `console-20261030-openstock-menu-a`，previous `console-20261030-openstock-change-a`；干净Host `720351d`、OpenStock MFE `93c2796` 已推送。1151其他应用文件原字节、1220项manifest通过。线上实测Apple行32px、Logo16px/50%/cover/0padding、文字13px/nowrap/ellipsis；当前页点击折叠与Enter展开通过。实际Shell合成桌面/390px抽屉验证长名、点击路由关闭抽屉及侧栏伸缩；未写真实自选/持仓/偏好，未新增物理触摸、OS低动态或其他引擎验收。
+
+195项应用/4跳过、49项Host、12项Adapter、类型/定向lint/干净Host与MFE构建及104TSX117locator零缺口通过，84项公网资源核对。12容器身份/镜像/启动/重启/挂载及三服务/.env保持且healthy。Console恢复点 `20261030T070654Z`；保留当前加change-a/etf-a/circle-a三个完整回滚；4880项manifest、591递归引用及451兼容文件核对后seal/apply仅清理旧details-b完整树与本次暂存，不清理镜像、数据库或正式卷。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-menu/` 含配置/完整旧版恢复点及新版1220文件Console包、169文件Host和336文件MFE源码，SHA与恢复点1222内容文件核对；0700/0600，未另加密，未演练完整启动恢复。后端当前仍为change-71f1c3e。
+
+具体合同归[Console接入](../.llm-wiki/modules/console-microfrontend.md)，证据见[本批回执](../.llm-wiki/guides/menu-release-20261030.json)。下方为历史快照。
 
 ## 币安股票标的涨跌（2026-10-30，已发布）
 
