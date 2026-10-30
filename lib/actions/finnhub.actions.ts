@@ -361,7 +361,7 @@ export const searchStocks = cache(async (query?: string): Promise<StockWithWatch
             results = [
                 ...(adapter.status === 'fulfilled' ? adapter.value : []),
                 ...(finnhub.status === 'fulfilled' && Array.isArray(finnhub.value.result) ? finnhub.value.result : []),
-            ].filter((candidate) => identifyInstrument(candidate.symbol)?.market !== 'crypto');
+            ].filter((candidate) => candidate && typeof candidate.symbol === 'string' && typeof candidate.description === 'string' && typeof candidate.type === 'string' && identifyInstrument(candidate.symbol)?.market !== 'crypto');
             results = rankSearchCandidates(trimmed, results.map(r => ({...r, type:r.type === 'ETP' ? 'ETF' : r.type})));
         }
 

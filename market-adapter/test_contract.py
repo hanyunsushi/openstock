@@ -86,6 +86,13 @@ class SelectionTests(unittest.IsolatedAsyncioTestCase):
         exact=instruments.merge_search('SZSE:159632',[tx['result'],em['result']],15)
         self.assertEqual([r['symbol'] for r in exact],['159632.SZ'])
 
+    async def test_malformed_directory_does_not_hide_valid_backup(self):
+        valid={'result':[dict(symbol='159632.SZ',description='纳斯达克ETF华安',type='ETF',exchange='SZSE')]}
+        with patch.object(app,'run_provider',new=AsyncMock(side_effect=[{'result':['broken-row']},valid])):
+            result=await app.search('159632',15)
+        self.assertEqual(result['result'][0]['symbol'],'159632.SZ')
+        self.assertTrue(result['partial'])
+
     async def test_source_circuit_is_scoped_and_recovers(self):
         with patch.object(app,'run_provider',new=AsyncMock(side_effect=TimeoutError())) as mock:
             for _ in range(4):

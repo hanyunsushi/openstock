@@ -91,6 +91,8 @@ ERRORS = (RuntimeError, TimeoutError, ValueError, IndexError, KeyError, TypeErro
 def search_payload(raw):
     if not isinstance(raw, dict) or not isinstance(raw.get('result'), list):
         raise ValueError('Invalid search schema')
+    if any(not isinstance(row, dict) or not all(isinstance(row.get(key), str) and row[key].strip() for key in ('symbol','description','type')) for row in raw['result']):
+        raise ValueError('Invalid search row schema')
     return raw
 
 
