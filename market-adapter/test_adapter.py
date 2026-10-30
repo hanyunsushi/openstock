@@ -1,6 +1,9 @@
 import asyncio
 import sys
 import time
+import json
+import types
+from datetime import date
 import unittest
 from unittest.mock import AsyncMock, patch
 
@@ -54,9 +57,50 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
     def test_symbol_validation(self):
         self.assertEqual(app.market_and_code("0700.HK"), ("HK", "00700"))
         self.assertEqual(app.market_and_code("600519.SH"), ("CN", "600519"))
-        for symbol in ["AAPL", "700.SS", "070000.HK", "600519.SZ", "000001.SS"]:
+        for symbol in ["510300.SS", "SSE:518880", "588000.CN", "159915.SZ", "SZSE:159934"]:
+            self.assertEqual(app.market_and_code(symbol), ("CN", symbol.split(":")[-1].split(".")[0]))
+        for symbol in ["AAPL", "700.SS", "070000.HK", "600519.SZ", "000001.SS", "510300.SZ", "159915.SS", "SSE:159915", "SZSE:588000", "161725.SZ"]:
             with self.assertRaises(HTTPException):
                 app.market_and_code(symbol)
+
+    def test_etf_search_on_both_providers_excludes_other_funds_and_bad_markets(self):
+        response = 'v_hint="sh~510300~沪深300ETF~hs300~ETF^sz~159915~创业板ETF~cyb~ETF^sz~161725~白酒LOF~bj~LOF^sh~159915~错市场ETF~bad~ETF"'
+        with patch.object(providers, "http_get", return_value=response):
+            rows = providers.search_tx("ETF", "15")["result"]
+        self.assertEqual([(r["symbol"], r["type"]) for r in rows], [("510300.SS", "ETF"), ("159915.SZ", "ETF")])
+        data = [{"Code": c, "Name": n, "Classify": k, "MktNum": m} for c, n, k, m in [
+            ("510300", "沪深300ETF", "Fund", "1"), ("159915", "创业板ETF", "Fund", "0"),
+            ("161725", "白酒LOF", "Fund", "0"), ("510300", "场外ETF联接", "OTCFUND", "150"),
+            ("518880", "黄金ETF", "Fund", "0"), ("600519", "贵州茅台", "AStock", "1")]]
+        with patch.object(providers, "http_get", return_value=json.dumps({"QuotationCodeTable": {"Data": data}})):
+            rows = providers.search("ETF", "15")["result"]
+        self.assertEqual([(r["symbol"], r["type"]) for r in rows], [("510300.SS", "ETF"), ("159915.SZ", "ETF"), ("600519.SS", "Common Stock")])
+
+    def test_etf_quotes_use_actual_exchange_and_preserve_decimal_prices(self):
+        fields = [""] * 46
+        for code, prefix in [("510300", "sh"), ("159915", "sz")]:
+            fields[1:6] = ["ETF", code, "4.217", "4.2", "4.21"]
+            with patch.object(providers, "http_get", return_value='v_quote="' + "~".join(fields) + '";') as mock:
+                q = providers.tencent_quote("CN", code)
+            self.assertEqual(mock.call_args.args[0], f"https://qt.gtimg.cn/q={prefix}{code}")
+            self.assertEqual(q["c"], 4.217)
+            self.assertEqual(q["exchange"], "SSE" if prefix == "sh" else "SZSE")
+        data = {"f57": "518880", "f58": "黄金ETF", "f43": 8.321, "f170": 1.2}
+        with patch.object(providers, "http_get", return_value=json.dumps({"data": data})) as mock:
+            q = providers.ak_quote("CN", "518880")
+        self.assertIn("secid=1.518880", mock.call_args.args[0])
+        self.assertEqual((q["c"], q["currency"]), (8.321, "CNY"))
+
+    async def test_etf_history_uses_fund_aware_providers(self):
+        with patch.object(app, "load", new=AsyncMock(return_value={"data": []})) as mock:
+            await app.history("510300.SS", date(2026, 10, 20), date(2026, 10, 29), "none")
+        self.assertEqual(mock.call_args.args[1], ["ak_history_tx", "ak_history"])
+        frame = types.SimpleNamespace(empty=False, to_dict=lambda _: [{"日期": "2026-10-29", "收盘": 4.2, "成交量": 12}])
+        fetch = unittest.mock.Mock(return_value=frame)
+        with patch.dict(sys.modules, {"akshare": types.SimpleNamespace(fund_etf_hist_em=fetch)}):
+            result = providers.ak_history("510300", "2026-10-20", "2026-10-29", "forward")
+        self.assertEqual(fetch.call_args.kwargs["adjust"], "qfq")
+        self.assertEqual(result["data"][0]["volume"], 1200)
 
     def test_tencent_quote_units_and_trade_timestamp(self):
         fields = [""] * 46

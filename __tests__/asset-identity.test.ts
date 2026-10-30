@@ -25,4 +25,8 @@ describe('asset presentation',()=>{
         expect(items.find(item=>item.key==='help')?.sidebar).toBe(false);
         expect(items.find(item=>item.key==='portfolio')?.iconSvg).toContain('<svg');
     });
+    it('keeps ETF aliases on their actual exchange',()=>{
+        expect(assetIdentity('510300.CN','沪深300ETF')).toMatchObject({symbol:'SSE:510300',name:'沪深300ETF'});
+        expect(assetIdentity('159915.SZ','创业板ETF')).toMatchObject({symbol:'SZSE:159915',name:'创业板ETF'});
+    });
 });

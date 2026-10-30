@@ -1,6 +1,6 @@
 ---
 title: 行情 API
-updated: 2026-10-12
+updated: 2026-10-30
 sources:
   - app/api/quotes/route.ts
   - market-adapter/app.py
@@ -11,8 +11,8 @@ sources:
 | --- | --- | --- |
 | Web GET `/api/quotes?symbols=AAPL,600519.SS,0700.HK` | 登录 session | 最多 25 个唯一 symbol，返回 symbol → quote 或 null |
 | Adapter GET `/health` | Compose 内网 | 进程健康/源配置，不探测上游 |
-| Adapter GET `/quote?symbol=600519.SS` | Compose 内网 | 规范化 A/HK 快照 |
-| Adapter GET `/search?q=腾讯&limit=15` | Compose 内网 | 中文名、拼音、代码目录搜索 |
+| Adapter GET `/quote?symbol=600519.SS` | Compose 内网 | 规范化 A/HK 股票及沪深ETF快照；ETF例510300.SS/159915.SZ |
+| Adapter GET `/search?q=腾讯&limit=15` | Compose 内网 | 中文名、拼音、代码目录搜索，股票及沪深场内ETF；ETF保留type=ETF |
 | Adapter GET `/history?symbol=600519.SS&start=2026-09-21&end=2026-09-25&adjust=none` | Compose 内网 | 沪深历史日线 |
 
 Quote 字段：c/d/dp/h/l/o/pc、code/name/currency/exchange、marketCap、provider、delayed、stale、fetchedAt，可选 t。数值缺失是 null，不把 NaN/Infinity 放进 JSON。

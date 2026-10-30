@@ -14,6 +14,13 @@ describe('manual holding input and valuation',()=>{
         for(const shares of ['12',null,NaN,Infinity,0,-1,1e20])expect(()=>parseHolding({symbol:'AAPL',company:'Apple',shares})).toThrow();
         expect(parseHolding({symbol:' aapl ',company:'Apple',shares:0.125})).toEqual({symbol:'AAPL',company:'Apple',shares:0.125});
     });
+    it('accepts both ETF exchanges and values shares using the CNY quote',()=>{
+        const sh=parseHolding({symbol:'510300.SS',company:'沪深300ETF',shares:1000});
+        const sz=parseHolding({symbol:'159915.CN',company:'创业板ETF',shares:200});
+        expect(sh.symbol).toBe('SSE:510300');expect(sz.symbol).toBe('SZSE:159915');
+        expect(valueManualHoldings([sh],{'SSE:510300':{c:4.2,dp:1.25,currency:'CNY'}},{CNY:7})[0]).toMatchObject({value:4200,valueUsd:600,changePercent:1.25,currency:'CNY'});
+        for(const symbol of ['510300.SZ','159915.SS','SZSE:518880','SSE:159934'])expect(()=>normalizeHoldingSymbol(symbol)).toThrow();
+    });
     it('uses real currency and FX for area while preserving local amounts and missing data',()=>{
         const values=valueManualHoldings([{symbol:'SSE:600519',company:'Moutai',shares:10},{symbol:'AAPL',company:'Apple',shares:2},{symbol:'HKEX:00700',company:'Tencent',shares:5}],{'SSE:600519':{c:1400,dp:2,currency:'CNY',stale:true},AAPL:{c:200,dp:-1},'HKEX:00700':null},{CNY:7,USD:1});
         expect(values[0]).toMatchObject({value:14000,valueUsd:2000,changePercent:2,stale:true});

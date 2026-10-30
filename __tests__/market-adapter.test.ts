@@ -15,6 +15,16 @@ describe('market data adapter symbol coverage', () => {
         expect(hasAdapterQuotes('AAPL.HK')).toBe(false);
     });
 
+    it('routes Shanghai and Shenzhen ETFs to mainland quotes, rejecting mismatched exchanges', () => {
+        for (const symbol of ['510300.SS', '518880.SH', '588000.CN', 'SSE:512100', '159915.SZ', '159934.CN', 'SZSE:159919']) {
+            expect(hasAdapterQuotes(symbol)).toBe(true);
+            expect(hasFinnhubQuotes(symbol)).toBe(false);
+        }
+        for (const symbol of ['510300.SZ', '159915.SS', 'SZSE:588000', 'SSE:159915', '110001.SS', '161725.SZ']) {
+            expect(hasAdapterQuotes(symbol)).toBe(false);
+        }
+    });
+
     it('routes Shanghai aliases to the adapter instead of Finnhub', () => {
         expect(hasFinnhubQuotes('600519.SH')).toBe(false);
         expect(hasFinnhubQuotes('600519.CN')).toBe(false);

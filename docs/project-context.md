@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## 沪深ETF搜索与行情（2026-10-30，待发布）
+
+代码已补齐场内ETF搜索、沪深交易所校验、报价/档案/手动持仓识别与ETF日线备用，合同归[行情模块](../.llm-wiki/modules/market-data.md)。腾讯和东方财富真实目录能返回510300、159915、518880、588000及中文ETF名称，真实报价保持三位小数；沪深各四条历史日线通过。185项JS/4跳过、10项Adapter及类型检查通过，发布结果待核验。
+
 ## 圆形资产Logo与自选折叠（2026-10-30，已发布）
 
 公司与数字货币Logo统一正圆、零内距、cover填满，侧栏/自选表/详情/Pulse/热图与币安明细保持各自尺寸；网站主K品牌沿原构图。已在自选列表时点击父项整行可收起/展开，从其他页点击仍进入列表并展开，独立箭头始终只切换子菜单；原Motion参数保持。代码合同归[前端设计](../.llm-wiki/guides/frontend-design.md)与[Console接入](../.llm-wiki/modules/console-microfrontend.md)。

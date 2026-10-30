@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
+from providers import cn_exchange, is_etf
 
 app = FastAPI(title="OpenStock Market Data Adapter", version="1.1.0")
 CACHE_SECONDS = max(15, int(os.getenv("AKSHARE_CACHE_SECONDS", "60")))
@@ -35,12 +36,12 @@ def market_and_code(symbol: str) -> tuple[str, str]:
     match = re.fullmatch(r"(\d{6})\.(SS|SZ|SH|CN)|(SSE|SZSE):(\d{6})", value)
     if match:
         code = match[1] or match[4]
-        if code.startswith(("0", "3", "6")):
+        if cn_exchange(code):
             exchange = match[2] or match[3]
-            if exchange in ("SS", "SH", "SSE") and not code.startswith("6"):
-                raise HTTPException(400, "Shanghai symbols must start with 6")
-            if exchange in ("SZ", "SZSE") and code.startswith("6"):
-                raise HTTPException(400, "Shenzhen symbols must start with 0 or 3")
+            if exchange in ("SS", "SH", "SSE") and cn_exchange(code) != "SSE":
+                raise HTTPException(400, "Symbol does not belong to Shanghai")
+            if exchange in ("SZ", "SZSE") and cn_exchange(code) != "SZSE":
+                raise HTTPException(400, "Symbol does not belong to Shenzhen")
             return "CN", code
     raise HTTPException(400, "Use a Shanghai/Shenzhen or Hong Kong stock symbol")
 
@@ -143,5 +144,6 @@ async def history(symbol: str = Query(min_length=1, max_length=20),
         raise HTTPException(400, "Daily history is available for Shanghai/Shenzhen stocks")
     if end < start or (end - start).days > 3660:
         raise HTTPException(400, "Use an ordered date range of at most ten years")
-    return await load(f"history:{code}:{start}:{end}:{adjust}", ["baostock_history", "ak_history_tx", "ak_history"],
+    providers = ["ak_history_tx", "ak_history"] if is_etf(code) else ["baostock_history", "ak_history_tx", "ak_history"]
+    return await load(f"history:{code}:{start}:{end}:{adjust}", providers,
                       [code, str(start), str(end), adjust], ttl=3600, timeout=15)

@@ -6,6 +6,7 @@
 // Adding a market = adding an entry here with symbols from an exchange that renders in embeds.
 
 import { isInternationalSymbol } from "@/lib/utils";
+import { normalizeChinaSymbol } from '@/lib/china-symbols';
 
 export type MarketId = 'us' | 'cn' | 'hk' | 'in' | 'de' | 'ca' | 'au' | 'crypto' | 'fx';
 
@@ -181,7 +182,7 @@ export const hasFinnhubQuotes = (symbol: string) => {
 // The internal AKShare adapter covers mainland China and Hong Kong symbols.
 // Keep this separate from Finnhub coverage because alerts still use Finnhub.
 export const hasAdapterQuotes = (symbol: string) =>
-    /^(\d{1,5}\.HK|HKEX:\d{1,5}|[036]\d{5}\.(SS|SZ|SH|CN)|(?:SSE|SZSE):[036]\d{5})$/i.test(symbol.trim());
+    /^(\d{1,5}\.HK|HKEX:\d{1,5})$/i.test(symbol.trim()) || normalizeChinaSymbol(symbol) !== null;
 
 export const hasOpenStockQuotes = (symbol: string) => hasFinnhubQuotes(symbol) || hasAdapterQuotes(symbol);
 

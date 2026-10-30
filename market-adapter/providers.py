@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 import time
 import urllib.parse
@@ -25,13 +26,35 @@ def http_get(url, encoding="utf-8", timeout=3):
         return response.read().decode(encoding)
 
 
+def cn_exchange(code):
+    if re.fullmatch(r"[56]\d{5}", code):
+        return "SSE"
+    if re.fullmatch(r"[03]\d{5}|159\d{3}", code):
+        return "SZSE"
+    return None
+
+
+def is_etf(code):
+    return code.startswith(("5", "159"))
+
+
 def metadata(market, code):
     return {"code": code, "currency": "HKD" if market == "HK" else "CNY",
-            "exchange": "HKEX" if market == "HK" else ("SSE" if code.startswith("6") else "SZSE"),
+            "exchange": "HKEX" if market == "HK" else cn_exchange(code),
             "delayed": market == "HK", "fetchedAt": int(time.time()), "stale": False}
 
 
 def ak_quote(market, code):
+    if is_etf(code):
+        # stock_bid_ask_em assumes only 6xxxxx is Shanghai; use the ETF's actual market.
+        params = urllib.parse.urlencode({"secid": f"{1 if cn_exchange(code) == 'SSE' else 0}.{code}",
+                                        "fltt": "2", "fields": "f43,f44,f45,f46,f57,f58,f60,f86,f169,f170"})
+        row = json.loads(http_get("https://push2.eastmoney.com/api/qt/stock/get?" + params)).get("data") or {}
+        if row.get("f57") != code or not number(row.get("f43")) or number(row["f43"]) <= 0:
+            raise ValueError("No ETF quote")
+        return {**metadata(market, code), "name": row.get("f58") or code, "provider": "eastmoney",
+                **{key: number(row.get(field)) for key, field in {
+                    "c": "f43", "d": "f169", "dp": "f170", "h": "f44", "l": "f45", "o": "f46", "pc": "f60", "t": "f86"}.items()}}
     import akshare as ak
     frame = ak.stock_bid_ask_em(symbol=code)
     row = dict(zip(frame["item"], frame["value"]))
@@ -44,7 +67,7 @@ def ak_quote(market, code):
 
 
 def tencent_quote(market, code):
-    prefix = "hk" if market == "HK" else ("sh" if code.startswith("6") else "sz")
+    prefix = "hk" if market == "HK" else ("sh" if cn_exchange(code) == "SSE" else "sz")
     response = http_get(f"https://qt.gtimg.cn/q={prefix}{code}", "gbk")
     parts = response.split('"')[1].split("~")
     if len(parts) < 46 or parts[2] != code or not number(parts[3]):
@@ -72,13 +95,16 @@ def search(query, limit):
         if (kind == "HK" and code.isdigit() and len(code) <= 5
                 and (int(code) < 10000 or 80000 <= int(code) < 90000)):
             symbol, exchange = f"{code.zfill(5)}.HK", "HKEX"
-        elif kind == "AStock" and len(code) == 6 and code.startswith(("0", "3", "6")):
-            exchange = "SSE" if code.startswith("6") else "SZSE"
+        elif (kind == "AStock" and re.fullmatch(r"[036]\d{5}", code)
+              or kind == "Fund" and cn_exchange(code) and is_etf(code) and "ETF" in raw.get("Name", "").upper()):
+            exchange = cn_exchange(code)
+            if raw.get("MktNum") != ("1" if exchange == "SSE" else "0"):
+                continue
             symbol = f"{code}.{'SS' if exchange == 'SSE' else 'SZ'}"
         else:
             continue
         results.append({"symbol": symbol, "description": raw.get("Name") or code,
-                        "displaySymbol": symbol, "exchange": exchange, "type": "Common Stock"})
+                        "displaySymbol": symbol, "exchange": exchange, "type": "ETF" if kind == "Fund" else "Common Stock"})
     return {"result": results[:int(limit)]}
 
 
@@ -93,7 +119,7 @@ def baostock_history(code, start, end, adjust):
     if session.error_code != "0":
         raise ValueError("BaoStock login failed")
     try:
-        symbol = f"{'sh' if code.startswith('6') else 'sz'}.{code}"
+        symbol = f"{'sh' if cn_exchange(code) == 'SSE' else 'sz'}.{code}"
         rs = bs.query_history_k_data_plus(symbol, "date,open,high,low,close,volume,amount",
                                          start_date=start, end_date=end, frequency="d",
                                          adjustflag={"none": "3", "forward": "2", "backward": "1"}[adjust])
@@ -119,19 +145,23 @@ def search_tx(query, limit):
         market, code, name, _, kind = parts[:5]
         if market == "hk" and kind == "GP" and code.isdigit() and len(code) <= 5:
             symbol, exchange = f"{code.zfill(5)}.HK", "HKEX"
-        elif market in ("sh", "sz") and kind == "GP-A" and len(code) == 6:
+        elif (market in ("sh", "sz") and cn_exchange(code) == ("SSE" if market == "sh" else "SZSE")
+              and (kind == "GP-A" and not is_etf(code) or kind == "ETF" and is_etf(code))):
             symbol, exchange = f"{code}.{'SS' if market == 'sh' else 'SZ'}", "SSE" if market == "sh" else "SZSE"
         else:
             continue
         results.append({"symbol": symbol, "description": name, "displaySymbol": symbol,
-                        "exchange": exchange, "type": "Common Stock"})
+                        "exchange": exchange, "type": "ETF" if kind == "ETF" else "Common Stock"})
     return {"result": results[:int(limit)]}
 
 
 def ak_history(code, start, end, adjust):
     import akshare as ak
-    frame = ak.stock_zh_a_hist(symbol=code, period="daily", start_date=start.replace("-", ""),
+    fetch = ak.fund_etf_hist_em if is_etf(code) else ak.stock_zh_a_hist
+    frame = fetch(symbol=code, period="daily", start_date=start.replace("-", ""),
                              end_date=end.replace("-", ""), adjust={"none": "", "forward": "qfq", "backward": "hfq"}[adjust])
+    if frame.empty:
+        raise ValueError("No history")
     fields = {"open": "开盘", "high": "最高", "low": "最低", "close": "收盘", "volume": "成交量", "amount": "成交额"}
     rows = [{"date": str(raw["日期"]), **{key: number(raw.get(field)) for key, field in fields.items()}}
             for raw in frame.to_dict("records")]
@@ -143,9 +173,11 @@ def ak_history(code, start, end, adjust):
 
 def ak_history_tx(code, start, end, adjust):
     import akshare as ak
-    frame = ak.stock_zh_a_hist_tx(symbol=f"{'sh' if code.startswith('6') else 'sz'}{code}",
+    frame = ak.stock_zh_a_hist_tx(symbol=f"{'sh' if cn_exchange(code) == 'SSE' else 'sz'}{code}",
                                 start_date=start.replace("-", ""), end_date=end.replace("-", ""),
                                 adjust={"none": "", "forward": "qfq", "backward": "hfq"}[adjust], timeout=3)
+    if frame.empty:
+        raise ValueError("No history")
     rows = [{"date": str(raw["date"]), **{key: number(raw.get(key)) for key in
             ("open", "high", "low", "close", "volume", "amount")}} for raw in frame.to_dict("records")]
     return {"symbol": code, "provider": "akshare/tencent", "adjust": adjust, "interval": "1d", "data": rows}
