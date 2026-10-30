@@ -147,15 +147,16 @@ def search_tx(query, limit):
         if len(parts) < 5:
             continue
         market, code, name, _, kind = parts[:5]
+        etf = kind in ("ETF", "QDII-ETF")
         if market == "hk" and kind == "GP" and code.isdigit() and len(code) <= 5:
             symbol, exchange = f"{code.zfill(5)}.HK", "HKEX"
         elif (market in ("sh", "sz") and cn_exchange(code) == ("SSE" if market == "sh" else "SZSE")
-              and (kind == "GP-A" and not is_etf(code) or kind == "ETF" and is_etf(code))):
+              and (kind == "GP-A" and not is_etf(code) or etf and is_etf(code))):
             symbol, exchange = f"{code}.{'SS' if market == 'sh' else 'SZ'}", "SSE" if market == "sh" else "SZSE"
         else:
             continue
         results.append({"symbol": symbol, "description": name, "displaySymbol": symbol,
-                        "exchange": exchange, "type": "ETF" if kind == "ETF" else "Common Stock"})
+                        "exchange": exchange, "type": "ETF" if etf else "Common Stock"})
     return {"result": results[:int(limit)]}
 
 

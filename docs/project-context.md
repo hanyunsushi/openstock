@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## QDII-ETF搜索（2026-10-30，待发布）
+
+补齐腾讯QDII-ETF资产类型，159632/513500归为ETF；空主源继续备用，非空目录缓存一天、已查询空目录仅60秒，全源失败仍503。仅Adapter更新，Web/Console和用户记录保持；合同归[行情](../.llm-wiki/modules/market-data.md)。
+
 ## 独立站自选股紧凑菜单（2026-10-30，已发布）
 
 独立站股票子项统一普通32px单行菜单、16px正圆Logo与公司名，长名称省略、title保留全称，移除代码第二行；触摸44px命中沿既有token。路由、折叠、原Motion与用户数据保持，合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。

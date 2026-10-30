@@ -72,20 +72,29 @@ async def refresh(key: str, providers: list[str], args: list[str], ttl: int, tim
     except TimeoutError:
         raise HTTPException(503, "Market data adapter is busy")
     try:
+        empty_search = None
         for provider in providers:
             try:
                 result = await run_provider(provider, args, timeout)
-                if len(_cache) >= MAX_CACHE_ENTRIES:
-                    _cache.pop(next(iter(_cache)))
-                _cache[key] = (time.time() + ttl, time.time(), result)
-                _failures.pop(key, None)
-                return result
+                if key.startswith("search:") and not result.get("result"):
+                    empty_search = result
+                    continue
+                break
             except (RuntimeError, TimeoutError, ValueError, IndexError):
                 logger.warning("Market provider unavailable: %s", provider)
-        if len(_failures) >= MAX_CACHE_ENTRIES:
-            _failures.pop(next(iter(_failures)))
-        _failures[key] = time.time() + FAILURE_SECONDS
-        raise HTTPException(503, "Market data providers temporarily unavailable")
+        else:
+            if empty_search is None:
+                if len(_failures) >= MAX_CACHE_ENTRIES:
+                    _failures.pop(next(iter(_failures)))
+                _failures[key] = time.time() + FAILURE_SECONDS
+                raise HTTPException(503, "Market data providers temporarily unavailable")
+            result = empty_search
+            ttl = min(ttl, CACHE_SECONDS)
+        if len(_cache) >= MAX_CACHE_ENTRIES:
+            _cache.pop(next(iter(_cache)))
+        _cache[key] = (time.time() + ttl, time.time(), result)
+        _failures.pop(key, None)
+        return result
     finally:
         _slots.release()
 

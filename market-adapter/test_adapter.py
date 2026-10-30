@@ -90,10 +90,10 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(mock.call_args.args[:3], ("quote:US:AAPL", ["tencent_quote"], ["US", "AAPL"]))
 
     def test_etf_search_on_both_providers_excludes_other_funds_and_bad_markets(self):
-        response = 'v_hint="sh~510300~沪深300ETF~hs300~ETF^sz~159915~创业板ETF~cyb~ETF^sz~161725~白酒LOF~bj~LOF^sh~159915~错市场ETF~bad~ETF"'
+        response = 'v_hint="sh~510300~沪深300ETF~hs300~ETF^sz~159915~创业板ETF~cyb~ETF^sz~159632~纳斯达克ETF华安~nsdketfha~QDII-ETF^sh~513500~标普500ETF博时~bp500etfbs~QDII-ETF^sz~161725~白酒LOF~bj~LOF^sz~161130~纳斯达克LOF~nsdklof~QDII-LOF^sh~159915~错市场ETF~bad~ETF"'
         with patch.object(providers, "http_get", return_value=response):
             rows = providers.search_tx("ETF", "15")["result"]
-        self.assertEqual([(r["symbol"], r["type"]) for r in rows], [("510300.SS", "ETF"), ("159915.SZ", "ETF")])
+        self.assertEqual([(r["symbol"], r["type"]) for r in rows], [("510300.SS", "ETF"), ("159915.SZ", "ETF"), ("159632.SZ", "ETF"), ("513500.SS", "ETF")])
         data = [{"Code": c, "Name": n, "Classify": k, "MktNum": m} for c, n, k, m in [
             ("510300", "沪深300ETF", "Fund", "1"), ("159915", "创业板ETF", "Fund", "0"),
             ("161725", "白酒LOF", "Fund", "0"), ("510300", "场外ETF联接", "OTCFUND", "150"),
@@ -101,6 +101,34 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(providers, "http_get", return_value=json.dumps({"QuotationCodeTable": {"Data": data}})):
             rows = providers.search("ETF", "15")["result"]
         self.assertEqual([(r["symbol"], r["type"]) for r in rows], [("510300.SS", "ETF"), ("159915.SZ", "ETF"), ("600519.SS", "Common Stock")])
+
+    async def test_empty_search_uses_backup_and_caches_nonempty_result(self):
+        result = {"result": [{"symbol": "159632.SZ", "type": "ETF", "description": "纳斯达克ETF华安"}]}
+        with patch.object(app, "run_provider", new=AsyncMock(side_effect=[{"result": []}, result])) as mock:
+            self.assertEqual(await app.search("159632", 15), result)
+            self.assertEqual(await app.search("159632", 15), result)
+        self.assertEqual([call.args[0] for call in mock.call_args_list], ["search_tx", "search"])
+        self.assertGreater(app._cache["search:159632:15"][0], time.time() + 86000)
+
+    async def test_both_empty_searches_return_empty_with_short_cache(self):
+        with patch.object(app, "run_provider", new=AsyncMock(return_value={"result": []})) as mock:
+            self.assertEqual(await app.search("unmatched", 15), {"result": []})
+            self.assertEqual(await app.search("unmatched", 15), {"result": []})
+        self.assertEqual(mock.call_count, 2)
+        self.assertLessEqual(app._cache["search:UNMATCHED:15"][0], time.time() + app.CACHE_SECONDS)
+        self.assertNotIn("search:UNMATCHED:15", app._failures)
+
+    async def test_empty_search_survives_backup_failure(self):
+        with patch.object(app, "run_provider", new=AsyncMock(side_effect=[{"result": []}, TimeoutError()])):
+            self.assertEqual(await app.search("unmatched", 15), {"result": []})
+        self.assertLessEqual(app._cache["search:UNMATCHED:15"][0], time.time() + app.CACHE_SECONDS)
+
+    async def test_search_failures_remain_errors(self):
+        with patch.object(app, "run_provider", new=AsyncMock(side_effect=TimeoutError())):
+            with self.assertRaises(HTTPException) as caught:
+                await app.search("159632", 15)
+        self.assertEqual(caught.exception.status_code, 503)
+        self.assertNotIn("search:159632:15", app._cache)
 
     def test_etf_quotes_use_actual_exchange_and_preserve_decimal_prices(self):
         fields = [""] * 46
