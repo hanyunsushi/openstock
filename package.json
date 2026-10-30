@@ -15,7 +15,9 @@
     "index:build": "node scripts/index-frontend.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "docs:sync": "node scripts/sync-project-docs.mjs",
-    "verify": "npm test && npm run typecheck && npm run index:build && npm run docs:check"
+    "verify": "npm test && npm run typecheck && npm run index:build && npm run docs:check",
+    "test:adapter": "cd market-adapter && python3 -m unittest discover -v",
+    "test:market:live": "python3 market-adapter/check_live.py"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.10",

@@ -1,5 +1,6 @@
 import { decryptBinanceCredentials, signBinanceQuery, type EncryptedBinanceCredentials } from '@/lib/binance-credentials';
 import {BINANCE_ACCOUNT_ENDPOINTS,BinanceAccountError,loadBinanceAccounts,type BinanceAccountKind} from '@/lib/binance-accounts';
+import { identifyInstrument } from '@/lib/instruments';
 import type {BinancePortfolioData} from '@/lib/binance-portfolio-types';
 
 const BINANCE_API = 'https://api.binance.com';
@@ -15,10 +16,8 @@ type BinanceApiRestrictions = Record<string, unknown> & { enableReading?: unknow
 let priceCache: { fetchedAt: number; prices: Map<string, number> } | null = null;
 
 function parsePair(symbol: string) {
-    const value = symbol.trim().toUpperCase();
-    const match = /^BINANCE:([A-Z0-9]{2,20})$/.exec(value);
-    if (!match) return null;
-    return match[1];
+    const item = identifyInstrument(symbol);
+    return item?.market === 'crypto' ? item.code : null;
 }
 
 async function publicPrices() {
@@ -53,18 +52,21 @@ export async function getBinancePublicQuote(symbol: string, ttlSeconds = 15) {
         });
         if (!response.ok) return null;
         const row = await response.json() as {
-            lastPrice?: string; priceChange?: string; priceChangePercent?: string;
+            symbol?:string; lastPrice?: string; priceChange?: string; priceChangePercent?: string;
             highPrice?: string; lowPrice?: string; openPrice?: string; prevClosePrice?: string; closeTime?: number;
         };
         const number = (value?: string) => {
-            const parsed = Number(value);
+            const parsed = value == null || value === '' ? NaN : Number(value);
             return Number.isFinite(parsed) ? parsed : undefined;
         };
+        const now = Date.now();
+        const current = number(row.lastPrice);
+        if (row.symbol !== pair || !current || current <= 0 || !Number.isFinite(row.closeTime) || row.closeTime! > now+300_000 || now-row.closeTime! > 14*86400_000) return null;
         return {
-            c: number(row.lastPrice), d: number(row.priceChange), dp: number(row.priceChangePercent),
+            c: current, d: number(row.priceChange), dp: number(row.priceChangePercent),
             h: number(row.highPrice), l: number(row.lowPrice), o: number(row.openPrice),
             pc: number(row.prevClosePrice), t: row.closeTime ? Math.floor(row.closeTime / 1000) : undefined,
-            currency: pair.endsWith('USDT') ? 'USDT' : pair.endsWith('BTC') ? 'BTC' : pair.endsWith('ETH') ? 'ETH' : 'BNB',
+            currency: identifyInstrument(symbol)!.currency,
             exchange: 'BINANCE', provider: 'binance', delayed: false, fetchedAt: Math.floor(Date.now() / 1000), stale: false,
         };
     } catch {

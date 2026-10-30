@@ -11,7 +11,7 @@ describe('live quote provider routing', () => {
         vi.mocked(getSession).mockResolvedValue({user:{id:'test-user'}} as Awaited<ReturnType<typeof getSession>>);
         const row={symbol:'510300.SS',description:'沪深300ETF华泰柏瑞',type:'ETF',exchange:'SSE'};
         const fetchMock=vi.fn().mockImplementation(async(url:string)=>new Response(JSON.stringify(
-            url.includes('/search?')?{result:[row]}:{c:4.2,dp:1.25,currency:'CNY',name:row.description,exchange:'SSE',provider:'tencent'}
+            url.includes('/search?')?{result:[row]}:{code:'510300',t:Math.floor(Date.now()/1000),c:4.2,dp:1.25,currency:'CNY',name:row.description,exchange:'SSE',provider:'tencent'}
         ),{status:200}));
         vi.stubGlobal('fetch',fetchMock);
         expect(await searchStocks('510300')).toEqual([expect.objectContaining({symbol:row.symbol,name:row.description,type:'ETF',exchange:'SSE'})]);
@@ -22,14 +22,14 @@ describe('live quote provider routing', () => {
 
     it('uses public Binance quotes in the same batch path as other supported symbols', async () => {
         const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
-            lastPrice: '67000',
+            symbol:'BTCUSDT', lastPrice: '67000',
             priceChange: '1000',
             priceChangePercent: '1.5',
             highPrice: '68000',
             lowPrice: '65000',
             openPrice: '66000',
             prevClosePrice: '66000',
-            closeTime: 1_792_588_800_000,
+            closeTime: Date.now(),
         }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
         vi.stubGlobal('fetch', fetchMock);
 
@@ -50,7 +50,7 @@ describe('live quote provider routing', () => {
 
 describe('US stock quote fallback',()=>{
     afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();vi.restoreAllMocks();});
-    const quote={c:348.91,dp:1.48,currency:'USD',name:'Apple Inc.',exchange:'NASDAQ',marketCap:5092055344000,delayed:true,provider:'tencent'};
+    const quote={code:'AAPL',t:Math.floor(Date.now()/1000),c:348.91,dp:1.48,currency:'USD',name:'Apple Inc.',exchange:'NASDAQ',marketCap:5092055344000,delayed:true,provider:'tencent'};
     it('uses the adapter for US prices and profiles when Finnhub is not configured',async()=>{
         vi.resetModules();vi.stubEnv('FINNHUB_API_KEYS','');
         const fetchMock=vi.fn().mockImplementation(async()=>Response.json(quote));vi.stubGlobal('fetch',fetchMock);
@@ -68,10 +68,34 @@ describe('US stock quote fallback',()=>{
     });
     it('keeps successful Finnhub stock quotes as the primary source',async()=>{
         vi.resetModules();vi.stubEnv('FINNHUB_API_KEYS','test-key');
-        const fetchMock=vi.fn().mockResolvedValue(Response.json({c:350,dp:2}));vi.stubGlobal('fetch',fetchMock);
+        const fetchMock=vi.fn().mockResolvedValue(Response.json({c:350,pc:350/1.02,d:350-350/1.02,dp:2,t:Math.floor(Date.now()/1000)}));vi.stubGlobal('fetch',fetchMock);
         const actions=await import('@/lib/actions/finnhub.actions');
         expect((await actions.getLiveQuotes(['AAPL'])).AAPL).toMatchObject({c:350,dp:2});
         expect(fetchMock).toHaveBeenCalledTimes(1);
         expect(fetchMock.mock.calls[0][0]).toContain('https://finnhub.io');
+    });
+});
+
+describe('source failure semantics',()=>{
+    afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();vi.unstubAllEnvs();vi.restoreAllMocks();});
+    it('does not present a source outage as an empty search',async()=>{
+        vi.resetModules();vi.stubEnv('FINNHUB_API_KEYS','');vi.spyOn(console,'error').mockImplementation(()=>{});
+        vi.stubGlobal('fetch',vi.fn().mockImplementation(async()=>Response.json({}, {status:503})));
+        const auth=await import('@/lib/better-auth/auth');vi.mocked(auth.getSession).mockResolvedValue({user:{id:'test'}} as Awaited<ReturnType<typeof auth.getSession>>);
+        const actions=await import('@/lib/actions/finnhub.actions');
+        await expect(actions.searchStocks('159632')).rejects.toThrow('temporarily unavailable');
+    });
+    it('expires fallback prices by the original fetch time instead of renewing them forever',async()=>{
+        vi.resetModules();vi.stubEnv('FINNHUB_API_KEYS','test');vi.spyOn(console,'error').mockImplementation(()=>{});
+        vi.useFakeTimers();const now=Date.now();vi.setSystemTime(now);
+        let healthy=true;
+        vi.stubGlobal('fetch',vi.fn().mockImplementation(async(url:string)=>url.startsWith('https://finnhub.io') && healthy
+            ? Response.json({c:100,pc:98,d:2,dp:2/98*100,t:Math.floor(now/1000)}) : Response.json({}, {status:503})));
+        const actions=await import('@/lib/actions/finnhub.actions');
+        const first=await actions.getQuote('AAPL',15);expect(first?.c).toBe(100);
+        healthy=false;vi.setSystemTime(now+16_000);
+        expect(await actions.getQuote('AAPL',15)).toMatchObject({stale:true,fetchedAt:first?.fetchedAt});
+        vi.setSystemTime(now+601_000);
+        expect(await actions.getQuote('AAPL',15)).toBeNull();
     });
 });

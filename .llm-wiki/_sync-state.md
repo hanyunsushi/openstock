@@ -3,12 +3,12 @@ title: 当前文档同步证据
 updated: 2026-10-30
 ---
 
-基准源码：71f1c3e34d300df7a33442b273fcfb15231dec66。
+基准源码：3760d37；本工作树为市场识别/检索/来源选择系统候选。
 
-- lib报价与组合：行情模块、个人组合、数据流和缓存合同。
-- market-adapter美股快照：行情API及系统结构。
-- components标的涨跌说明：个人组合；前端指南更新美股备用说明。
-- 验证与部署：agent.md权威源及change-release-20261030.json回执。
-- 未纳入无关工作树改动：guides/setup.md。
+- instrument-contract、instruments、quote-quality：行情模块、符号缓存合同与行情API。
+- Adapter搜索/来源状态/快照/日线验证：行情模块；共享JSON/Python/TS回归及实网矩阵入口。
+- 统一持仓目录复核、币安公有pair与自选缺失值：个人组合模块与行情系统。
+- CI/discovery范围：验证指南；运行候选事实：agent.md权威源。
+- 保留无关工作树guides/setup.md，不纳入本批提交。
 
-验证：195项JS、12项Adapter、类型/lint/构建/CI及真实桌面会话；文档链接由docs:check核对。
+验证：262应用测试/4跳过、26适配器测试、TypeScript、104TSX117locator零缺口。隔离实网矩阵与发布验收进行中，不能据单测推断生产。

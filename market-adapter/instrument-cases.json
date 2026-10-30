@@ -1,0 +1,297 @@
+[
+  {
+    "input": "600519",
+    "market": "CN",
+    "canonical": "SSE:600519"
+  },
+  {
+    "input": "SSE:600519",
+    "market": "CN",
+    "canonical": "SSE:600519"
+  },
+  {
+    "input": "600519.SS",
+    "market": "CN",
+    "canonical": "SSE:600519"
+  },
+  {
+    "input": "600519.CN",
+    "market": "CN",
+    "canonical": "SSE:600519"
+  },
+  {
+    "input": "688981",
+    "market": "CN",
+    "canonical": "SSE:688981"
+  },
+  {
+    "input": "SSE:688981",
+    "market": "CN",
+    "canonical": "SSE:688981"
+  },
+  {
+    "input": "688981.SS",
+    "market": "CN",
+    "canonical": "SSE:688981"
+  },
+  {
+    "input": "688981.CN",
+    "market": "CN",
+    "canonical": "SSE:688981"
+  },
+  {
+    "input": "300750",
+    "market": "CN",
+    "canonical": "SZSE:300750"
+  },
+  {
+    "input": "SZSE:300750",
+    "market": "CN",
+    "canonical": "SZSE:300750"
+  },
+  {
+    "input": "300750.SZ",
+    "market": "CN",
+    "canonical": "SZSE:300750"
+  },
+  {
+    "input": "300750.CN",
+    "market": "CN",
+    "canonical": "SZSE:300750"
+  },
+  {
+    "input": "301269",
+    "market": "CN",
+    "canonical": "SZSE:301269"
+  },
+  {
+    "input": "SZSE:301269",
+    "market": "CN",
+    "canonical": "SZSE:301269"
+  },
+  {
+    "input": "301269.SZ",
+    "market": "CN",
+    "canonical": "SZSE:301269"
+  },
+  {
+    "input": "301269.CN",
+    "market": "CN",
+    "canonical": "SZSE:301269"
+  },
+  {
+    "input": "159632",
+    "market": "CN",
+    "canonical": "SZSE:159632"
+  },
+  {
+    "input": "SZSE:159632",
+    "market": "CN",
+    "canonical": "SZSE:159632"
+  },
+  {
+    "input": "159632.SZ",
+    "market": "CN",
+    "canonical": "SZSE:159632"
+  },
+  {
+    "input": "159632.CN",
+    "market": "CN",
+    "canonical": "SZSE:159632"
+  },
+  {
+    "input": "513500",
+    "market": "CN",
+    "canonical": "SSE:513500"
+  },
+  {
+    "input": "SSE:513500",
+    "market": "CN",
+    "canonical": "SSE:513500"
+  },
+  {
+    "input": "513500.SS",
+    "market": "CN",
+    "canonical": "SSE:513500"
+  },
+  {
+    "input": "513500.CN",
+    "market": "CN",
+    "canonical": "SSE:513500"
+  },
+  {
+    "input": "00700",
+    "market": "HK",
+    "canonical": "HKEX:00700"
+  },
+  {
+    "input": "HKEX:00700",
+    "market": "HK",
+    "canonical": "HKEX:00700"
+  },
+  {
+    "input": "00700.HK",
+    "market": "HK",
+    "canonical": "HKEX:00700"
+  },
+  {
+    "input": "82800",
+    "market": "HK",
+    "canonical": "HKEX:82800"
+  },
+  {
+    "input": "HKEX:82800",
+    "market": "HK",
+    "canonical": "HKEX:82800"
+  },
+  {
+    "input": "82800.HK",
+    "market": "HK",
+    "canonical": "HKEX:82800"
+  },
+  {
+    "input": "AAPL",
+    "market": "US",
+    "canonical": "AAPL"
+  },
+  {
+    "input": "NASDAQ:AAPL",
+    "market": "US",
+    "canonical": "AAPL"
+  },
+  {
+    "input": "SPY",
+    "market": "US",
+    "canonical": "SPY"
+  },
+  {
+    "input": "AMEX:SPY",
+    "market": "US",
+    "canonical": "SPY"
+  },
+  {
+    "input": "BRK.B",
+    "market": "US",
+    "canonical": "BRK.B"
+  },
+  {
+    "input": "NYSE:BRK.B",
+    "market": "US",
+    "canonical": "BRK.B"
+  },
+  {
+    "input": "BRK-B",
+    "market": "US",
+    "canonical": "BRK.B"
+  },
+  {
+    "input": "",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "../../AAPL",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "600519.SZ",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "159632.SS",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "SSE:159632",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "SZSE:513500",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "399001.SZ",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "161725.SZ",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "110001.SS",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "430047.CN",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "007000.HK",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "13005.HK",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "90000.HK",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "0.HK",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "VOD.L",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "BHP.AX",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "TSX:RY",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "AAPL.HK",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "SSE:000001",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "AAPL.XX",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "AAPL..B",
+    "market": null,
+    "canonical": null
+  },
+  {
+    "input": "123456789",
+    "market": null,
+    "canonical": null
+  }
+]

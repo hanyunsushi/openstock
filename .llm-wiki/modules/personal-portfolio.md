@@ -94,3 +94,5 @@ Console 正文通过 provider 继承变量，portal 只修改应用专属 overla
 - [前端设计](../guides/frontend-design.md)
 - [Console 接入](console-microfrontend.md)
 - [开发配置](../guides/setup.md)
+
+手动持仓保存会用原始完整代码重新查上市目录，以canonical身份核对并采用目录名称；不能只凭客户端公司名证明标的存在。无合格匹配422，目录服务故障503，均不写库。既有持仓数据保持；新建与更新仍按session用户隔离。共享识别/来源/缺失涨跌合同见[行情系统](market-data.md)。

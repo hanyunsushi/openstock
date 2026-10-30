@@ -1,5 +1,5 @@
 import type { LiveQuote } from '@/hooks/useLiveQuotes';
-import { normalizeChinaSymbol } from '@/lib/china-symbols';
+import { identifyInstrument } from '@/lib/instruments';
 import type {BinanceAccountKind,BinanceAccountStatus,BinanceFuturesPosition} from '@/lib/binance-accounts';
 
 export type ManualHolding = { symbol: string; company: string; shares: number };
@@ -16,12 +16,8 @@ export type PortfolioSnapshot = {
     binanceAccounts?:BinanceAccountStatus[];futuresPositions?:BinanceFuturesPosition[];
 };
 export function normalizeHoldingSymbol(input: string) {
-    const symbol = input.trim().toUpperCase().replace(/^(NASDAQ|NYSE|AMEX):/, '');
-    const hk = /^(?:HKEX:)?(\d{1,5})(?:\.HK)?$/.exec(symbol);
-    if (hk) return `HKEX:${hk[1].padStart(5, '0')}`;
-    const cn = normalizeChinaSymbol(symbol);
-    if (cn) return cn;
-    if (/^[A-Z][A-Z0-9.-]{0,14}$/.test(symbol)) return symbol;
+    const item = identifyInstrument(input);
+    if (item && item.market !== 'crypto') return item.canonical;
     throw new Error('Choose a supported US, China A-share or Hong Kong stock.');
 }
 export function parseHolding(input: unknown): ManualHolding {

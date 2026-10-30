@@ -1,3 +1,4 @@
+import { validateQuote } from '@/lib/quote-quality';
 export type AdapterQuote = {
     c?: number;
     d?: number;
@@ -26,7 +27,7 @@ type AdapterSearchResult = {
 };
 
 const ADAPTER_URL = (process.env.MARKET_DATA_ADAPTER_URL || 'http://market-adapter:8000').replace(/\/$/, '');
-const FETCH_TIMEOUT_MS = Number(process.env.MARKET_DATA_ADAPTER_TIMEOUT_MS || 12_000);
+const FETCH_TIMEOUT_MS = Number(process.env.MARKET_DATA_ADAPTER_TIMEOUT_MS || 18_000);
 
 async function adapterFetch<T>(path: string): Promise<T | null> {
     try {
@@ -42,10 +43,11 @@ async function adapterFetch<T>(path: string): Promise<T | null> {
     }
 }
 
-export const getAdapterQuote = (symbol: string) =>
-    adapterFetch<AdapterQuote>(`/quote?symbol=${encodeURIComponent(symbol)}`);
+export const getAdapterQuote = async (symbol: string) =>
+    validateQuote(await adapterFetch<AdapterQuote>(`/quote?symbol=${encodeURIComponent(symbol)}`), symbol, 'adapter');
 
 export const searchAdapterStocks = async (query: string) => {
     const data = await adapterFetch<{ result?: AdapterSearchResult[] }>(`/search?q=${encodeURIComponent(query)}`);
-    return Array.isArray(data?.result) ? data.result : [];
+    if (!data || !Array.isArray(data.result)) throw new Error('Search directories unavailable');
+    return data.result;
 };

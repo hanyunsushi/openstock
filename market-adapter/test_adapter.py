@@ -18,19 +18,20 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         app._failures.clear()
         app._inflight.clear()
         app._slots = asyncio.Semaphore(4)
+        app._provider_health.clear()
 
     async def test_deduplicates_parallel_requests(self):
         async def provider(*args):
             await asyncio.sleep(0.01)
             return {"c": 123}
         with patch.object(app, "run_provider", side_effect=provider) as mock:
-            values = await asyncio.gather(*[app.load("quote:CN:600519", ["test"], []) for _ in range(8)])
+            values = await asyncio.gather(*[app.load("generic:test", ["test"], []) for _ in range(8)])
             self.assertEqual(values, [{"c": 123}] * 8)
             self.assertEqual(mock.call_count, 1)
 
     async def test_fallback_failure_cooldown_and_stale_expiry(self):
         with patch.object(app, "run_provider", new=AsyncMock(side_effect=[TimeoutError(), {"c": 42}])) as mock:
-            self.assertEqual(await app.load("quote:CN:600519", ["first", "backup"], []), {"c": 42})
+            self.assertEqual(await app.load("generic:fallback", ["first", "backup"], []), {"c": 42})
             self.assertEqual(mock.call_count, 2)
         app._cache["quote:CN:600519"] = (0, time.time(), {"c": 42})
         with patch.object(app, "run_provider", new=AsyncMock(side_effect=TimeoutError())) as mock:
@@ -68,6 +69,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
 
     def test_us_quote_identity_currency_cap_and_new_york_daylight_saving(self):
         fields = [""] * 47
+        fields[35] = "USD"
         for i, value in {1: "苹果", 2: "AAPL.OQ", 3: "348.91", 4: "343.83", 5: "348.00", 31: "5.08", 32: "1.48", 45: "50920.55344", 46: "Apple Inc."}.items():
             fields[i] = value
         for day, utc_hour in [("2026-10-29", 20), ("2026-12-01", 21)]:
@@ -87,7 +89,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
     async def test_us_uses_only_public_stock_quote_provider(self):
         with patch.object(app, "load", new=AsyncMock(return_value={"c": 348.91})) as mock:
             await app.quote("AAPL")
-        self.assertEqual(mock.call_args.args[:3], ("quote:US:AAPL", ["tencent_quote"], ["US", "AAPL"]))
+        self.assertEqual(mock.call_args.args[:3], ("quote:US:AAPL", ["tencent_quote", "ak_quote"], ["US", "AAPL"]))
 
     def test_etf_search_on_both_providers_excludes_other_funds_and_bad_markets(self):
         response = 'v_hint="sh~510300~沪深300ETF~hs300~ETF^sz~159915~创业板ETF~cyb~ETF^sz~159632~纳斯达克ETF华安~nsdketfha~QDII-ETF^sh~513500~标普500ETF博时~bp500etfbs~QDII-ETF^sz~161725~白酒LOF~bj~LOF^sz~161130~纳斯达克LOF~nsdklof~QDII-LOF^sh~159915~错市场ETF~bad~ETF"'
@@ -105,23 +107,23 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
     async def test_empty_search_uses_backup_and_caches_nonempty_result(self):
         result = {"result": [{"symbol": "159632.SZ", "type": "ETF", "description": "纳斯达克ETF华安"}]}
         with patch.object(app, "run_provider", new=AsyncMock(side_effect=[{"result": []}, result])) as mock:
-            self.assertEqual(await app.search("159632", 15), result)
-            self.assertEqual(await app.search("159632", 15), result)
+            self.assertEqual((await app.search("159632", 15))["result"][0]["symbol"], "159632.SZ")
+            self.assertEqual((await app.search("159632", 15))["result"][0]["symbol"], "159632.SZ")
         self.assertEqual([call.args[0] for call in mock.call_args_list], ["search_tx", "search"])
         self.assertGreater(app._cache["search:159632:15"][0], time.time() + 86000)
 
     async def test_both_empty_searches_return_empty_with_short_cache(self):
         with patch.object(app, "run_provider", new=AsyncMock(return_value={"result": []})) as mock:
-            self.assertEqual(await app.search("unmatched", 15), {"result": []})
-            self.assertEqual(await app.search("unmatched", 15), {"result": []})
+            self.assertEqual((await app.search("159999", 15))["result"], [])
+            self.assertEqual((await app.search("159999", 15))["result"], [])
         self.assertEqual(mock.call_count, 2)
-        self.assertLessEqual(app._cache["search:UNMATCHED:15"][0], time.time() + app.CACHE_SECONDS)
-        self.assertNotIn("search:UNMATCHED:15", app._failures)
+        self.assertLessEqual(app._cache["search:159999:15"][0], time.time() + app.CACHE_SECONDS)
+        self.assertNotIn("search:159999:15", app._failures)
 
     async def test_empty_search_survives_backup_failure(self):
         with patch.object(app, "run_provider", new=AsyncMock(side_effect=[{"result": []}, TimeoutError()])):
-            self.assertEqual(await app.search("unmatched", 15), {"result": []})
-        self.assertLessEqual(app._cache["search:UNMATCHED:15"][0], time.time() + app.CACHE_SECONDS)
+            self.assertEqual((await app.search("159999", 15))["result"], [])
+        self.assertLessEqual(app._cache["search:159999:15"][0], time.time() + app.CACHE_SECONDS)
 
     async def test_search_failures_remain_errors(self):
         with patch.object(app, "run_provider", new=AsyncMock(side_effect=TimeoutError())):
@@ -131,7 +133,8 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("search:159632:15", app._cache)
 
     def test_etf_quotes_use_actual_exchange_and_preserve_decimal_prices(self):
-        fields = [""] * 46
+        fields = [""] * 62
+        fields[61] = "ETF"
         for code, prefix in [("510300", "sh"), ("159915", "sz")]:
             fields[1:6] = ["ETF", code, "4.217", "4.2", "4.21"]
             with patch.object(providers, "http_get", return_value='v_quote="' + "~".join(fields) + '";') as mock:
@@ -157,7 +160,9 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["data"][0]["volume"], 1200)
 
     def test_tencent_quote_units_and_trade_timestamp(self):
-        fields = [""] * 46
+        fields = [""] * 76
+        fields[75] = "HKD"
+        fields[63] = "GP"
         for index, value in {1: "腾讯控股", 2: "00700", 3: "425.8", 4: "424.8", 5: "428.4",
                              30: "2026/10/12 16:08:24", 31: "1", 32: "0.24", 33: "430.4", 34: "423.4", 45: "38716.3433"}.items():
             fields[index] = value
@@ -177,7 +182,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         response = 'v_hint="sh~000847~指数~zs~ZS^hk~00700~\\u817e\\u8baf\\u63a7\\u80a1~txkg~GP^hk~13005~认购证~qz~QZ^us~tme.n~腾讯音乐~tme~GP"'
         with patch.object(providers, "http_get", return_value=response):
             results = providers.search_tx("腾讯", "15")["result"]
-        self.assertEqual([item["symbol"] for item in results], ["00700.HK"])
+        self.assertEqual([item["symbol"] for item in results], ["00700.HK", "TME"])
         self.assertEqual(results[0]["description"], "腾讯控股")
 
 

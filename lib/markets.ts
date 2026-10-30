@@ -5,8 +5,7 @@
 //     others block only the candle chart (see CHART_BLOCKED_EXCHANGES in lib/utils.ts).
 // Adding a market = adding an entry here with symbols from an exchange that renders in embeds.
 
-import { isInternationalSymbol } from "@/lib/utils";
-import { normalizeChinaSymbol } from '@/lib/china-symbols';
+import { identifyInstrument } from '@/lib/instruments';
 
 export type MarketId = 'us' | 'cn' | 'hk' | 'in' | 'de' | 'ca' | 'au' | 'crypto' | 'fx';
 
@@ -173,16 +172,15 @@ export const marketForCountry = (country?: string | null): MarketId => COUNTRY_M
 
 // Finnhub free can price (and so alert on) US listings and Binance pairs only.
 export const hasFinnhubQuotes = (symbol: string) => {
-    const upper = symbol.toUpperCase();
-    if (hasAdapterQuotes(symbol)) return false;
-    if (upper.startsWith('BINANCE:')) return true;
-    return !upper.includes(':') && !isInternationalSymbol(upper);
+    const market = identifyInstrument(symbol)?.market;
+    return market === 'US' || market === 'crypto';
 };
 
-// The internal AKShare adapter covers mainland China and Hong Kong symbols.
-// Keep this separate from Finnhub coverage because alerts still use Finnhub.
-export const hasAdapterQuotes = (symbol: string) =>
-    /^(\d{1,5}\.HK|HKEX:\d{1,5})$/i.test(symbol.trim()) || normalizeChinaSymbol(symbol) !== null;
+// Keep CN/HK routing separate because alerts still use Finnhub coverage.
+export const hasAdapterQuotes = (symbol: string) => {
+    const market = identifyInstrument(symbol)?.market;
+    return market === 'CN' || market === 'HK';
+};
 
 export const hasOpenStockQuotes = (symbol: string) => hasFinnhubQuotes(symbol) || hasAdapterQuotes(symbol);
 

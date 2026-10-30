@@ -30,7 +30,7 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
 
     const rows = baseRows.map((r) => {
         const q = live[r.symbol];
-        return q?.c ? { ...r, price: q.c, change: q.d ?? r.change, changePercent: q.dp ?? r.changePercent } : r;
+        return q?.c ? { ...r, price: q.c, change: q.d ?? null, changePercent: q.dp ?? null, currency:q.currency || r.currency } : r;
     });
 
     if (rows.length === 0) {
@@ -78,7 +78,7 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
                                 <PriceFlash value={row.price} className="px-1">{row.price ? <Money value={row.price} currency={row.currency}/> : '—'}</PriceFlash>
                             </td>
                             <td className="is-num"><ChangePill value={row.price ? row.changePercent : null} locale={numberLocale} /></td>
-                            <td className="is-num text-muted-foreground">{row.price ? <Money value={row.change} currency={row.currency} signed/> : '—'}</td>
+                            <td className="is-num text-muted-foreground">{row.price && row.change != null ? <Money value={row.change} currency={row.currency} signed/> : '—'}</td>
                             <td className="is-num text-muted-foreground">{row.marketCap ? <Money value={row.marketCap*1e6} currency={row.currency} compact/> : '—'}</td>
                             <td>
                                 <div className="flex items-center justify-end gap-1">

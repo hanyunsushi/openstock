@@ -75,7 +75,7 @@ const ZH: Record<string, string> = {
     'Configure the Authentik OIDC discovery URL, client ID and client secret on the server. Local password and social sign-in are disabled.': '请由服务器管理员配置 Authentik OIDC Discovery URL、Client ID 和 Client Secret。本地密码及其他登录方式均已关闭。',
     'Unable to start single sign-on. Try again or contact the administrator.': '无法启动单点登录，请重试或联系管理员。',
     'Search by company or symbol': '按公司名称或代码搜索', 'No results found': '没有找到结果', 'Loading': '正在加载',
-    'Searching': '搜索中', 'Nothing matches “{query}”': '没有匹配“{query}”的结果', 'No stocks available': '暂无股票', 'Results': '搜索结果', 'Popular': '热门股票', 'Common Stock': '普通股',
+    'Searching': '搜索中', 'Nothing matches “{query}”': '没有匹配“{query}”的结果', 'No stocks available': '暂无股票', 'Results': '搜索结果', 'Popular': '热门股票', 'Common Stock': '普通股', 'Listed Security': '上市证券',
     'Live': '实时', 'Delayed': '延迟', 'Snapshot': '行情快照', 'Stale': '数据陈旧',
     'Open': '开盘价', 'Day range': '当日区间', 'Prev close': '昨收', 'Market cap': '市值', 'First trade of the session': '本交易时段首笔成交价',
     'Low to high': '最低至最高', 'Last session': '上一交易日', 'Set alert': '设置提醒', 'Add to watchlist': '添加到自选', 'Remove from watchlist': '从自选移除',

@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "usSymbolPattern": "^[A-Z][A-Z0-9]{0,9}(?:[.-][A-Z])?$",
+  "foreignSuffixes": [
+    "AS",
+    "AT",
+    "AX",
+    "BA",
+    "BK",
+    "BO",
+    "BR",
+    "CN",
+    "CO",
+    "DE",
+    "F",
+    "HE",
+    "HK",
+    "IL",
+    "IS",
+    "JK",
+    "JO",
+    "KL",
+    "KQ",
+    "KS",
+    "L",
+    "LS",
+    "MC",
+    "MI",
+    "MX",
+    "NS",
+    "NZ",
+    "OL",
+    "PA",
+    "PR",
+    "SA",
+    "SH",
+    "SI",
+    "SS",
+    "ST",
+    "SW",
+    "SZ",
+    "T",
+    "TA",
+    "TO",
+    "TW",
+    "TWO",
+    "V",
+    "VI",
+    "WA"
+  ],
+  "china": {
+    "SSE": {
+      "pattern": "^(?:6[08][0-9]{4}|5[0-9]{5})$",
+      "stockPattern": "^6[08][0-9]{4}$",
+      "prefix": "sh",
+      "suffix": "SS",
+      "secid": "1"
+    },
+    "SZSE": {
+      "pattern": "^(?:00[0-3][0-9]{3}|30[01][0-9]{3}|159[0-9]{3})$",
+      "stockPattern": "^(?:00[0-3]|30[01])[0-9]{3}$",
+      "prefix": "sz",
+      "suffix": "SZ",
+      "secid": "0"
+    }
+  },
+  "tencent": {
+    "stockTypes": [
+      "GP-A",
+      "GP-A-KCB",
+      "GP-A-CYB"
+    ],
+    "etfTypes": [
+      "ETF",
+      "QDII-ETF"
+    ],
+    "usExchanges": {
+      "OQ": "NASDAQ",
+      "N": "NYSE",
+      "AM": "AMEX"
+    }
+  },
+  "eastmoney": {
+    "stockTypes": [
+      "AStock",
+      "23"
+    ],
+    "usExchanges": {
+      "105": "NASDAQ",
+      "106": "NYSE",
+      "107": "AMEX"
+    }
+  },
+  "capabilities": {
+    "CN": {
+      "search": [
+        "tencent",
+        "eastmoney"
+      ],
+      "quote": [
+        "tencent",
+        "eastmoney"
+      ],
+      "history": [
+        "tencent",
+        "eastmoney",
+        "baostock"
+      ],
+      "types": [
+        "Common Stock",
+        "ETF"
+      ],
+      "currency": [
+        "CNY"
+      ]
+    },
+    "HK": {
+      "search": [
+        "tencent",
+        "eastmoney"
+      ],
+      "quote": [
+        "tencent",
+        "eastmoney"
+      ],
+      "history": [],
+      "types": [
+        "Listed Security"
+      ],
+      "currency": [
+        "HKD",
+        "CNY",
+        "USD"
+      ]
+    },
+    "US": {
+      "search": [
+        "nasdaq-directory",
+        "tencent",
+        "eastmoney",
+        "finnhub"
+      ],
+      "quote": [
+        "finnhub",
+        "tencent",
+        "eastmoney"
+      ],
+      "history": [],
+      "types": [
+        "Common Stock",
+        "ETF",
+        "Listed Security"
+      ],
+      "currency": [
+        "USD"
+      ]
+    },
+    "crypto": {
+      "search": [],
+      "quote": [
+        "binance"
+      ],
+      "history": [],
+      "types": [
+        "Spot"
+      ],
+      "currency": [
+        "pair quote asset"
+      ]
+    }
+  },
+  "widgetOnly": [
+    "BSE",
+    "NSE",
+    "XETR",
+    "TSX",
+    "ASX",
+    "FX",
+    "LSE",
+    "TSE"
+  ],
+  "excluded": [
+    "OTC funds",
+    "LOF",
+    "QDII-LOF",
+    "B shares",
+    "indices",
+    "bonds",
+    "warrants",
+    "options",
+    "futures",
+    "unverified provider types"
+  ]
+}

@@ -9,6 +9,8 @@ import { getSession } from '@/lib/better-auth/auth';
 import { getAdapterQuote, searchAdapterStocks, type AdapterQuote } from '@/lib/market-adapter';
 import { hasAdapterQuotes } from '@/lib/markets';
 import { getBinancePublicQuote } from '@/lib/binance';
+import { identifyInstrument, rankSearchCandidates } from '@/lib/instruments';
+import { validateQuote, needsQuoteBackup, bestQuote } from '@/lib/quote-quality';
 
 const FINNHUB_BASE_URL = 'https://finnhub.io/api/v1';
 // Key pool: each free key has its own 60 req/min, so N keys = N x the quota. Rotated per request.
@@ -65,13 +67,13 @@ const FINNHUB_EXCHANGE_SUFFIXES = new Set([
 // Thrown instead of calling Finnhub while an endpoint is in its failure cool-down; not worth logging again.
 class RecentFailure extends Error {}
 const logFailure = (what: string, symbol: string, e: unknown) => {
-    if (!(e instanceof RecentFailure)) console.error(`Error fetching ${what} for`, symbol, e);
+    if (!(e instanceof RecentFailure)) console.error(`Market source unavailable: Finnhub ${what}`, symbol);
 };
 
 let activeRequests = 0;
 const waitingForSlot: (() => void)[] = [];
 const inFlight = new Map<string, Promise<unknown>>();
-const responseCache = new Map<string, { value: unknown; freshUntil: number; failed?: boolean }>();
+const responseCache = new Map<string, { value: unknown; freshUntil: number; fetchedAt: number; failed?: boolean; stale?: boolean }>();
 
 async function withSlot<T>(run: () => Promise<T>): Promise<T> {
     if (activeRequests >= MAX_IN_FLIGHT_PER_KEY * Math.max(1, FINNHUB_KEYS.length)) await new Promise<void>((resolve) => waitingForSlot.push(resolve));
@@ -109,8 +111,7 @@ function request<T>(url: string, ttl = 0): Promise<T> {
         pending = withSlot(async () => {
             const res = await fetchWithKeyPool(url, ttl);
             if (!res.ok) {
-                const text = await res.text().catch(() => '');
-                throw new Error(`Fetch failed ${res.status}: ${text}`);
+                throw new Error(`Finnhub HTTP ${res.status}`);
             }
             return (await res.json()) as T;
         }).finally(() => inFlight.delete(url));
@@ -119,36 +120,41 @@ function request<T>(url: string, ttl = 0): Promise<T> {
     return pending;
 }
 
-// Stale-while-revalidate: after the first fetch nobody waits on Finnhub; expired entries
-// are served instantly and refreshed in the background.
+// Bounded fallback: expired entries refresh before being served as explicitly stale.
 async function fetchJSON<T>(url: string, revalidateSeconds = 0): Promise<T> {
     if (!revalidateSeconds) return request<T>(url);
 
-    const store = (entry: { value: unknown; freshUntil: number; failed?: boolean }) => {
+    const store = (entry: { value: unknown; freshUntil: number; fetchedAt: number; failed?: boolean; stale?: boolean }) => {
         if (responseCache.size >= MAX_CACHE_ENTRIES) responseCache.delete(responseCache.keys().next().value!);
         responseCache.set(url, entry);
     };
     const refresh = () => request<T>(url, revalidateSeconds).then(
         (value) => {
-            store({ value, freshUntil: Date.now() + revalidateSeconds * 1000 });
-            return value;
+            store({ value, freshUntil: Date.now() + revalidateSeconds * 1000, fetchedAt:Date.now() });
+            return (url.includes('/quote?') ? {...value as object, fetchedAt:Math.floor(Date.now()/1000)} : value) as T;
         },
         (error) => {
             // A stalling endpoint fails fast for a minute instead of costing every visitor the full timeout.
             // A stale value keeps being served, but its next refresh also waits out the cool-down.
             const existing = responseCache.get(url);
             store(existing && !existing.failed
-                ? { value: existing.value, freshUntil: Date.now() + FAILURE_TTL_MS }
-                : { value: null, freshUntil: Date.now() + FAILURE_TTL_MS, failed: true });
+                ? { value: existing.value, freshUntil: Date.now() + FAILURE_TTL_MS, fetchedAt:existing.fetchedAt, stale:true }
+                : { value: null, freshUntil: Date.now() + FAILURE_TTL_MS, fetchedAt:Date.now(), failed: true });
             throw error;
         },
     );
 
     const hit = responseCache.get(url);
-    if (!hit || (hit.failed && hit.freshUntil < Date.now())) return refresh();
-    if (hit.failed) throw new RecentFailure(`Finnhub request failed recently: ${url.split('?')[0]}`);
-    if (hit.freshUntil < Date.now()) refresh().catch(() => { /* keep serving the stale value */ });
-    return hit.value as T;
+    const quoteRequest = url.includes('/quote?');
+    if (!hit || hit.failed && hit.freshUntil < Date.now()) return refresh();
+    if (hit.failed) throw new RecentFailure('Finnhub endpoint cooling down');
+    if (hit.freshUntil < Date.now()) {
+        try { return await refresh(); } catch { /* fallback retains the original fetch time */ }
+    }
+    const current = responseCache.get(url)!;
+    const maxAge = quoteRequest ? 600_000 : 2*86400_000;
+    if (current.stale && Date.now()-current.fetchedAt > maxAge) throw new RecentFailure('Cached source result expired');
+    return (quoteRequest ? {...current.value as object, fetchedAt:Math.floor(current.fetchedAt/1000), stale:current.stale === true} : current.value) as T;
 }
 
 function getExchangeLabel(symbol: string, exchange?: string) {
@@ -167,18 +173,21 @@ function getExchangeLabel(symbol: string, exchange?: string) {
 }
 
 export async function getQuote(symbol: string, revalidateSeconds = 0) {
-    if (symbol.toUpperCase().startsWith('BINANCE:')) return getBinancePublicQuote(symbol, revalidateSeconds);
-    if (hasAdapterQuotes(symbol)) return getAdapterQuote(symbol);
-    if (FINNHUB_KEYS.length === 0 && hasFinnhubQuotes(symbol)) return getAdapterQuote(symbol);
+    const item = identifyInstrument(symbol);
+    if (!item) return null;
+    if (item.market === 'crypto') return getBinancePublicQuote(item.canonical, revalidateSeconds);
+    if (item.market !== 'US') return getAdapterQuote(symbol);
+    const listing = item.exchange !== 'US' ? await getAdapterQuote(symbol) : undefined;
+    if (listing === null) return null;
+    if (FINNHUB_KEYS.length === 0) return listing || getAdapterQuote(symbol);
     try {
-        const url = `${FINNHUB_BASE_URL}/quote?symbol=${encodeURIComponent(symbol)}`;
-        // Real-time by default; shared views pass a short cache to stay inside Finnhub's 60 req/min
-        const quote = await fetchJSON<FinnhubQuote>(url, revalidateSeconds);
-        if (quote?.c != null && Number.isFinite(quote.c) && quote.c > 0) return quote;
+        const url = `${FINNHUB_BASE_URL}/quote?symbol=${encodeURIComponent(item.code)}`;
+        const quote = validateQuote(await fetchJSON<FinnhubQuote>(url, revalidateSeconds), symbol, 'finnhub');
+        if (quote) return needsQuoteBackup(quote) ? bestQuote(quote, listing || await getAdapterQuote(symbol)) : quote;
     } catch (e) {
         logFailure('quote', symbol, e);
     }
-    return hasFinnhubQuotes(symbol) ? getAdapterQuote(symbol) : null;
+    return getAdapterQuote(symbol);
 }
 
 // Shared, short-lived quotes for anything shown live on screen (pages and /api/quotes)
@@ -191,10 +200,9 @@ export async function getLiveQuotes(symbols: string[]) {
 }
 
 export async function getCompanyProfile(symbol: string) {
-    if (symbol.toUpperCase().startsWith('BINANCE:')) {
-        const ticker = symbol.slice('BINANCE:'.length).toUpperCase();
-        return { currency: ticker.endsWith('USDT') ? 'USDT' : 'USD', exchange: 'BINANCE', name: ticker, ticker };
-    }
+    const item = identifyInstrument(symbol);
+    if (!item) return null;
+    if (item.market === 'crypto') return {currency:item.currency, exchange:'BINANCE', name:item.code, ticker:item.code};
     if (hasAdapterQuotes(symbol)) {
         const quote = await getAdapterQuote(symbol);
         return quote ? {
@@ -206,13 +214,13 @@ export async function getCompanyProfile(symbol: string) {
         } : null;
     }
     // Profiles exist for stocks Finnhub free covers; crypto pairs and non-US listings have none
-    if (symbol.includes(':') || !hasFinnhubQuotes(symbol)) return null;
+    if (item.market !== 'US') return null;
     if (FINNHUB_KEYS.length > 0) {
         try {
-            const url = `${FINNHUB_BASE_URL}/stock/profile2?symbol=${encodeURIComponent(symbol)}`;
+            const url = `${FINNHUB_BASE_URL}/stock/profile2?symbol=${encodeURIComponent(item.code)}`;
             // Cache profile for 24 hours
             const profile = await fetchJSON<FinnhubCompanyProfile>(url, 86400);
-            if (profile?.name) return profile;
+            if (profile?.name && profile.ticker?.toUpperCase() === item.code && profile.currency === 'USD') return profile;
         } catch (e) {
             logFailure('profile', symbol, e);
         }
@@ -227,7 +235,7 @@ export async function getWatchlistData(symbols: string[]) {
 
     // Fetch quotes and profiles in parallel
     const promises = symbols.map(async (sym) => {
-        const covered = hasFinnhubQuotes(sym) || hasAdapterQuotes(sym);
+        const covered = identifyInstrument(sym) !== null;
         const [quote, profile] = covered
             ? await Promise.all([getLiveQuotes([sym]).then((result) => result[sym] as AdapterQuote | null), getCompanyProfile(sym)])
             : [null, null];
@@ -235,8 +243,8 @@ export async function getWatchlistData(symbols: string[]) {
         return {
             symbol: sym,
             price: quote?.c || 0,
-            change: quote?.d || 0,
-            changePercent: quote?.dp || 0,
+            change: quote?.d ?? null,
+            changePercent: quote?.dp ?? null,
             currency: quote?.currency || profile?.currency || (sym.startsWith('BINANCE:') ? 'USDT' : sym.startsWith('HKEX:') ? 'HKD' : /^(SSE|SZSE):/.test(sym) ? 'CNY' : 'USD'),
             name: profile?.name || sym,
             logo: profile?.logo,
@@ -345,14 +353,16 @@ export const searchStocks = cache(async (query?: string): Promise<StockWithWatch
             if (!(await getSession())?.user) return [];
             const [finnhub, adapter] = await Promise.allSettled([
                 FINNHUB_KEYS.length > 0
-                    ? fetchJSON<FinnhubSearchResponse>(`${FINNHUB_BASE_URL}/search?q=${encodeURIComponent(trimmed)}`, 1800)
+                    ? fetchJSON<FinnhubSearchResponse>(`${FINNHUB_BASE_URL}/search?q=${encodeURIComponent(identifyInstrument(trimmed)?.code || trimmed)}`, 1800)
                     : Promise.resolve({ result: [] }),
                 searchAdapterStocks(trimmed),
             ]);
+            if (adapter.status === 'rejected' && (FINNHUB_KEYS.length === 0 || finnhub.status === 'rejected')) throw new Error('Search sources unavailable');
             results = [
                 ...(adapter.status === 'fulfilled' ? adapter.value : []),
                 ...(finnhub.status === 'fulfilled' && Array.isArray(finnhub.value.result) ? finnhub.value.result : []),
-            ].filter((candidate, index, all) => all.findIndex((item) => item.symbol === candidate.symbol) === index);
+            ].filter((candidate) => identifyInstrument(candidate.symbol)?.market !== 'crypto');
+            results = rankSearchCandidates(trimmed, results.map(r => ({...r, type:r.type === 'ETP' ? 'ETF' : r.type})));
         }
 
         const mapped: StockWithWatchlistStatus[] = results
@@ -374,8 +384,8 @@ export const searchStocks = cache(async (query?: string): Promise<StockWithWatch
             .slice(0, 15);
 
         return mapped;
-    } catch (err) {
-        console.error('Error in stock search:', err);
-        return [];
+    } catch {
+        console.error('Stock search sources unavailable');
+        throw new Error('Search is temporarily unavailable.');
     }
 });

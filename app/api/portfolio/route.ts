@@ -3,6 +3,7 @@ import { getSession } from '@/lib/better-auth/auth';
 import { connectToDatabase } from '@/database/mongoose';
 import { Holding } from '@/database/models/holding.model';
 import { normalizeHoldingSymbol, parseHolding } from '@/lib/holdings';
+import { searchStocks } from '@/lib/actions/finnhub.actions';
 import { getPortfolioSnapshot } from '@/lib/portfolio.server';
 import { privateHeaders, requireSameOrigin } from '@/lib/microfrontend-http';
 export async function GET() {
@@ -16,9 +17,13 @@ export async function PUT(request:NextRequest) {
     const session=await getSession();
     if(!session?.user)return NextResponse.json({error:'Unauthorized'},{status:401,headers:privateHeaders});
     let holding;
-    try {holding=parseHolding(await request.json());}
+    let requested = '';
+    try {const input=await request.json();holding=parseHolding(input);requested=input.symbol;}
     catch(error){return NextResponse.json({error:error instanceof Error?error.message:'Invalid holding.'},{status:400,headers:privateHeaders});}
     try {
+        const listing=(await searchStocks(requested)).find(row=>normalizeHoldingSymbol(row.symbol)===holding.symbol);
+        if(!listing)return NextResponse.json({error:'Unable to verify this listing. Search and select the security again.'},{status:422,headers:privateHeaders});
+        holding.company=listing.name;
         await connectToDatabase();
         await Holding.findOneAndUpdate({userId:session.user.id,symbol:holding.symbol},{$set:holding},{upsert:true,runValidators:true});
         return NextResponse.json({success:true},{headers:privateHeaders});

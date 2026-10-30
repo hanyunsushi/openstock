@@ -1,11 +1,10 @@
-"""Internal stock data API with bounded, isolated provider calls."""
+"""Internal market API: verified identities, source isolation and bounded degradation."""
 from __future__ import annotations
 
 import asyncio
 import json
 import logging
 import os
-import re
 import sys
 import time
 from datetime import date
@@ -13,9 +12,10 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
-from providers import cn_exchange, is_etf
+from instruments import CONTRACT, identify, is_etf, merge_search, search_query
+from quality import validate_quote, quote_rank, needs_backup, validate_history
 
-app = FastAPI(title="OpenStock Market Data Adapter", version="1.2.0")
+app = FastAPI(title="OpenStock Market Data Adapter", version="2.0.0")
 CACHE_SECONDS = max(15, int(os.getenv("AKSHARE_CACHE_SECONDS", "60")))
 FETCH_TIMEOUT_SECONDS = max(1, float(os.getenv("AKSHARE_FETCH_TIMEOUT_SECONDS", "4")))
 FAILURE_SECONDS = 30
@@ -24,33 +24,20 @@ MAX_CACHE_ENTRIES = 1000
 _cache: dict[str, tuple[float, float, Any]] = {}
 _failures: dict[str, float] = {}
 _inflight: dict[str, asyncio.Task] = {}
+_provider_health: dict[str, dict] = {}
 _slots = asyncio.Semaphore(4)
 logger = logging.getLogger("uvicorn.error")
 
 
 def market_and_code(symbol: str) -> tuple[str, str]:
-    value = symbol.strip().upper()
-    match = re.fullmatch(r"(?:(?:NASDAQ|NYSE|AMEX):)?([A-Z][A-Z0-9]{0,9}(?:[.-][A-Z])?)", value)
-    if match:
-        return "US", match[1]
-    match = re.fullmatch(r"(\d{1,5})\.HK|HKEX:(\d{1,5})", value)
-    if match:
-        return "HK", (match[1] or match[2]).zfill(5)
-    match = re.fullmatch(r"(\d{6})\.(SS|SZ|SH|CN)|(SSE|SZSE):(\d{6})", value)
-    if match:
-        code = match[1] or match[4]
-        if cn_exchange(code):
-            exchange = match[2] or match[3]
-            if exchange in ("SS", "SH", "SSE") and cn_exchange(code) != "SSE":
-                raise HTTPException(400, "Symbol does not belong to Shanghai")
-            if exchange in ("SZ", "SZSE") and cn_exchange(code) != "SZSE":
-                raise HTTPException(400, "Symbol does not belong to Shenzhen")
-            return "CN", code
-    raise HTTPException(400, "Use a supported US, Shanghai/Shenzhen or Hong Kong stock symbol")
+    item = identify(symbol)
+    if not item:
+        raise HTTPException(400, "Use a supported US, Shanghai/Shenzhen or Hong Kong security symbol")
+    return item['market'], item['code']
 
 
 async def run_provider(action: str, args: list[str], timeout: float) -> Any:
-    # A killed child closes blocked AKShare/BaoStock sockets too.
+    # A killed child closes blocked synchronous provider sockets too.
     process = await asyncio.create_subprocess_exec(
         sys.executable, str(Path(__file__).with_name("providers.py")), action, *args,
         stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
@@ -66,49 +53,121 @@ async def run_provider(action: str, args: list[str], timeout: float) -> Any:
             await process.communicate()
 
 
-async def refresh(key: str, providers: list[str], args: list[str], ttl: int, timeout: float) -> Any:
+async def call_provider(action, args, timeout, validate=lambda value: value):
+    # Cooldown is scoped by operation AND market, so a failed CN source cannot disable HK.
+    scope = action + ':' + (args[0] if args and args[0] in ('CN','HK','US') else 'global')
+    state = _provider_health.setdefault(scope, {'failures':0, 'calls':0, 'openUntil':0})
+    if state['openUntil'] > time.time(): raise RuntimeError('Source cooling down')
     try:
         await asyncio.wait_for(_slots.acquire(), 2)
     except TimeoutError:
         raise HTTPException(503, "Market data adapter is busy")
+    started = time.monotonic()
     try:
-        empty_search = None
-        for provider in providers:
-            try:
-                result = await run_provider(provider, args, timeout)
-                if key.startswith("search:") and not result.get("result"):
-                    empty_search = result
-                    continue
-                break
-            except (RuntimeError, TimeoutError, ValueError, IndexError):
-                logger.warning("Market provider unavailable: %s", provider)
+        state['calls'] += 1
+        raw = await run_provider(action, args, timeout)
+        if isinstance(raw, dict) and raw.get('error'): raise ValueError('No eligible source result')
+        result = validate(raw)
+        if isinstance(raw, dict) and 'filteredTypeCounts' in raw: state['filteredTypeCounts'] = raw['filteredTypeCounts']
+        state.update(failures=0, openUntil=0, lastSuccess=int(time.time()), status='available')
+        return result
+    except (ValueError, IndexError, KeyError, TypeError):
+        state['rejectedResults'] = state.get('rejectedResults', 0) + 1
+        raise
+    except (RuntimeError, TimeoutError):
+        state['failures'] += 1
+        state.update(status='unavailable', lastFailure=int(time.time()))
+        if state['failures'] >= 3: state['openUntil'] = time.time() + FAILURE_SECONDS
+        logger.warning('Market source unavailable: %s', scope)
+        raise
+    finally:
+        state['latencyMs'] = round((time.monotonic() - started) * 1000)
+        _slots.release()
+
+
+ERRORS = (RuntimeError, TimeoutError, ValueError, IndexError, KeyError, TypeError, HTTPException)
+
+
+def search_payload(raw):
+    if not isinstance(raw, dict) or not isinstance(raw.get('result'), list):
+        raise ValueError('Invalid search schema')
+    return raw
+
+
+async def refresh_search(query, limit, timeout):
+    normalized, identity, explicit = search_query(query)
+    if explicit and not identity:
+        return {'result':[], 'sources':[], 'partial':False}, CACHE_SECONDS
+    names = ['search_tx','search']
+    tasks = [call_provider(name, [normalized, '50'], timeout, search_payload) for name in names]
+    use_us = not (identity and identity['market'] in ('CN','HK'))
+    if use_us:
+        names.append('nasdaq-directory')
+        tasks.append(load('directory:US', ['us_directory'], [], ttl=86400, timeout=10))
+    responses = await asyncio.gather(*tasks, return_exceptions=True)
+    groups, statuses = [], []
+    directory = next((r for name,r in zip(names,responses) if name == 'nasdaq-directory' and not isinstance(r, BaseException)), None)
+    approved = {r['symbol'] for r in directory['result']} if directory else None
+    portal_codes = {row.get('symbol') for response in responses[:2] if not isinstance(response, BaseException) for row in response['result']}
+    for name, response in zip(names, responses):
+        success = not isinstance(response, BaseException)
+        statuses.append({'source':name, 'status':('stale' if response.get('stale') else 'available') if success else 'unavailable'})
+        if success:
+            rows = response['result']
+            if name == 'nasdaq-directory':
+                needle = normalized.upper()
+                rows = [r for r in rows if r['symbol'] in portal_codes or needle in r['symbol'].upper() or needle in r['description'].upper()]
+            elif approved is not None:
+                rows = [r for r in rows if not (identify(str(r.get('symbol',''))) or {}).get('market') == 'US' or r['symbol'] in approved]
+            groups.append(rows)
+    if not groups: raise HTTPException(503, 'Search directories temporarily unavailable')
+    rows = merge_search(query, groups, limit)
+    partial = any(s['status'] != 'available' for s in statuses)
+    return {'result':rows,'sources':statuses,'partial':partial}, CACHE_SECONDS if partial or not rows else 86400
+
+
+async def refresh(key: str, providers: list[str], args: list[str], ttl: int, timeout: float) -> Any:
+    try:
+        if key.startswith('search:'):
+            result, ttl = await refresh_search(args[0], int(args[1]), timeout)
         else:
-            if empty_search is None:
-                if len(_failures) >= MAX_CACHE_ENTRIES:
-                    _failures.pop(next(iter(_failures)))
-                _failures[key] = time.time() + FAILURE_SECONDS
-                raise HTTPException(503, "Market data providers temporarily unavailable")
-            result = empty_search
-            ttl = min(ttl, CACHE_SECONDS)
-        if len(_cache) >= MAX_CACHE_ENTRIES:
-            _cache.pop(next(iter(_cache)))
+            valid = []
+            for provider in providers:
+                try:
+                    def validate(raw):
+                        if key.startswith('quote:'): return validate_quote(raw, args[0], args[1])
+                        if key.startswith('history:'): return validate_history(raw, args[0], date.fromisoformat(args[1]), date.fromisoformat(args[2]), args[3])
+                        if key.startswith('directory:'): return search_payload(raw)
+                        return raw
+                    result = await call_provider(provider, args, timeout, validate)
+                    valid.append(result)
+                    if not key.startswith('quote:') or not needs_backup(result): break
+                except ERRORS:
+                    continue
+            if not valid: raise HTTPException(503, 'Market data providers temporarily unavailable')
+            result = max(valid, key=quote_rank) if key.startswith('quote:') else valid[0]
+        if len(_cache) >= MAX_CACHE_ENTRIES: _cache.pop(next(iter(_cache)))
         _cache[key] = (time.time() + ttl, time.time(), result)
         _failures.pop(key, None)
         return result
-    finally:
-        _slots.release()
+    except HTTPException:
+        if len(_failures) >= MAX_CACHE_ENTRIES: _failures.pop(next(iter(_failures)))
+        _failures[key] = time.time() + FAILURE_SECONDS
+        raise
 
 
 async def load(key: str, providers: list[str], args: list[str], ttl: int = CACHE_SECONDS,
                timeout: float = FETCH_TIMEOUT_SECONDS) -> Any:
     now = time.time()
     hit = _cache.get(key)
-    if hit and hit[0] > now:
-        return hit[2]
+    if hit and hit[0] > now: return hit[2]
+    def stale():
+        return {**hit[2], 'stale':True} if key.startswith(('quote:','directory:')) else hit[2]
+    # Listings may survive one additional day; price snapshots only ten minutes since fetch.
+    stale_limit = 86400 * 2 if key.startswith('directory:') else MAX_STALE_SECONDS
     if _failures.get(key, 0) > now:
-        if hit and now - hit[1] <= MAX_STALE_SECONDS:
-            return {**hit[2], "stale": True} if key.startswith("quote:") else hit[2]
-        raise HTTPException(503, "Market data provider is cooling down")
+        if hit and now - hit[1] <= stale_limit: return stale()
+        raise HTTPException(503, 'Market data provider is cooling down')
     pending = _inflight.get(key)
     if pending is None:
         pending = asyncio.create_task(refresh(key, providers, args, ttl, timeout))
@@ -117,45 +176,46 @@ async def load(key: str, providers: list[str], args: list[str], ttl: int = CACHE
     try:
         return await asyncio.shield(pending)
     except HTTPException:
-        if hit and time.time() - hit[1] <= MAX_STALE_SECONDS:
-            return {**hit[2], "stale": True} if key.startswith("quote:") else hit[2]
+        if hit and time.time() - hit[1] <= stale_limit: return stale()
         raise
 
 
-@app.get("/health")
-def health() -> dict[str, Any]:
-    return {"ok": True, "markets": ["US", "CN", "HK"], "cacheSeconds": CACHE_SECONDS,
-            "providerTimeoutSeconds": FETCH_TIMEOUT_SECONDS,
-            "providers": {"US": ["tencent"], "CN": ["tencent", "akshare/eastmoney"], "HK": ["tencent"],
-                          "dailyHistory": ["baostock", "akshare/tencent", "akshare/eastmoney"]},
-            "cachedRequests": len(_cache)}
+@app.get('/capabilities')
+def capabilities():
+    return CONTRACT
 
 
-@app.get("/quote")
-async def quote(symbol: str = Query(min_length=1, max_length=20)) -> dict[str, Any]:
+@app.get('/health')
+def health():
+    return {'ok':True, 'version':'2.0.0', 'contractVersion':CONTRACT['version'],
+            'cacheSeconds':CACHE_SECONDS, 'providerTimeoutSeconds':FETCH_TIMEOUT_SECONDS,
+            'cachedRequests':len(_cache), 'sources':_provider_health}
+
+
+@app.get('/quote')
+async def quote(symbol: str = Query(min_length=1, max_length=30)):
     market, code = market_and_code(symbol)
-    providers = ["tencent_quote", "ak_quote"] if market == "CN" else ["tencent_quote"]
-    return await load(f"quote:{market}:{code}", providers, [market, code])
+    result = await load(f'quote:{market}:{code}', ['tencent_quote','ak_quote'], [market, code])
+    requested = identify(symbol)
+    # Explicit exchange aliases must match the verified source listing.
+    if market == 'US' and requested['exchange'] != 'US':
+        family = lambda e: 'ARCA' if e in ('ARCA','NYSEARCA','AMEX') else e
+        if family(requested['exchange']) != family(result['exchange']): raise HTTPException(400, 'Listing exchange mismatch')
+    return result
 
 
-@app.get("/search")
-async def search(q: str = Query(default="", max_length=40),
-                 limit: int = Query(default=15, ge=1, le=50)) -> dict[str, Any]:
+@app.get('/search')
+async def search(q: str = Query(default='', max_length=80), limit: int = Query(default=15, ge=1, le=50)):
     query = q.strip()
-    if not query:
-        return {"result": []}
-    return await load(f"search:{query.upper()}:{limit}", ["search_tx", "search"], [query, str(limit)], ttl=86400, timeout=5)
+    if not query: return {'result':[]}
+    return await load(f'search:{query.upper()}:{limit}', [], [query,str(limit)], ttl=86400, timeout=5)
 
 
-@app.get("/history")
-async def history(symbol: str = Query(min_length=1, max_length=20),
-                  start: date = Query(), end: date = Query(),
-                  adjust: str = Query(default="none", pattern="^(none|forward|backward)$")) -> dict[str, Any]:
+@app.get('/history')
+async def history(symbol: str = Query(min_length=1, max_length=30), start: date = Query(), end: date = Query(),
+                  adjust: str = Query(default='none', pattern='^(none|forward|backward)$')):
     market, code = market_and_code(symbol)
-    if market != "CN":
-        raise HTTPException(400, "Daily history is available for Shanghai/Shenzhen stocks")
-    if end < start or (end - start).days > 3660:
-        raise HTTPException(400, "Use an ordered date range of at most ten years")
-    providers = ["ak_history_tx", "ak_history"] if is_etf(code) else ["baostock_history", "ak_history_tx", "ak_history"]
-    return await load(f"history:{code}:{start}:{end}:{adjust}", providers,
-                      [code, str(start), str(end), adjust], ttl=3600, timeout=15)
+    if market != 'CN': raise HTTPException(400, 'Native daily history is available for Shanghai/Shenzhen securities')
+    if end < start or (end-start).days > 3660: raise HTTPException(400, 'Use an ordered date range of at most ten years')
+    providers = ['ak_history_tx','ak_history'] if is_etf(code) else ['ak_history_tx','ak_history','baostock_history']
+    return await load(f'history:{code}:{start}:{end}:{adjust}', providers, [code,str(start),str(end),adjust], ttl=3600, timeout=15)
