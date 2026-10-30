@@ -6,9 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
-## 独立站自选股紧凑菜单（2026-10-30，待发布）
+## 独立站自选股紧凑菜单（2026-10-30，已发布）
 
-独立站股票子项改为普通32px单行菜单、16px正圆Logo与公司名，长名称省略；触摸命中44px。保留路由、折叠、原Motion与用户数据，仅更新Web；Console当前menu-a和Adapter保持。合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+独立站股票子项统一普通32px单行菜单、16px正圆Logo与公司名，长名称省略、title保留全称，移除代码第二行；触摸44px命中沿既有token。路由、折叠、原Motion与用户数据保持，合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
+干净源码 `d9719be346a7e7393e1cf82d99d2fdda9fdc1e1e` 已推送main/openstock-kreeper，Web `openstock-openstock:native-menu-d9719be`；OCI manifest `sha256:2a74ae789ca4a2000b0cb2e20ede5f3482ae0c7a9349b9350e50b2dbdf59de5e`、config `9c96fb8612eb`。Console仍menu-a、MFE仍93c2796，Adapter仍change-71f1c3e。仅Web替换；12容器healthy，其余11容器身份/镜像/启动/重启、三服务、全部正式挂载和服务器.env保持。
+
+195项应用/4跳过、12项Adapter、类型/定向lint、104TSX117locator零缺口、干净Next构建、8项候选、65公网页面/API/52个Next静态资源SHA、双入口OIDC及A/HK报价通过。线上真实会话确认Apple单行、32px行/16pxLogo/50%圆/cover/0padding，以及点击折叠和Enter展开；合成桌面与390px抽屉确认长名省略和选股跳转关闭。未写真实自选/持仓/偏好；物理触摸、OS低动态与其他引擎未新增验收。
+
+OpenStock恢复点 `20261030T072643Z`（Mongo dryRun）；Web保留rollback-20261030T072651Z、rollback-20261030T043848Z、rollback-20261030T041343Z；Adapter和Console保留集合保持。seal/apply仅清理本批暂存和最旧Web回滚tag，未删数据或卷；普通代码回滚不覆盖数据库。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-native-menu/` 含6文件基线、337文件源码和独立Web镜像；OCI manifest/config/10层及SHA核对，0700/0600、未另加密、未演练完整启动恢复。证据见[本批回执](../.llm-wiki/guides/native-menu-release-20261030.json)。下方为历史快照。
 
 ## Console自选股紧凑菜单（2026-10-30，已发布）
 

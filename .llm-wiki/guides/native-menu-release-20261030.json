@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-30",
+  "status": "published and verified",
+  "source": "d9719be346a7e7393e1cf82d99d2fdda9fdc1e1e",
+  "artifacts": {
+    "web": "openstock-openstock:native-menu-d9719be",
+    "manifest": "sha256:2a74ae789ca4a2000b0cb2e20ede5f3482ae0c7a9349b9350e50b2dbdf59de5e",
+    "config": "sha256:9c96fb8612eb5d805ddcd16aa37f3acc61d0cd1f56b6f03b14d69b438ad7da62",
+    "consoleUnchanged": "console-20261030-openstock-menu-a",
+    "consoleMfeSourceUnchanged": "93c2796de86c4ed1c9f1155d78ff773f3355726b",
+    "adapterUnchanged": "openstock-market-adapter:change-71f1c3e"
+  },
+  "behavior": {
+    "nativeSidebar": "32px normal menu row;16px circle/cover/no-padding logo; one company name; long names ellipsis and full title; no ticker subtitle.",
+    "touchTarget": "44px via existing coarse-pointer control-height token.",
+    "motionRoutesAndUserData": "Preserved."
+  },
+  "verification": {
+    "applicationTestsPassed": 195,
+    "skipped": 4,
+    "adapterTestsPassed": 12,
+    "typescript": true,
+    "targetedEslint": true,
+    "frontendIndex": {
+      "tsx": 104,
+      "locators": 117,
+      "gaps": 0
+    },
+    "cleanProductionBuild": true,
+    "canaryChecks": 8,
+    "publicChecks": 65,
+    "nextStaticFilesHashed": 52,
+    "oidc": "Both origins PKCE/nonce/host-only Secure HttpOnly cookies/invalid code refusal.",
+    "quotes": "Production Tencent positive SSE 600519 and HKEX 00700 quotes.",
+    "browser": {
+      "production": "Authenticated native page:32px row,16px loaded logo,50%circle,cover,0padding,Apple name only; parent click collapses;Enter expands.",
+      "synthetic": "Desktop and390px drawer: long name ellipsis,16px logo, single row; mobile selection navigates and closes drawer.",
+      "financialWrites": false,
+      "physicalTouchReducedMotionOtherEngines": false
+    }
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "allMountsUnchanged": true
+  },
+  "recovery": {
+    "baseline": "/home/ubuntu/oci-recovery/openstock/20261030T072643Z",
+    "mongoValidation": "mongorestore dryRun",
+    "webRollbacks": [
+      "openstock-openstock:rollback-20261030T072651Z",
+      "openstock-openstock:rollback-20261030T043848Z",
+      "openstock-openstock:rollback-20261030T041343Z"
+    ],
+    "adapter": "Current and three original rollbacks retained.",
+    "console": "Current menu-a and change-a/etf-a/circle-a retained unchanged.",
+    "privateCopy": "~/.local/share/oci-recovery/20261030-openstock-native-menu/",
+    "verified": {
+      "manifest": "sha256:2a74ae789ca4a2000b0cb2e20ede5f3482ae0c7a9349b9350e50b2dbdf59de5e",
+      "config": "sha256:9c96fb8612eb5d805ddcd16aa37f3acc61d0cd1f56b6f03b14d69b438ad7da62",
+      "runtimeImage": "sha256:2a74ae789ca4a2000b0cb2e20ede5f3482ae0c7a9349b9350e50b2dbdf59de5e",
+      "layersVerified": 10,
+      "revision": "d9719be346a7e7393e1cf82d99d2fdda9fdc1e1e",
+      "sourceFilesVerified": 337,
+      "baselineFilesVerified": 6,
+      "mongoDryRun": true,
+      "standaloneImageArchive": true,
+      "permissions": "0700/0600",
+      "separatelyEncrypted": false,
+      "fullRestoreStartupDrill": false
+    },
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-native-menu-20261030",
+    "cleanup": "Seal/apply removed one staging path and oldest Web rollback tag; no volume or database deletion.",
+    "databaseRestore": "Requires separate authorization; ordinary code rollback preserves user records."
+  }
+}
