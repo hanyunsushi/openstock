@@ -40,6 +40,13 @@ class IdentityTests(unittest.TestCase):
             self.assertEqual([r['symbol'] for r in providers.search('test','50')['result']],['688981.SS','AAPL'])
         with patch.object(providers,'http_get',return_value='{}'), self.assertRaises(ValueError): providers.search('test','50')
 
+    def test_official_etf_flag_overrides_underlying_asset_words(self):
+        nasdaq='Symbol|Security Name|Test Issue|ETF\n'+'\n'.join(f'T{i}|Company Common Stock|N|N' for i in range(500))+'\nPFF|iShares Preferred and Income Securities ETF|N|Y\nPREF|Issuer Preferred Stock|N|N\n'
+        other='ACT Symbol|Security Name|Exchange|Test Issue|ETF\n'+'\n'.join(f'X{i}|Company Common Stock|N|N|N' for i in range(500))
+        with patch.object(providers,'http_get',side_effect=[nasdaq,other]):rows=providers.us_directory()['result']
+        self.assertEqual(next(row for row in rows if row['symbol']=='PFF')['type'],'ETF')
+        self.assertFalse(any(row['symbol']=='PREF' for row in rows))
+
     def test_batch_parser_matches_each_identity_independent_of_response_order(self):
         cn=['']*83;us=['']*47
         for i,v in {1:'ETF',2:'159632',3:'2.434',4:'2.502',30:'20261030155845',61:'ETF'}.items():cn[i]=v

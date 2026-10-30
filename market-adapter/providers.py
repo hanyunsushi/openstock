@@ -220,7 +220,7 @@ def us_directory():
             symbol = raw.get('Symbol') or raw.get('ACT Symbol') or ''
             # Preferred shares, warrants, rights and units are outside native stock coverage.
             name = raw.get('Security Name') or ''
-            if re.search(r'\b(warrant|warrants|rights|units|preferred|preference|notes|bonds|debentures)\b', name, re.I): continue
+            if raw.get('ETF') != 'Y' and re.search(r'\b(warrant|warrants|rights|units|preferred|preference|notes|bonds|debentures)\b', name, re.I): continue
             if not re.fullmatch(CONTRACT['usSymbolPattern'], symbol): continue
             exchange = 'NASDAQ' if filename == 'nasdaqlisted' else {'N':'NYSE','A':'AMEX','P':'NYSEARCA','Z':'BATS','V':'IEX'}.get(raw.get('Exchange'))
             if not exchange: continue
