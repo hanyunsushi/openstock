@@ -1,9 +1,11 @@
 ---
 title: Console 原生 ESM 接入
-updated: 2026-10-29
+updated: 2026-10-30
 sources:
   - microfrontend/entry.tsx
   - microfrontend/actions.ts
+  - microfrontend/navigation-presentation.tsx
+  - lib/navigation.ts
   - components/ApplicationRuntime.tsx
   - components/views/DashboardView.tsx
   - app/api/microfrontend/bootstrap/route.ts
@@ -23,6 +25,10 @@ sources:
 `ApplicationRuntime` 提供本地路径、API 前缀、刷新与 portal；`scripts/microfrontend-css-scope.mjs` 将应用变量/reset/选择器包入 `.console-openstock-surface` 的原生 `@scope`。Radix portal 使用拥有独立 scope 的 overlay root，卸载同步清理 React、监听器和 portal。嵌入语言切换不修改宿主 `html.lang`。`WorkspaceActions` 的资源、语言和账户/退出通过 `.openstock-topbar-actions` 挂入宿主提供的 topbarTarget，并建立独立 scope；其 DropdownMenu 使用同一 overlay root。提供 target 时不再发布重复的 locale 顶栏按钮，未提供时保留 locale 动作桥。退出仍发出原 console-session-action，由宿主调用实例 logout；不修改宿主玻璃与其他项目控件。
 
 正文使用与独立站共用的 `PageTransition`，Data 等待标记只门控子应用正文，宿主顶栏/侧栏保持可见。圆角行情表、分组/时间滑块、SF图形与独立站共用源码；应用顶栏和portal也使用同一图形注册表。市场、语言、字体、第三方模块加载与卸载边界及本地图形发布限制见 [前端合同](../guides/frontend-design.md)。
+
+## 菜单发布
+
+`workspaceNavigation` 在bootstrap与独立站共享递归菜单；`navigation-presentation.tsx` 本地化每层文字，主要功能图形发布SF SVG，已内嵌股票Logo以iconImage发布。Console只接受至多32768字符、严格PNG base64的数据URL，拒绝外部URL/SVG数据；图形进入导航快照且不改变授权。Host仅对OpenStock保留已发布的总览名称，并对自选股分离页面点击与展开箭头；其他项目的首页/分类行为不变。
 
 ## HTTP 与认证边界
 

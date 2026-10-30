@@ -1,0 +1,137 @@
+{
+  "date": "2026-10-30",
+  "status": "published and verified",
+  "source": {
+    "openstock": "a5606b3e0f31390eca1189f6806bffdf9de5bbd1",
+    "host": "01ae33c87371ab1f5495e9749759698b9b74ae09",
+    "cleanGitArchives": true,
+    "ci": [
+      "https://github.com/hanyunsushi/openstock/actions/runs/40992990631",
+      "https://github.com/hanyunsushi/openstock/actions/runs/40992990653"
+    ],
+    "consoleCi": "No matching workflow runs; local 49 tests, typecheck and clean build passed"
+  },
+  "artifacts": {
+    "webTag": "openstock-openstock:details-a5606b3",
+    "manifest": "sha256:ec749fdc85c20c502048d62fe7d0a117a3b8b6c94df33e4e87d97ca2c0b04a0a",
+    "config": "sha256:09b44cbb606e8e811b938f6f914da9e49543c19d4c1ce0000f74ae95b1a562d8",
+    "console": "console-20261030-openstock-details-b",
+    "previous": "console-20261030-marketing-echarts-a",
+    "initialConsole": "console-20261030-openstock-details-a",
+    "initialOtherAppFilesPreserved": 1151,
+    "finalMetadataOnlyRetainedFiles": 1217,
+    "manifestFiles": 1220,
+    "hostSourceFieldCorrected": true,
+    "concurrentMarketingSource": "a6052b7f5ec04e9af54bd804d98072cad451d3c8"
+  },
+  "changes": [
+    "Native market color radio and language dropdown styling",
+    "Nested watchlist with independent route selection and disclosure; SF overview icon",
+    "Embedded company and cryptocurrency PNG logos in dashboard/watchlist/sidebar/portfolio/stock detail",
+    "EQ stock display identity normalization without mutating quantities, IDs or valuation",
+    "Shared semantic notice styling and bounded PNG host navigation snapshot bridge"
+  ],
+  "verification": {
+    "jsPassed": 181,
+    "jsSkipped": 4,
+    "adapterPassed": 7,
+    "consolePassed": 49,
+    "typescript": true,
+    "targetedEslint": true,
+    "frontendIndex": {
+      "files": 104,
+      "locators": 117,
+      "gaps": 0
+    },
+    "builds": [
+      "Next ARM64 image",
+      "Compiled MFE 1435 modules",
+      "Clean Console Host"
+    ],
+    "publicChecks": 84,
+    "publicHtml": "Cloudflare injects JSD into Host HTML; verify matching original asset references, origin manifest hash, and exact hashes for JS/CSS/fonts/images",
+    "oidc": "Both origins: PKCE S256, nonce, host-only Secure/HttpOnly cookies, invalid code rejected",
+    "providers": "Real Tencent A/HK positive quotes CNY/HKD",
+    "browser": {
+      "synthetic": [
+        "Desktop1280; Company/crypto/strict EQ identity and notice styling",
+        "390px real Console Shell drawer, parent page navigation, three loaded16px sidebar images",
+        "360/768 watchlist scrollWidth equals viewport; internal table scrolling",
+        "Language16px radius/12px padding, native radio and standalone disclosure verified"
+      ],
+      "productionReadOnly": [
+        "Real Binance Apple/SpaceX/Alphabet/NVIDIA names and stock logos visible",
+        "Known crypto images loaded; no visible EQ_ labels",
+        "Actual AAPL watchlist and sidebar logos loaded",
+        "Parent watchlist navigation and nested menu present",
+        "Semantic notice icons/styles;1167px no page overflow"
+      ],
+      "privateDataNotExported": true,
+      "financialWrites": false
+    }
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 10,
+    "concurrentMarketingRelease": true,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:ec749fdc85c20c502048d62fe7d0a117a3b8b6c94df33e4e87d97ca2c0b04a0a",
+    "revision": "a5606b3e0f31390eca1189f6806bffdf9de5bbd1",
+    "console": "console-20261030-openstock-details-b"
+  },
+  "recovery": {
+    "openstock": "/home/ubuntu/oci-recovery/openstock/20261030T024957Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261030T025004Z",
+    "mongoValidation": "mongorestore dryRun",
+    "webRollbacks": [
+      "rollback-20261030T025313Z",
+      "rollback-20261029T164015Z",
+      "rollback-20261029T144304Z"
+    ],
+    "adapter": "Current and three original historical tags retained",
+    "privateCopy": "~/.local/share/oci-recovery/20261030-openstock-details/",
+    "privateVerification": {
+      "manifest": "sha256:ec749fdc85c20c502048d62fe7d0a117a3b8b6c94df33e4e87d97ca2c0b04a0a",
+      "config": "sha256:09b44cbb606e8e811b938f6f914da9e49543c19d4c1ce0000f74ae95b1a562d8",
+      "runtimeImage": "sha256:ec749fdc85c20c502048d62fe7d0a117a3b8b6c94df33e4e87d97ca2c0b04a0a",
+      "layersVerified": 10,
+      "revision": "a5606b3e0f31390eca1189f6806bffdf9de5bbd1",
+      "sourceFilesVerified": 331,
+      "consoleFilesVerified": 1220,
+      "baselineManifestsVerified": 2,
+      "standaloneImageArchive": true,
+      "consoleRelease": "console-20261030-openstock-details-b",
+      "hostSource": "01ae33c87371ab1f5495e9749759698b9b74ae09",
+      "marketingSourcePreserved": "a6052b7f5ec04e9af54bd804d98072cad451d3c8"
+    },
+    "baselineFilesVerified": 11,
+    "permissions": "0700/0600",
+    "separatelyEncrypted": false,
+    "fullRestoreStartupDrill": false
+  },
+  "limits": [
+    "Unknown company or receipt-token logos use honest initial fallback",
+    "Missing price changes remain gray/—; native US Finnhub key remains absent",
+    "Binance futures access/IP restriction remains; no key permission changes",
+    "No physical touch, OS reduced-motion or additional browser-engine acceptance"
+  ],
+  "evidence": "work/details-review-20261030/ (synthetic only)",
+  "retention": {
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-details-20261030/",
+    "keptConsole": [
+      "console-20261030-openstock-details-b",
+      "console-20261030-marketing-echarts-a",
+      "console-20261030-openstock-details-a",
+      "console-20261030-openstock-currency-b"
+    ],
+    "verifiedManifestFiles": 4880,
+    "recursiveStaticReferences": 581,
+    "compatibilityFilesCompared": 464,
+    "precisePathsRemoved": 5,
+    "imageTagsRemoved": 3,
+    "sealThenApply": true,
+    "volumesDeleted": false
+  }
+}

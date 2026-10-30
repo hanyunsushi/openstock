@@ -6,6 +6,18 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## 导航与资产标识细节（2026-10-30，已发布）
+
+独立站与Console同步自选股子菜单、总览SF图形、行情配色radio、语言下拉及语义通知。企业与常用数字货币Logo优先内嵌，不再依赖缺失行情profile；EQ_股票显示去前缀、核实名称和公司Logo，原ID/数量/币安估值/热图面积不变。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)、[个人组合](../.llm-wiki/modules/personal-portfolio.md)及[Console接入](../.llm-wiki/modules/console-microfrontend.md)。
+
+OpenStock干净源码 `a5606b3e0f31390eca1189f6806bffdf9de5bbd1`，Host `01ae33c87371ab1f5495e9749759698b9b74ae09` 均已推送。Web `openstock-openstock:details-a5606b3`，OCI manifest `sha256:ec749fdc85c20c502048d62fe7d0a117a3b8b6c94df33e4e87d97ca2c0b04a0a`，config `09b44cbb606e`。Console最终 `console-20261030-openstock-details-b`，previous为并行营销版 `console-20261030-marketing-echarts-a`；先发布details-a保留其他应用1151文件，再从已保留本批Host/OpenStock的营销current派生，仅修正Host来源字段，1217非元数据文件原字节，1220项manifest通过。营销源码 `a6052b7` 保持；旧sources.host来源错误已更正，不能沿用ee10604解释本批Host。
+
+181项JS通过/4跳过、7项Adapter、49项Host、TypeScript/定向lint、104TSX/117 locator零缺口，干净Next ARM64/ESM/Host构建与OpenStock两条CI通过。公网84项检查涵盖Host与OpenStock资源，Cloudflare对HTML注入JSD按原资源引用验收，其余资源精确SHA；双入口PKCE/nonce/host-only Cookie/无效码拒绝及A/HK真实报价通过。编译MFE/实际Shell合成持仓验证390px手机抽屉与父菜单跳转、360/768px内滚和桌面；生产真实会话只读确认Apple/SpaceX/Alphabet/NVIDIA、股票/币种Logo、自选层级/AAPL与通知，无账户写入。未新增物理触摸、OS低动态或其他引擎验收。
+
+本批只替换OpenStock Web，12容器healthy；Mongo、Adapter与其他10容器/三服务/.env/正式挂载保持。营销在并行任务中先恢复备份重启、再发布自身新镜像，不能声称其运行身份未变。恢复点OpenStock `20261030T024957Z`（Mongo dryRun）与Console `20261030T025004Z`；普通代码回滚不覆盖数据库。Web三个回滚 `rollback-20261030T025313Z`、`rollback-20261029T164015Z`、`rollback-20261029T144304Z`，Adapter当前与三份原历史保持。Console保留当前加marketing-echarts-a/details-a/currency-b，4880项manifest、581递归引用和464兼容资源核对后seal/apply清理5路径/3重复或退役tag，Mongo ping通过。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-details/` 保存两份11文件基线、331文件源码、最终1220文件完整Console包和独立Web镜像；OCI index/config/10层及摘要核对、0700/0600、未另加密、未演练完整启动恢复。未知公司/LD收据Logo回退首字，缺涨跌保持灰色/—；既有US Finnhub缺key、币安合约访问限制保持。完整证据见[本批回执](../.llm-wiki/guides/details-release-20261030.json)。下方为历史快照。
+
 ## 账户显示货币（2026-10-30，已发布）
 
 个人设置新增“显示货币”，支持原币种及30种法币，按账户保存。资产/币安金额、股价、涨跌金额、市值及热力图文字统一参考换算，股数/百分比和估值权重保持。每日参考汇率、失败回退、第三方图表与提醒输入边界由[个人组合](../.llm-wiki/modules/personal-portfolio.md)管理。

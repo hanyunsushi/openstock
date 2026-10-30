@@ -1,11 +1,13 @@
 ---
 title: 个人组合账户与国际化
-updated: 2026-10-29
+updated: 2026-10-30
 sources:
   - app/api/portfolio/route.ts
   - app/api/preferences/route.ts
   - app/api/binance/portfolio/route.ts
   - lib/holdings.ts
+  - lib/asset-identity.ts
+  - components/CompanyLogo.tsx
   - lib/currency.ts
   - lib/exchange-rates.server.ts
   - app/api/exchange-rates/route.ts
@@ -58,6 +60,12 @@ sources:
 无现货交易对的资金账户资产（含 EQ 股票标识）优先保留币安返回的 btcValuation；当其为正且有 BTC/USDT 报价时换算USDT估值并除以净数量得到参考单价。已有现货价格优先，不用未知涨跌伪造0%，界面标注估值方法。BTC报价或供应商估值缺失时继续保留缺价；LD收据类资产不擅自按1美元计价，避免与Earn本金重复。
 
 公共 Binance ticker 与私人账户调用分离。公共 quote 可加入共享行情缓存，私人余额不缓存且不跨用户共享。统一持仓额外按已存在交易对分批查询 24hr ticker；跨 BTC/ETH/BNB 的涨跌按转换链乘积计算，缺失 ticker 保留估值但涨跌未知，USDT 对 USDT 为零。
+
+## 持仓显示身份
+
+`assetIdentity` 只在展示层把严格EQ_英文股票标识解析为stock，去掉前缀并使用已核实公司名称/内嵌Logo；未知公司保持代码，不猜名称。同一持仓的后台原始ID、数量、估值和分块权重均保持。股票与数字货币在汇总中分别计数；热图、详情与币安表统一显示，缺涨跌仍为灰色/—，不会拿股票公共报价冒充该账户回报。SPCX名称依据Yahoo公开EQUITY搜索结果核对，证据与品牌摘要在asset-logos-sources.json。
+
+普通公司标识兼容美股交易所前缀、A股.SS/.SZ与HK代码别名；BINANCE交易对按已知报价后缀解析基础币。热图按实际空间在大/紧凑方块显示32px/20pxLogo，极小块隐藏挤压文字与图片，但保留可访问名称和可选详情；详情与表格继续显示Logo。LD收据缺价边界不变。
 
 ## 显示货币
 

@@ -26,6 +26,8 @@ updated: 2026-10-30
 
 # 开发指南
 
+- [导航与资产标识发布验收](guides/details-release-20261030.json)
+
 - [账户显示货币发布验收](guides/currency-release-20261030.json)
 
 - [币安多账户发布验收](guides/binance-release-20261029.json)
