@@ -7,6 +7,7 @@ export type HoldingPosition = {
     id: string; source: 'manual' | 'binance'; symbol: string; company: string; quantity: number;
     currency: string; price: number | null; value: number | null; valueUsd: number | null;
     changePercent: number | null; quoteTime: number | null; stale: boolean; delayed: boolean;
+    changeSource?: 'underlying-stock';
     available?: number; locked?: number; account?:BinanceAccountKind; borrowed?:number;interest?:number;pair?:string;
 };
 export type PortfolioSnapshot = {

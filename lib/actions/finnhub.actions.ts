@@ -169,14 +169,16 @@ function getExchangeLabel(symbol: string, exchange?: string) {
 export async function getQuote(symbol: string, revalidateSeconds = 0) {
     if (symbol.toUpperCase().startsWith('BINANCE:')) return getBinancePublicQuote(symbol, revalidateSeconds);
     if (hasAdapterQuotes(symbol)) return getAdapterQuote(symbol);
+    if (FINNHUB_KEYS.length === 0 && hasFinnhubQuotes(symbol)) return getAdapterQuote(symbol);
     try {
         const url = `${FINNHUB_BASE_URL}/quote?symbol=${encodeURIComponent(symbol)}`;
         // Real-time by default; shared views pass a short cache to stay inside Finnhub's 60 req/min
-        return await fetchJSON<FinnhubQuote>(url, revalidateSeconds);
+        const quote = await fetchJSON<FinnhubQuote>(url, revalidateSeconds);
+        if (quote?.c != null && Number.isFinite(quote.c) && quote.c > 0) return quote;
     } catch (e) {
         logFailure('quote', symbol, e);
-        return null;
     }
+    return hasFinnhubQuotes(symbol) ? getAdapterQuote(symbol) : null;
 }
 
 // Shared, short-lived quotes for anything shown live on screen (pages and /api/quotes)
@@ -205,14 +207,19 @@ export async function getCompanyProfile(symbol: string) {
     }
     // Profiles exist for stocks Finnhub free covers; crypto pairs and non-US listings have none
     if (symbol.includes(':') || !hasFinnhubQuotes(symbol)) return null;
-    try {
-        const url = `${FINNHUB_BASE_URL}/stock/profile2?symbol=${encodeURIComponent(symbol)}`;
-        // Cache profile for 24 hours
-        return await fetchJSON<FinnhubCompanyProfile>(url, 86400);
-    } catch (e) {
-        logFailure('profile', symbol, e);
-        return null;
+    if (FINNHUB_KEYS.length > 0) {
+        try {
+            const url = `${FINNHUB_BASE_URL}/stock/profile2?symbol=${encodeURIComponent(symbol)}`;
+            // Cache profile for 24 hours
+            const profile = await fetchJSON<FinnhubCompanyProfile>(url, 86400);
+            if (profile?.name) return profile;
+        } catch (e) {
+            logFailure('profile', symbol, e);
+        }
     }
+    const quote = await getAdapterQuote(symbol);
+    return quote ? {currency:quote.currency,exchange:quote.exchange,name:quote.name,ticker:symbol,
+        marketCapitalization:quote.marketCap?quote.marketCap/1_000_000:undefined} : null;
 }
 
 export async function getWatchlistData(symbols: string[]) {

@@ -1,4 +1,4 @@
-"""Internal CN/HK data API with bounded, isolated provider calls."""
+"""Internal stock data API with bounded, isolated provider calls."""
 from __future__ import annotations
 
 import asyncio
@@ -15,7 +15,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Query
 from providers import cn_exchange, is_etf
 
-app = FastAPI(title="OpenStock Market Data Adapter", version="1.1.0")
+app = FastAPI(title="OpenStock Market Data Adapter", version="1.2.0")
 CACHE_SECONDS = max(15, int(os.getenv("AKSHARE_CACHE_SECONDS", "60")))
 FETCH_TIMEOUT_SECONDS = max(1, float(os.getenv("AKSHARE_FETCH_TIMEOUT_SECONDS", "4")))
 FAILURE_SECONDS = 30
@@ -30,6 +30,9 @@ logger = logging.getLogger("uvicorn.error")
 
 def market_and_code(symbol: str) -> tuple[str, str]:
     value = symbol.strip().upper()
+    match = re.fullmatch(r"(?:(?:NASDAQ|NYSE|AMEX):)?([A-Z][A-Z0-9]{0,9}(?:[.-][A-Z])?)", value)
+    if match:
+        return "US", match[1]
     match = re.fullmatch(r"(\d{1,5})\.HK|HKEX:(\d{1,5})", value)
     if match:
         return "HK", (match[1] or match[2]).zfill(5)
@@ -43,7 +46,7 @@ def market_and_code(symbol: str) -> tuple[str, str]:
             if exchange in ("SZ", "SZSE") and cn_exchange(code) != "SZSE":
                 raise HTTPException(400, "Symbol does not belong to Shenzhen")
             return "CN", code
-    raise HTTPException(400, "Use a Shanghai/Shenzhen or Hong Kong stock symbol")
+    raise HTTPException(400, "Use a supported US, Shanghai/Shenzhen or Hong Kong stock symbol")
 
 
 async def run_provider(action: str, args: list[str], timeout: float) -> Any:
@@ -112,9 +115,9 @@ async def load(key: str, providers: list[str], args: list[str], ttl: int = CACHE
 
 @app.get("/health")
 def health() -> dict[str, Any]:
-    return {"ok": True, "markets": ["CN", "HK"], "cacheSeconds": CACHE_SECONDS,
+    return {"ok": True, "markets": ["US", "CN", "HK"], "cacheSeconds": CACHE_SECONDS,
             "providerTimeoutSeconds": FETCH_TIMEOUT_SECONDS,
-            "providers": {"CN": ["tencent", "akshare/eastmoney"], "HK": ["tencent"],
+            "providers": {"US": ["tencent"], "CN": ["tencent", "akshare/eastmoney"], "HK": ["tencent"],
                           "dailyHistory": ["baostock", "akshare/tencent", "akshare/eastmoney"]},
             "cachedRequests": len(_cache)}
 

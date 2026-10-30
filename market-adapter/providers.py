@@ -39,9 +39,9 @@ def is_etf(code):
 
 
 def metadata(market, code):
-    return {"code": code, "currency": "HKD" if market == "HK" else "CNY",
-            "exchange": "HKEX" if market == "HK" else cn_exchange(code),
-            "delayed": market == "HK", "fetchedAt": int(time.time()), "stale": False}
+    return {"code": code, "currency": {"US": "USD", "HK": "HKD", "CN": "CNY"}[market],
+            "exchange": "US" if market == "US" else "HKEX" if market == "HK" else cn_exchange(code),
+            "delayed": market in ("US", "HK"), "fetchedAt": int(time.time()), "stale": False}
 
 
 def ak_quote(market, code):
@@ -67,19 +67,23 @@ def ak_quote(market, code):
 
 
 def tencent_quote(market, code):
-    prefix = "hk" if market == "HK" else ("sh" if cn_exchange(code) == "SSE" else "sz")
+    prefix = {"US": "us", "HK": "hk"}.get(market) or ("sh" if cn_exchange(code) == "SSE" else "sz")
     response = http_get(f"https://qt.gtimg.cn/q={prefix}{code}", "gbk")
     parts = response.split('"')[1].split("~")
-    if len(parts) < 46 or parts[2] != code or not number(parts[3]):
+    returned_code = parts[2].rsplit(".", 1)[0] if market == "US" and len(parts) > 2 else parts[2] if len(parts) > 2 else ""
+    if len(parts) < 46 or returned_code != code or not number(parts[3]) or number(parts[3]) <= 0:
         raise ValueError("No quote")
     result = {**metadata(market, code), "name": parts[1], "provider": "tencent",
               **{key: number(parts[index]) for key, index in {
                   "c": 3, "pc": 4, "o": 5, "d": 31, "dp": 32, "h": 33, "l": 34}.items()}}
     cap = number(parts[45])
     result["marketCap"] = cap * 100_000_000 if cap is not None else None
+    if market == "US":
+        result["exchange"] = {"OQ": "NASDAQ", "N": "NYSE", "AM": "AMEX"}.get(parts[2].rsplit(".", 1)[-1], "US")
+        result["name"] = parts[46] if len(parts) > 46 and parts[46] else parts[1]
     try:
-        fmt = "%Y/%m/%d %H:%M:%S" if market == "HK" else "%Y%m%d%H%M%S"
-        result["t"] = int(datetime.strptime(parts[30], fmt).replace(tzinfo=ZoneInfo("Asia/Shanghai")).timestamp())
+        fmt = "%Y-%m-%d %H:%M:%S" if market == "US" else "%Y/%m/%d %H:%M:%S" if market == "HK" else "%Y%m%d%H%M%S"
+        result["t"] = int(datetime.strptime(parts[30], fmt).replace(tzinfo=ZoneInfo("America/New_York" if market == "US" else "Asia/Shanghai")).timestamp())
     except ValueError:
         pass
     return result

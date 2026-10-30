@@ -3,7 +3,7 @@ import sys
 import time
 import json
 import types
-from datetime import date
+from datetime import date, datetime, timezone
 import unittest
 from unittest.mock import AsyncMock, patch
 
@@ -57,11 +57,37 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
     def test_symbol_validation(self):
         self.assertEqual(app.market_and_code("0700.HK"), ("HK", "00700"))
         self.assertEqual(app.market_and_code("600519.SH"), ("CN", "600519"))
+        self.assertEqual(app.market_and_code("AAPL"), ("US", "AAPL"))
+        self.assertEqual(app.market_and_code("NASDAQ:SPCX"), ("US", "SPCX"))
+        self.assertEqual(app.market_and_code("BRK.B"), ("US", "BRK.B"))
         for symbol in ["510300.SS", "SSE:518880", "588000.CN", "159915.SZ", "SZSE:159934"]:
             self.assertEqual(app.market_and_code(symbol), ("CN", symbol.split(":")[-1].split(".")[0]))
-        for symbol in ["AAPL", "700.SS", "070000.HK", "600519.SZ", "000001.SS", "510300.SZ", "159915.SS", "SSE:159915", "SZSE:588000", "161725.SZ"]:
+        for symbol in ["AAPL.HK", "../../AAPL", "BINANCE:BTCUSDT", "700.SS", "070000.HK", "600519.SZ", "000001.SS", "510300.SZ", "159915.SS", "SSE:159915", "SZSE:588000", "161725.SZ"]:
             with self.assertRaises(HTTPException):
                 app.market_and_code(symbol)
+
+    def test_us_quote_identity_currency_cap_and_new_york_daylight_saving(self):
+        fields = [""] * 47
+        for i, value in {1: "苹果", 2: "AAPL.OQ", 3: "348.91", 4: "343.83", 5: "348.00", 31: "5.08", 32: "1.48", 45: "50920.55344", 46: "Apple Inc."}.items():
+            fields[i] = value
+        for day, utc_hour in [("2026-10-29", 20), ("2026-12-01", 21)]:
+            fields[30] = day + " 16:00:01"
+            with patch.object(providers, "http_get", return_value='v_usAAPL="' + "~".join(fields) + '";') as mock:
+                q = providers.tencent_quote("US", "AAPL")
+            self.assertEqual(mock.call_args.args[0], "https://qt.gtimg.cn/q=usAAPL")
+            self.assertEqual((q["c"], q["dp"], q["currency"], q["exchange"]), (348.91, 1.48, "USD", "NASDAQ"))
+            self.assertEqual(q["name"], "Apple Inc.")
+            self.assertAlmostEqual(q["marketCap"], 5092055344000)
+            self.assertEqual(q["t"], int(datetime.fromisoformat(day).replace(hour=utc_hour, second=1, tzinfo=timezone.utc).timestamp()))
+            self.assertTrue(q["delayed"])
+        with patch.object(providers, "http_get", return_value='v_usAAPL="' + "~".join(fields) + '";'):
+            with self.assertRaises(ValueError):
+                providers.tencent_quote("US", "NVDA")
+
+    async def test_us_uses_only_public_stock_quote_provider(self):
+        with patch.object(app, "load", new=AsyncMock(return_value={"c": 348.91})) as mock:
+            await app.quote("AAPL")
+        self.assertEqual(mock.call_args.args[:3], ("quote:US:AAPL", ["tencent_quote"], ["US", "AAPL"]))
 
     def test_etf_search_on_both_providers_excludes_other_funds_and_bad_markets(self):
         response = 'v_hint="sh~510300~沪深300ETF~hs300~ETF^sz~159915~创业板ETF~cyb~ETF^sz~161725~白酒LOF~bj~LOF^sh~159915~错市场ETF~bad~ETF"'

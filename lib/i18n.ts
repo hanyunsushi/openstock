@@ -2,6 +2,8 @@ export type Locale = 'en' | 'zh-CN';
 export const LOCALE_COOKIE = 'openstock-locale';
 
 const ZH: Record<string, string> = {
+    "Underlying stock today": "标的今日涨跌",
+    "Binance stocks show underlying stock price changes, not account returns. Their balances and valuations remain from Binance.": "币安股票显示标的股票较昨收的涨跌，并非账户收益；余额与估值仍来自币安。",
     "Display currency": "显示货币",
     "Display currency saved.": "显示货币已保存。",
     "Original currency (default)": "原币种（默认）",

@@ -6,6 +6,7 @@ import { getBinancePortfolio } from '@/lib/binance';
 import { valueManualHoldings, type ManualHolding, type PortfolioSnapshot, type HoldingPosition } from '@/lib/holdings';
 import type {LiveQuote} from '@/hooks/useLiveQuotes';
 import {getExchangeRates} from '@/lib/exchange-rates.server';
+import {binanceEquitySymbol} from '@/lib/asset-identity';
 
 export async function getPortfolioSnapshot(userId: string): Promise<PortfolioSnapshot> {
     await connectToDatabase();
@@ -34,7 +35,16 @@ export async function getPortfolioSnapshot(userId: string): Promise<PortfolioSna
         currency:'USDT',price:a.priceUsdt,value:a.valueUsdt,valueUsd:a.valueUsdt,
         changePercent:a.changePercent,quoteTime:a.quoteTime,stale:false,delayed:false,
     }));
-    const positions=[...manual,...crypto];
+    // EQ_ balances have no Binance Spot ticker. Supplement only their underlying
+    // stock's daily price change; Binance remains the source of quantity and value.
+    const equitySymbol=(p:HoldingPosition)=>p.changePercent==null&&!p.account?.endsWith('futures')?binanceEquitySymbol(p.symbol):null;
+    const equitySymbols=[...new Set(crypto.flatMap(p=>{const symbol=equitySymbol(p);return symbol?[symbol]:[];}))];
+    const equityQuotes=equitySymbols.length?await getLiveQuotes(equitySymbols) as Record<string,LiveQuote|null>:{};
+    const positions=[...manual,...crypto.map(p=>{
+        const symbol=equitySymbol(p);const q=symbol?equityQuotes[symbol]:null;
+        if(!q||q.c==null||!Number.isFinite(q.c)||q.c<=0||q.dp==null||!Number.isFinite(q.dp))return p;
+        return {...p,changePercent:q.dp,quoteTime:q.t??null,stale:q.stale===true,delayed:q.delayed===true,changeSource:'underlying-stock' as const};
+    })];
     warnings.push(...binance?.warnings??[]);
     return {holdings,positions,totalUsd:positions.reduce((sum,p)=>sum+(p.valueUsd??0),0),binanceConnected:!!connection,warnings,binanceAccounts:binance?.accounts??[],futuresPositions:binance?.futuresPositions??[],asOf:new Date().toISOString(),fxDate};
 }

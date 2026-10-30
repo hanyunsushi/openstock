@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## 币安股票标的涨跌（2026-10-30，待发布）
+
+线上只读确认EQ_AAPL/EQ_SPCX/EQ_GOOGL/EQ_NVDA因无现货交易对而缺涨跌；两只手动A股的0.00%与供应商一致。统一资产快照已补按标的股票读取涨跌并保留币安估值；美股原生主源缺失或空报价时新增腾讯Adapter备用，合同归[个人组合](../.llm-wiki/modules/personal-portfolio.md)与[行情](../.llm-wiki/modules/market-data.md)。候选真实美股四只报价含USD/涨跌/纽约成交时间通过，195项JS/4跳过与12项Adapter通过；发布结果待核验。
+
 ## 沪深ETF搜索与行情（2026-10-30，已发布）
 
 场内ETF搜索、沪深交易所校验、报价/档案/手动持仓识别与ETF日线备用已补齐，合同归[行情模块](../.llm-wiki/modules/market-data.md)。腾讯与东方财富目录返回510300、159915、518880、588000及中文ETF名称；上海5开头、深圳159开头按实际市场取价。搜索保留ETF类型，未纳入LOF/场外联接。
