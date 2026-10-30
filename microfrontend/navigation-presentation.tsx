@@ -8,5 +8,8 @@ const svg=Object.fromEntries(Object.entries(icons).map(([key,name])=>{
 }));
 // 侧边栏：发布与独立站相同的原导航层级及SF图形，宿主管理布局与动效。
 export function presentNavigation(items:NavigationItem[],translate:(label:string)=>string):NavigationItem[]{
-    return items.map(item=>({...item,label:translate(item.label),...(svg[item.key]?{iconSvg:svg[item.key]}:{}),...(item.key.startsWith('stock-')&&assetIdentity(item.key.slice(6)).logo?{iconImage:assetIdentity(item.key.slice(6)).logo}:{}),...(item.children?{children:presentNavigation(item.children,translate)}:{})}));
+    return items.map(item=>{
+        const stock=item.key.startsWith('stock-')?assetIdentity(item.key.slice(6),item.label):null;
+        return {...item,label:stock?.name??translate(item.label),...(svg[item.key]?{iconSvg:svg[item.key]}:{}),...(stock?.logo?{iconImage:stock.logo}:{}),...(item.children?{children:presentNavigation(item.children,translate)}:{})};
+    });
 }

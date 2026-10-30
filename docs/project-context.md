@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## Console自选股紧凑菜单（2026-10-30，待发布）
+
+Console股票子项按现有普通菜单32px行高、16px圆形Logo与单行公司名展示；Host限制图片真实尺寸，垂直居中，长名称省略，不显示第二行代码。仅Console Host及OpenStock MFE变化，不重建Web/Adapter或操作持仓。规范与代码合同归[Console接入](../.llm-wiki/modules/console-microfrontend.md)。验证/发布待核对。
+
 ## 币安股票标的涨跌（2026-10-30，已发布）
 
 统一资产页对缺失涨跌的EQ_股票补读标的较昨收涨跌，四只美股原先没有现货交易对而显示—。数量/参考单价/估值/热图面积继续使用币安；既有涨跌优先，合约与普通加密资产不混用股票数据。Web原生美股主源未配置、失败或空报价时，新增腾讯Adapter备用，USD/交易所/延迟标识与纽约夏令时成交时间正确映射。合同归[个人组合](../.llm-wiki/modules/personal-portfolio.md)与[行情](../.llm-wiki/modules/market-data.md)。
