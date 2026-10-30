@@ -26,6 +26,8 @@ updated: 2026-10-30
 
 # 开发指南
 
+- [圆形资产Logo与自选折叠验收](guides/circle-release-20261030.json)
+
 - [导航与资产标识发布验收](guides/details-release-20261030.json)
 
 - [账户显示货币发布验收](guides/currency-release-20261030.json)

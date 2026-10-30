@@ -75,13 +75,13 @@ sources:
 
 自有行情使用 `MarketPreferencesProvider` 的涨跌变量，默认红涨绿跌，个人设置按账户保存反向习惯；错误/成功/在线状态独立于市场色。TradingView仅传支持的方向色配置，不对跨域固定调色板作统一保证。表格按实际币种显示金额，热力图面积使用USD估值，不将不同币种直接相加。
 
-`Brand` 使用 `public/brand/kreeper-logo.png`，40px contain与8px圆角；`app/icon.svg` 为Console同源圆形标签页标志，ICO由该SVG生成。侧栏、认证、公开页面共用主标志。`CompanyLogo` 先使用 `assetIdentity` 的已内嵌PNG，再尝试profile.logo与受限股票/加密资产公共图片，逐个失败后回退首字，不显示状态圆点。常用美股、A/HK公司与数字货币无需依赖行情profile即可显示；Watchlist、股票详情、PulseTile、侧栏、持仓热图及币安表共享身份解析。品牌来源归 `docs/licenses/BRAND-ASSETS-NOTICE.md`，企业/代币原图URL与SHA-256归 `docs/licenses/asset-logos-sources.json`。
+`Brand` 使用 `public/brand/kreeper-logo.png`，40px contain与8px圆角；`app/icon.svg` 为Console同源圆形标签页标志，ICO由该SVG生成。侧栏、认证、公开页面共用主标志。`CompanyLogo` 先使用 `assetIdentity` 的已内嵌PNG，再尝试profile.logo与受限股票/加密资产公共图片，逐个失败后回退首字，不显示状态圆点。常用美股、A/HK公司与数字货币无需依赖行情profile即可显示；Watchlist、股票详情、PulseTile、侧栏、持仓热图及币安表共享身份解析。品牌来源归 `docs/licenses/BRAND-ASSETS-NOTICE.md`，企业/代币原图URL与SHA-256归 `docs/licenses/asset-logos-sources.json`。公司和数字货币图像统一50%正圆裁切、零padding、object-fit:cover填满；表格36px、股票详情44px、Pulse32px、侧栏24px、热图32/20px各自尺寸保持，无白色框内缝隙；首字fallback仍为正圆。此规则为资产品牌图形专项，网站主K品牌保持原构图。
 
 持仓扩展证据在 `work/design-review/holdings-20261029/`：独立站和编译ESM各1440/768/390/360px共8组实际viewport测量，文档无横向溢出，680px宽表在299/269px容器内滚动。360px编辑弹窗横向x=12/right=348，键盘选股、小数股保存后刷新、编辑估值与取消移除通过；零股触发原生无效状态。反向配色保存并刷新后恢复，默认红涨绿跌已复位；Console宿主哨兵与HTML不受影响，取消弹窗并卸载后dialog/scope为零。截图与JSON为本地合成身份、行情和资产验证，不替代真实数据库、SSO或私人币安验收。
 
 ## 导航层级、单选与通知
 
-`workspaceNavigation` 发布总览、自选股（股票children）、我的资产；资源页仍在顶栏，sidebar:false不进入业务侧栏。独立站 `WatchlistBranch` 的文字导航至自选列表，独立箭头切换子项；侧栏折叠时箭头先展开壳层。子项沿原弹簧/错峰和inert关闭边界，显示公司Logo、名称与代码。总览使用真实SF ChartLineUptrendXyaxisCircle/Fill。
+`workspaceNavigation` 发布总览、自选股（股票children）、我的资产；资源页仍在顶栏，sidebar:false不进入业务侧栏。独立站 `WatchlistBranch` 从其他页点击文字时进入自选列表并展开，已在自选页时整行点击切换子项；独立箭头始终只切换子项；侧栏折叠时箭头先展开壳层。子项沿原弹簧/错峰和inert关闭边界，显示公司Logo、名称与代码。总览使用真实SF ChartLineUptrendXyaxisCircle/Fill。
 
 `MarketColorSettings` 使用16px原生语义radio、6px白色内点、200ms内圆反馈和100ms按压，外层透明，方向色只在涨跌箭头表达；coarse命中44px，键盘focus-visible独立。顶栏语言下拉16px外角/12px内距、40px行/8px内角，选中与highlight均使用中性面；RadioItem不增加额外勾选槽。Radix菜单移除会覆盖component层的p-1/rounded-md/shadow-md工具类。
 

@@ -28,7 +28,7 @@ sources:
 
 ## 菜单发布
 
-`workspaceNavigation` 在bootstrap与独立站共享递归菜单；`navigation-presentation.tsx` 本地化每层文字，主要功能图形发布SF SVG，已内嵌股票Logo以iconImage发布。Console只接受至多32768字符、严格PNG base64的数据URL，拒绝外部URL/SVG数据；图形进入导航快照且不改变授权。Host仅对OpenStock保留已发布的总览名称，并对自选股分离页面点击与展开箭头；其他项目的首页/分类行为不变。
+`workspaceNavigation` 在bootstrap与独立站共享递归菜单；`navigation-presentation.tsx` 本地化每层文字，主要功能图形发布SF SVG，已内嵌股票Logo以iconImage发布。Console只接受至多32768字符、严格PNG base64的数据URL，拒绝外部URL/SVG数据；图形进入导航快照且不改变授权。Host仅对OpenStock保留已发布的总览名称，并对自选股保留独立展开箭头：从其他页点击父项进入列表并展开，已在列表时再次点击父项收起/展开；其他项目的首页/分类行为不变。
 
 ## HTTP 与认证边界
 

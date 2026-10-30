@@ -6,6 +6,18 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## 圆形资产Logo与自选折叠（2026-10-30，已发布）
+
+公司与数字货币Logo统一正圆、零内距、cover填满，侧栏/自选表/详情/Pulse/热图与币安明细保持各自尺寸；网站主K品牌沿原构图。已在自选列表时点击父项整行可收起/展开，从其他页点击仍进入列表并展开，独立箭头始终只切换子菜单；原Motion参数保持。代码合同归[前端设计](../.llm-wiki/guides/frontend-design.md)与[Console接入](../.llm-wiki/modules/console-microfrontend.md)。
+
+干净OpenStock `a3213f14964170a4c55f8d011e6d9ed65a373325`、Host `fdc250c3bc18a8eda2dfd9eb538c8ed8d3051215` 已推送；Web `openstock-openstock:circle-a3213f1`，OCI manifest `sha256:581f6b229d8ee45f5f760c5689ce6ca659bbd16d77979057a7c2f6e8974f19c7`、config `018648069854`；Console `console-20261030-openstock-circle-a`，previous `console-20261030-openstock-details-b`。从真实current派生，其他应用1151文件原字节，1220manifest通过。
+
+181JS/4跳过、49Host/7Adapter、类型/lint/104TSX117locator零缺口、干净Next ARM64/ESM/Host构建及两条CI通过。根测试/类型因work内旧源码被误纳而失败，改在当前干净archive验证，不以旧样本失败判断现行代码。独立站/真实Shell合成桌面与390px验证整行/箭头/Enter；生产13资产图和1侧栏图实测50%正圆/0padding/cover/图片与容器同尺寸，线上当前页重复点击/箭头/Enter均通过。84公网资源/双入口OIDC及A/HK真实报价通过，未写真实持仓或偏好；物理触摸、OS低动态和其他引擎未新增验收。
+
+12容器healthy，仅替换Web，其他11容器/三服务/服务器.env及正式挂载保持；Mongo、Adapter未重建。恢复点OpenStock `20261030T033954Z`（Mongo dryRun）、Console `20261030T034000Z`。Web保留 `rollback-20261030T034159Z`、`rollback-20261030T025313Z`、`rollback-20261029T164015Z`，Adapter当前与三份原历史保持。Console保留当前加details-b/marketing-echarts-a/details-a三个完整回滚，清理与核验归[本批回执](../.llm-wiki/guides/circle-release-20261030.json)。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-circle/` 保存两份11文件基线、332文件源码、完整1220文件Console包和独立Web镜像；OCI index/config/10层及文件SHA核对，0700/0600、未另加密、未演练完整启动恢复。下方为历史快照。
+
 ## 导航与资产标识细节（2026-10-30，已发布）
 
 独立站与Console同步自选股子菜单、总览SF图形、行情配色radio、语言下拉及语义通知。企业与常用数字货币Logo优先内嵌，不再依赖缺失行情profile；EQ_股票显示去前缀、核实名称和公司Logo，原ID/数量/币安估值/热图面积不变。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)、[个人组合](../.llm-wiki/modules/personal-portfolio.md)及[Console接入](../.llm-wiki/modules/console-microfrontend.md)。

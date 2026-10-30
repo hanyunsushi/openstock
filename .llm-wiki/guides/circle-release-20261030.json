@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-30",
+  "status": "published and verified",
+  "source": {
+    "openstock": "a3213f14964170a4c55f8d011e6d9ed65a373325",
+    "host": "fdc250c3bc18a8eda2dfd9eb538c8ed8d3051215",
+    "cleanGitArchives": true,
+    "ci": [
+      "https://github.com/hanyunsushi/openstock/actions/runs/40998165393",
+      "https://github.com/hanyunsushi/openstock/actions/runs/40998165442"
+    ]
+  },
+  "artifacts": {
+    "web": "openstock-openstock:circle-a3213f1",
+    "manifest": "sha256:581f6b229d8ee45f5f760c5689ce6ca659bbd16d77979057a7c2f6e8974f19c7",
+    "config": "sha256:018648069854c6a2d2fed0f3ab72a76b17894058530954a2ae781107d7b65c1a",
+    "console": "console-20261030-openstock-circle-a",
+    "previous": "console-20261030-openstock-details-b",
+    "manifestFiles": 1220,
+    "otherApplicationFilesPreserved": 1151,
+    "productVersionsUnchanged": true
+  },
+  "changes": {
+    "assetLogos": "All CompanyLogo variants use50% circle, no padding, transparent shell and object-fit:cover; original20/24/28/32/36/44px sizes preserved. Host stock16px images use same circle/cover/no padding. Main website brand unchanged.",
+    "watchlistParent": "From another page: navigate to watchlist and open. Already on watchlist: parent row toggles submenu. Separate arrow always toggles. Native and Host agree."
+  },
+  "verification": {
+    "jsPassed": 181,
+    "jsSkipped": 4,
+    "hostPassed": 49,
+    "adapterPassed": 7,
+    "typescript": true,
+    "targetedEslint": true,
+    "frontendIndex": {
+      "files": 104,
+      "locators": 117,
+      "gaps": 0
+    },
+    "builds": [
+      "Clean Next ARM64",
+      "Clean MFE",
+      "Clean Console Host"
+    ],
+    "localWorkingRootIssue": "Ignored old release source trees under work were included in root Vitest/TypeScript discovery; current source tests/types passed in clean archive; no configuration changed to hide this.",
+    "publicChecks": 84,
+    "publicHtml": "Cloudflare JSD injection handled by original asset references; JS/CSS/fonts/images exact hashes",
+    "oidc": "Both origins PKCE S256/nonce/host-only Secure HttpOnly Cookie/invalid code refusal",
+    "quotes": "Real Tencent CNY/HKD positive A/HK quotes",
+    "browser": {
+      "synthetic": [
+        "Desktop real Shell company/crypto logos computed50% radius,0padding,cover and same child/parent dimensions",
+        "Host current-page parent click closes/reopens; arrow and Enter tested",
+        "Native current-page link click closes and Enter reopens",
+        "390px real Shell drawer current-page parent click closes"
+      ],
+      "productionReadOnly": [
+        "13 actual position images and1stock sidebar image loaded;50% radius/0padding/cover/equal geometry",
+        "Actual watchlist parent navigates then closes/reopens on repeated click without changing route",
+        "Arrow closes and Enter reopens"
+      ],
+      "financialWrites": false,
+      "physicalTouchOrOsReducedMotionOrOtherEngines": false
+    }
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:581f6b229d8ee45f5f760c5689ce6ca659bbd16d77979057a7c2f6e8974f19c7",
+    "revision": "a3213f14964170a4c55f8d011e6d9ed65a373325",
+    "console": "console-20261030-openstock-circle-a"
+  },
+  "recovery": {
+    "baselines": {
+      "openstock": {
+        "path": "/home/ubuntu/oci-recovery/openstock/20261030T033954Z",
+        "validation": "mongorestore dryRun"
+      },
+      "console": {
+        "path": "/home/ubuntu/oci-recovery/console/20261030T034000Z",
+        "validation": "no database in this project"
+      }
+    },
+    "webRollbacks": [
+      "openstock-openstock:rollback-20261030T034159Z",
+      "openstock-openstock:rollback-20261030T025313Z",
+      "openstock-openstock:rollback-20261029T164015Z"
+    ],
+    "adapter": "Current and original three rollback tags retained",
+    "privateCopy": "~/.local/share/oci-recovery/20261030-openstock-circle/",
+    "verified": {
+      "manifest": "sha256:581f6b229d8ee45f5f760c5689ce6ca659bbd16d77979057a7c2f6e8974f19c7",
+      "config": "sha256:018648069854c6a2d2fed0f3ab72a76b17894058530954a2ae781107d7b65c1a",
+      "runtimeImage": "sha256:581f6b229d8ee45f5f760c5689ce6ca659bbd16d77979057a7c2f6e8974f19c7",
+      "layersVerified": 10,
+      "revision": "a3213f14964170a4c55f8d011e6d9ed65a373325",
+      "sourceFilesVerified": 332,
+      "consoleFilesVerified": 1220,
+      "baselineManifestsVerified": 2,
+      "standaloneImageArchive": true
+    },
+    "baselineFiles": 11,
+    "permissions": "0700/0600",
+    "separatelyEncrypted": false,
+    "fullRestoreStartupDrill": false
+  },
+  "limits": [
+    "Original transparent whitespace in external artwork remains artwork; added UI padding and rectangular frame removed",
+    "Unknown logos retain circular initial fallback",
+    "Missing quotes/Finnhub key and Binance futures access restrictions unchanged"
+  ],
+  "evidence": "work/release-circle-20261030/watchlist.png (synthetic)",
+  "retention": {
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-circle-20261030/",
+    "keptConsole": [
+      "console-20261030-openstock-circle-a",
+      "console-20261030-openstock-details-b",
+      "console-20261030-marketing-echarts-a",
+      "console-20261030-openstock-details-a"
+    ],
+    "verifiedManifestFiles": 4880,
+    "recursiveStaticReferences": 578,
+    "compatibilityFilesCompared": 451,
+    "precisePathsRemoved": 3,
+    "imageTagsRemoved": 3,
+    "sealThenApply": true,
+    "volumesDeleted": false
+  }
+}
