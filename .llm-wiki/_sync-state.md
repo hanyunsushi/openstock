@@ -3,12 +3,12 @@ title: 当前文档同步证据
 updated: 2026-10-30
 ---
 
-基准源码：c1b66761a5a25f2a54eceae44babdad9cdbea780；本工作树为市场识别/检索/来源选择系统候选。
+基准源码：40f6bead2898f3ec474817a948fe7cda7bb7d17f。
 
-- instrument-contract、instruments、quote-quality：行情模块、符号缓存合同与行情API。
-- Adapter搜索/来源状态/快照/日线验证：行情模块；共享JSON/Python/TS回归及实网矩阵入口。
-- 统一持仓目录复核、币安公有pair与自选缺失值：个人组合模块与行情系统。
-- CI/discovery范围：验证指南；运行候选事实：agent.md权威源。
-- 保留无关工作树guides/setup.md，不纳入本批提交。
+- 共享标的合同/身份、检索合并、官方目录、快照选择/批量/冷却：行情模块、符号缓存、行情API。
+- 持仓目录核实/名字来源、币安实际计价、自选未知涨跌：个人组合与行情系统。
+- 默认展示范围44证券/10币对、109实网项、25标的冷启动：验证指南与coverage-cases.json，CI discover。
+- 运行/恢复/双源码provenance与边界：agent.md和market-system-release-20261030.json。
+- 保留无关guides/setup.md，未纳入本批提交。
 
-验证：263应用测试/4跳过、32适配器测试、TypeScript、104TSX117locator零缺口。扩展默认44证券与10币对109项实网矩阵及最终发布验收进行中，不能据单测推断生产。
+验证：263应用/4跳过、32Adapter、类型/lint/索引、构建/CI、候选与生产109项、84公网和双OIDC、真实双入口只读桌面会话。文档链接由docs:check验证，清理与回滚按回执落地。

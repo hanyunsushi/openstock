@@ -1,0 +1,179 @@
+{
+  "webCommit": "d9738e5593672c2fd659c91cb068628e3495acce",
+  "adapterCommit": "40f6bead2898f3ec474817a948fe7cda7bb7d17f",
+  "deployedSourceCommit": "40f6bead2898f3ec474817a948fe7cda7bb7d17f",
+  "webImage": "openstock-openstock:market-d9738e5",
+  "adapterImage": "openstock-market-adapter:market-40f6bea",
+  "images": {
+    "web": {
+      "manifest": "sha256:14473dd9eb7366ee8b4c153f54f2a5634c775ae29afacbf3b27430635f1e6b7d",
+      "config": "sha256:fe70a3a1ba8f575c2860eca538df81c91d2b487934c8ffd561caa28f8ab3de86",
+      "layersVerified": 10,
+      "revision": "d9738e5593672c2fd659c91cb068628e3495acce",
+      "standaloneArchive": true,
+      "sha256": "ae833372f5b8595ff456523c6b85e8bfc2b595d676b5abafc72c8cc03f34b094"
+    },
+    "adapter": {
+      "manifest": "sha256:2143191182d7d4fd3ba0919d6992cdd40f634ff3ab14fa66a48b46b17494bb1b",
+      "config": "sha256:6bbc3dc514bd42dd44856ccd4f3b00ddf9152d9065bdafbc71c708558675f7ea",
+      "layersVerified": 8,
+      "revision": "40f6bead2898f3ec474817a948fe7cda7bb7d17f",
+      "standaloneArchive": true,
+      "sha256": "74924fa5880197b6170a86f3a72a523a33021861990dbcf817f2cd3bd21bb872"
+    }
+  },
+  "console": "console-20261030-openstock-market-b",
+  "previousConsole": "console-20261030-openstock-market-a",
+  "unrelatedConsoleFilesPreserved": 1188,
+  "consoleFiles": 1220,
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 10,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "adapterImage": "sha256:2143191182d7d4fd3ba0919d6992cdd40f634ff3ab14fa66a48b46b17494bb1b",
+    "image": "sha256:14473dd9eb7366ee8b4c153f54f2a5634c775ae29afacbf3b27430635f1e6b7d",
+    "revision": "d9738e5593672c2fd659c91cb068628e3495acce",
+    "adapterRevision": "40f6bead2898f3ec474817a948fe7cda7bb7d17f",
+    "sourceCommit": "40f6bead2898f3ec474817a948fe7cda7bb7d17f",
+    "console": "console-20261030-openstock-market-b"
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261030T091620Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261030T091637Z",
+      "validation": "no database in this project"
+    }
+  },
+  "rollback": {
+    "stamp": "20261030T091721Z",
+    "webImage": "sha256:00974f17d54476bd713546a3127ca6f75ed6bb42e590b84de9f4669357b2308d",
+    "webTag": "openstock-openstock:rollback-20261030T091721Z",
+    "adapterImage": "sha256:73984208c70f2913e9306312efa7dae2eabf599ff10e40247d03eaa77beaa99f",
+    "adapterTag": "openstock-market-adapter:rollback-20261030T091721Z",
+    "recovery": {
+      "openstock": {
+        "path": "/home/ubuntu/oci-recovery/openstock/20261030T091620Z",
+        "validation": "mongorestore dryRun"
+      },
+      "console": {
+        "path": "/home/ubuntu/oci-recovery/console/20261030T091637Z",
+        "validation": "no database in this project"
+      }
+    }
+  },
+  "validation": {
+    "applicationTests": 263,
+    "applicationSkipped": 4,
+    "adapterTests": 32,
+    "typecheck": true,
+    "scopedLint": true,
+    "frontendIndex": {
+      "files": 104,
+      "locators": 117,
+      "gaps": 0
+    },
+    "candidateLiveChecks": 109,
+    "productionLiveChecks": 109,
+    "productionLivePassed": true,
+    "coldBatch": {
+      "symbols": [
+        "AAPL",
+        "SPY",
+        "QQQ",
+        "BRK-B",
+        "AMEX:DIA",
+        "AMEX:IWM",
+        "NYSE:JPM",
+        "NYSE:BAC",
+        "NYSE:WFC",
+        "NYSE:GS",
+        "NYSE:MA",
+        "NYSE:V",
+        "NASDAQ:MSFT",
+        "NASDAQ:NVDA",
+        "NASDAQ:GOOGL",
+        "NASDAQ:META",
+        "NASDAQ:AMD",
+        "NASDAQ:AMZN",
+        "NASDAQ:TSLA",
+        "NASDAQ:WMT",
+        "NASDAQ:COST",
+        "NYSE:KO",
+        "NASDAQ:NFLX",
+        "600519",
+        "688981"
+      ],
+      "passed": 25,
+      "seconds": 2.0
+    },
+    "publicChecks": 84,
+    "oidcEntries": 2,
+    "ci": [
+      {
+        "conclusion": "success",
+        "headSha": "40f6bead2898f3ec474817a948fe7cda7bb7d17f",
+        "name": "OpenStock CI",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "40f6bead2898f3ec474817a948fe7cda7bb7d17f",
+        "name": "OpenStock CI",
+        "status": "completed"
+      }
+    ],
+    "browser": [
+      "Native 159632 exact search -> correct ETF detail with quote/change",
+      "Console 513500 and BRK-B search types/exchanges",
+      "Console finance six rows all price/change present"
+    ]
+  },
+  "privateRecovery": {
+    "baselines": 2,
+    "baselineFiles": 11,
+    "consoleFiles": 1220,
+    "runtimeImagesMatch": true,
+    "mongoDryRun": true,
+    "permissions": "0700/0600",
+    "separatelyEncrypted": false,
+    "startupRestoreDrill": false
+  },
+  "limits": [
+    "Eastmoney intermittent timeouts observed, partial search reported and other validated sources used",
+    "Only documented native capabilities; other configured markets remain widget based",
+    "No market holiday calendar; source licensed real-time guarantee not available",
+    "No user holdings/watchlist/preferences written during verification",
+    "No new physical mobile, OS reduced-motion or other-engine acceptance"
+  ],
+  "retention": {
+    "pending": false,
+    "consoleKeep": [
+      "console-20261030-openstock-market-b",
+      "console-20261030-openstock-market-a",
+      "console-20261030-marketing-targets-a",
+      "console-20261030-openstock-menu-a"
+    ],
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-market-final-20261030",
+    "applied": true,
+    "pathsRemoved": 9,
+    "imageTagsRemoved": 10,
+    "manifestFilesVerified": 4880,
+    "recursiveReferencesVerified": 579,
+    "compatibleAliasResourcesCompared": 451,
+    "webRollbackImages": [
+      "openstock-openstock:rollback-20261030T091721Z",
+      "openstock-openstock:rollback-20261030T083809Z",
+      "openstock-openstock:rollback-20261030T072651Z"
+    ],
+    "adapterRollbackImages": [
+      "openstock-market-adapter:rollback-20261030T091721Z",
+      "openstock-market-adapter:rollback-20261030T083809Z",
+      "openstock-market-adapter:rollback-20261030T075058Z"
+    ]
+  }
+}

@@ -6,11 +6,19 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
-# 市场检索与来源系统（2026-10-30，候选验证）
+## 市场识别、检索与来源系统（2026-10-30，已发布）
 
-共享标的合同覆盖沪深主板/科创/创业板、ETF/QDII、港股多币柜台、美股普通股/ETF/股类；检索合并门户与官方目录，报价按身份/币种/时间/一致性校验并选择整份快照；故障缓存有界，未知数据不补0。手动持仓保存复核真实目录，保留既有用户数据。详见[行情系统](../.llm-wiki/modules/market-data.md)。
+统一版本化标的合同与双语言身份测试，搜索合并腾讯/东方财富和Nasdaq Trader官方目录；精确身份优先，上市类型/交易所/币种核实，手动持仓保存再次查目录。报价按代码、币种、时间和涨跌一致性校验，按可用快照的新旧及完整度选择整份数据，缺失不补0，失败缓存有界。ETF/QDII、科创/创业板、港股人民币柜台及美股股类已纳入；闭市判断、25标的批量获取和默认NASDAQ:WMT修正避免空价与旧交易所。合同归[行情系统](../.llm-wiki/modules/market-data.md)。
 
-263应用测试/4跳过、32适配器测试、类型与104TSX117locator零缺口通过；新增只读跨市场实网矩阵。中间版c1b6676及Console market-a已在两入口运行、12容器健康，完成41项生产/84公网/双入口OIDC；完整默认列表验收进一步发现闭市备用排队及旧NYSE:WMT配置，当前候选增加交易时段判断、25标的批量报价和并发回归及44证券/10币对共109项实网矩阵，最终发布身份另行核实。
+Web与Console MFE干净源码 `d9738e5593672c2fd659c91cb068628e3495acce`；适配器/服务器完整源码 `40f6bead2898f3ec474817a948fe7cda7bb7d17f`，Web相关源码在两提交间逐目录diff确认原字节。Web `openstock-openstock:market-d9738e5`，manifest `sha256:14473dd9eb7366ee8b4c153f54f2a5634c775ae29afacbf3b27430635f1e6b7d`、config `fe70a3a1ba8f`；Adapter `openstock-market-adapter:market-40f6bea`，manifest `sha256:2143191182d7d4fd3ba0919d6992cdd40f634ff3ab14fa66a48b46b17494bb1b`、config `6bbc3dc514bd`。Console `console-20261030-openstock-market-b`，previous market-a；Host720351d与营销0eb04af保持，1188其他应用资源原字节，1220项manifest通过。分支main/openstock-kreeper已推送。
+
+263应用测试/4跳过、32适配器、类型/定向lint/104TSX117locator零缺口、干净Next/MFE/Adapter构建、两提交CI通过。最终候选与生产各109项实网检查通过，覆盖44只证券、10币安Spot交易对和三种日线复权；候选25标的冷启动2.00秒全部通过，先前批量实现预检0.55秒属于不同候选，不混为同一次实测。84公网资源/API、双入口OIDC检查通过。真实会话确认两入口ETF、BRK-B→BRK.B、159632详情名称/交易所/价格/涨跌，以及Console六只金融股票全有数据。未写真实自选/持仓/偏好；没有新增物理触摸、OS低动态或跨引擎验收。
+
+东方财富在OCI网络实测间歇成功/超时，降级结果标记partial；腾讯与官方美股目录可用。免费源不是授权实时流，法定节假日历未接入，不支持的市场/品种不伪装原生覆盖。首轮41项代表样本与短排队未覆盖默认页面全部标的，实际页面暴露问题后扩展109项和25标的并发门禁；生产最终状态以上述完整验收为准。
+
+12容器healthy，仅Web/Adapter替换；其他10容器/三服务/正式挂载/.env保持。最终恢复点OpenStock `20261030T091620Z`（Mongo dryRun）、Console `20261030T091637Z`；普通代码回滚保留用户数据。中间版恢复点083647Z/083705Z及来源/镜像记录也保留。Web回滚091721Z/083809Z/072651Z，Adapter回滚091721Z/083809Z/075058Z；Console保留当前加market-a/marketing-targets-a/menu-a三个完整回滚。4880项manifest、579递归引用和451兼容资源核对后seal/apply精确清理9路径/10旧或候选tag，未删数据库和正式卷。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-market-final/` 保存11文件双恢复点、349文件完整源码、1220文件Console包和独立Web/Adapter镜像；SHA、manifest/config/10层与8层及运行身份核对，0700/0600，未另加密、未演练完整启动恢复。具体保留清单与清理验收归[本批回执](../.llm-wiki/guides/market-system-release-20261030.json)。下方为历史快照。
 
 
 ## QDII-ETF搜索（2026-10-30，已发布）
