@@ -1,0 +1,123 @@
+{
+  "applicationCommit": "b1557b3d8462b983985ee68e40c5e87fb734fdf9",
+  "consoleRelease": "console-20261030-openstock-etf-a",
+  "previousConsole": "console-20261030-openstock-circle-a",
+  "web": {
+    "manifest": "sha256:e98520d4e80e3f94a17ad6bb543144fbd5918b1b09ebf2c175c06c4c70cfd535",
+    "config": "sha256:31198cd84d34f18929daec1cb0e86f1f1884bb9507ae26a7295e680fd9909abb",
+    "runtimeImage": "sha256:e98520d4e80e3f94a17ad6bb543144fbd5918b1b09ebf2c175c06c4c70cfd535",
+    "layersVerified": 10,
+    "revision": "b1557b3d8462b983985ee68e40c5e87fb734fdf9",
+    "sourceFilesVerified": 334,
+    "consoleFilesVerified": 1220,
+    "baselineManifestsVerified": 2,
+    "standaloneImageArchive": true
+  },
+  "adapter": {
+    "manifest": "sha256:682905ea40c2c64eaf2224e9c79b8fe3817a10cf25ae9ce217f80a05448cbc31",
+    "config": "sha256:d5fd33deab356b27ea366f138421d46d3227acb615fa2bfba57356fcbd48e404",
+    "runtimeImage": "sha256:682905ea40c2c64eaf2224e9c79b8fe3817a10cf25ae9ce217f80a05448cbc31",
+    "layersVerified": 8,
+    "revision": "b1557b3d8462b983985ee68e40c5e87fb734fdf9",
+    "standaloneImageArchive": true
+  },
+  "validation": {
+    "javascriptPassed": 185,
+    "javascriptSkipped": 4,
+    "adapterPassed": 10,
+    "typecheck": true,
+    "scopedEslint": true,
+    "frontendIndex": {
+      "files": 104,
+      "locators": 117,
+      "gaps": 0
+    },
+    "githubCi": [
+      41001147475,
+      41001147102
+    ],
+    "publicChecks": 84,
+    "oidcBothOrigins": true,
+    "browser": {
+      "console": {
+        "chineseQuery": "沪深300ETF",
+        "count": 10,
+        "codeQuery": "159915",
+        "result": "创业板ETF易方达",
+        "exchange": "SZSE",
+        "type": "ETF",
+        "detailRoute": "/openstock/stocks/159915.SZ",
+        "quoteShown": true,
+        "chartSymbol": "SZSE:159915"
+      },
+      "standalone": {
+        "query": "518880",
+        "result": "黄金ETF华安",
+        "exchange": "SSE",
+        "type": "ETF"
+      },
+      "productionWrites": false,
+      "screenshot": "etf-search.png"
+    }
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261030T041308Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261030T041325Z",
+      "validation": "no database in this project"
+    }
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 10,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "adapterImage": "sha256:682905ea40c2c64eaf2224e9c79b8fe3817a10cf25ae9ce217f80a05448cbc31",
+    "image": "sha256:e98520d4e80e3f94a17ad6bb543144fbd5918b1b09ebf2c175c06c4c70cfd535",
+    "revision": "b1557b3d8462b983985ee68e40c5e87fb734fdf9",
+    "console": "console-20261030-openstock-etf-a"
+  },
+  "rollback": {
+    "stamp": "20261030T041343Z",
+    "webImage": "sha256:581f6b229d8ee45f5f760c5689ce6ca659bbd16d77979057a7c2f6e8974f19c7",
+    "webTag": "openstock-openstock:rollback-20261030T041343Z",
+    "adapterImage": "sha256:21bfa311ba3f185666b5bf6baefad7f707f29fdb565df6ba226dbad7497dd733",
+    "adapterTag": "openstock-market-adapter:rollback-20261030T041343Z",
+    "recovery": {
+      "openstock": {
+        "path": "/home/ubuntu/oci-recovery/openstock/20261030T041308Z",
+        "validation": "mongorestore dryRun"
+      },
+      "console": {
+        "path": "/home/ubuntu/oci-recovery/console/20261030T041325Z",
+        "validation": "no database in this project"
+      }
+    }
+  },
+  "offhost": {
+    "directory": "~/.local/share/oci-recovery/20261030-openstock-etf",
+    "baselineFilesVerified": 11,
+    "permissions": "0700/0600",
+    "additionalEncryption": false,
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "applied": true,
+    "removedPaths": 4,
+    "removedImageTags": 3,
+    "retainedConsole": [
+      "console-20261030-openstock-etf-a",
+      "console-20261030-openstock-circle-a",
+      "console-20261030-openstock-details-b",
+      "console-20261030-marketing-echarts-a"
+    ],
+    "verifiedManifestFiles": 4880,
+    "staticReferences": 583,
+    "aliasFilesCompared": 466,
+    "runtimeRechecked": true
+  }
+}

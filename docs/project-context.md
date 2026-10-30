@@ -6,9 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
-## 沪深ETF搜索与行情（2026-10-30，待发布）
+## 沪深ETF搜索与行情（2026-10-30，已发布）
 
-代码已补齐场内ETF搜索、沪深交易所校验、报价/档案/手动持仓识别与ETF日线备用，合同归[行情模块](../.llm-wiki/modules/market-data.md)。腾讯和东方财富真实目录能返回510300、159915、518880、588000及中文ETF名称，真实报价保持三位小数；沪深各四条历史日线通过。185项JS/4跳过、10项Adapter及类型检查通过，发布结果待核验。
+场内ETF搜索、沪深交易所校验、报价/档案/手动持仓识别与ETF日线备用已补齐，合同归[行情模块](../.llm-wiki/modules/market-data.md)。腾讯与东方财富目录返回510300、159915、518880、588000及中文ETF名称；上海5开头、深圳159开头按实际市场取价。搜索保留ETF类型，未纳入LOF/场外联接。
+
+应用源码 `b1557b3d8462b983985ee68e40c5e87fb734fdf9` 已推送main/openstock-kreeper；Web `openstock-openstock:etf-b1557b3`，manifest `sha256:e98520d4e80e3f94a17ad6bb543144fbd5918b1b09ebf2c175c06c4c70cfd535`、config `31198cd84d34`；Adapter `openstock-market-adapter:etf-b1557b3`，manifest `sha256:682905ea40c2c64eaf2224e9c79b8fe3817a10cf25ae9ce217f80a05448cbc31`、config `d5fd33deab35`。Console `console-20261030-openstock-etf-a`，previous `console-20261030-openstock-circle-a`；从真实current派生，宿主及其他应用1188文件原字节，1220项manifest通过。
+
+185项JS/4跳过、10项Adapter专项、类型/定向lint、104TSX/117locator零缺口、干净Next ARM64/ESM构建及两条CI通过。候选与生产Adapter实测六组ETF搜索、四只ETF及A/HK报价、沪深各四条日线通过。真实Console会话中文搜索返回10项沪深ETF、159915代码进入详情并显示原生报价/正确TradingView交易所；独立站518880搜索返回黄金ETF。持仓解析和估值由合成测试验证，未写实际自选/持仓/偏好；当前金额组件沿用既有货币格式，不以原始报价精度等同所有UI位数。84项公网资源及双入口OIDC验证通过，外部财务/概况数据不保证ETF完整覆盖。
+
+12容器healthy，仅替换Web/Adapter，其他10容器/三服务/.env与Mongo正式挂载保持。恢复点OpenStock `20261030T041308Z`（Mongo dryRun）、Console `20261030T041325Z`；普通回滚不覆盖数据库，旧版缺ETF识别时ETF持仓需要支持版本才能估值。Web保留rollback-20261030T041343Z、rollback-20261030T034159Z、rollback-20261030T025313Z；Adapter保留rollback-20261030T041343Z、rollback-20261021T160958Z、rollback-20261012T112923Z。Console当前加circle-a/details-b/marketing-echarts-a三份回滚；4880项manifest、583递归引用及466兼容文件校验后seal/apply清理4路径和3tag，运行重新核对通过。
+
+私有异机 `~/.local/share/oci-recovery/20261030-openstock-etf/` 保存两份11文件基线、334文件源码、完整1220文件Console包及独立Web/Adapter镜像；OCI index/config/10层与8层及文件SHA核对，0700/0600、未另加密、未演练完整启动恢复。证据归[本批回执](../.llm-wiki/guides/etf-release-20261030.json)。下方为历史快照。
 
 ## 圆形资产Logo与自选折叠（2026-10-30，已发布）
 
