@@ -29,7 +29,15 @@
     "SSE:601318": "https://s3-symbol-logo.tradingview.com/ping-an--big.svg",
     "SSE:600519": "https://www.moutaichina.com/mtgf/imageDir/siteIcon.ico",
     "SZSE:300750": "https://www.catl.com/en/favicon.ico",
-    "SPCX": "https://s3-symbol-logo.tradingview.com/spacex--big.svg"
+    "SPCX": "https://s3-symbol-logo.tradingview.com/spacex--big.svg",
+    "SSE:600036": "https://s3-symbol-logo.tradingview.com/china-merchants-bank--big.svg",
+    "SZSE:000858": "https://s3-symbol-logo.tradingview.com/wuliangye-yibin-co--big.svg",
+    "SSE:688981": "https://s3-symbol-logo.tradingview.com/semiconductor-manufacturing-international--big.svg",
+    "SZSE:301269": "https://s3-symbol-logo.tradingview.com/empyrean-technolog--big.svg",
+    "SZSE:159632": "https://www.huaan.com.cn/img/home_nav_logo.png",
+    "SSE:513500": "https://www.bosera.com/static/images/favicon.ico",
+    "SSE:510300": "https://www.huatai-pb.com/assets/logo.png",
+    "SZSE:159915": "https://s3-symbol-logo.tradingview.com/e-fund--big.svg"
   },
   "identityVerification": {
     "SPCX": {
@@ -37,6 +45,173 @@
       "name": "Space Exploration Technologies",
       "quoteType": "EQUITY",
       "checked": "2026-10-30"
+    }
+  },
+  "verification": {
+    "SSE:600036": {
+      "checked": "2026-10-30",
+      "role": "company",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=600036&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
+      "description": "China Merchants Bank Co., Ltd. Class A",
+      "sourceSha256": "f279f70def89ea0ba31b69707f4eac6cd1eee687cc4d5daefcbf6d12435a90ce",
+      "pngSha256": "ee4e45250fefe8d051a6fdfad548f2166425ca7f87ade3c1f667541591edb439",
+      "transform": "Rasterize to 64x64 PNG"
+    },
+    "SZSE:000858": {
+      "checked": "2026-10-30",
+      "role": "company",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=000858&hl=0&exchange=SZSE&lang=en&search_type=undefined&domain=production",
+      "description": "Wuliangye Yibin Co., Ltd. Class A",
+      "sourceSha256": "a4f25a71364f14183d2e121b6ea2158a744e1f2870ce9954863a3233bba18dec",
+      "pngSha256": "4dafd1b7b7bb43e0b23224b80f48d0fdf8330f809522a95d2b966bf27d7403d6",
+      "transform": "Rasterize to 64x64 PNG"
+    },
+    "SSE:688981": {
+      "checked": "2026-10-30",
+      "role": "company",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=688981&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
+      "description": "Semiconductor Manufacturing International Corp. Class A",
+      "sourceSha256": "90d12b4f88746a83bff80d78f2cf8e76ac94cc2ae0ed7b154471d674f6a348c9",
+      "pngSha256": "7d7a8fa7149326f11b39f25e90f4a08a2e96c36254241212e8f11a296b57f37e",
+      "transform": "Rasterize to 64x64 PNG"
+    },
+    "SZSE:301269": {
+      "checked": "2026-10-30",
+      "role": "company",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=301269&hl=0&exchange=SZSE&lang=en&search_type=undefined&domain=production",
+      "description": "Empyrean Technology Co., Ltd. Class A",
+      "sourceSha256": "a3f9c62ace62cdc6108ebb11b00875bc3eac9991214663639d1493311ec864e4",
+      "pngSha256": "c9f53010e999ce57997a68a259b0874ddb467c02aef3ce71f7a5e5f151e68db8",
+      "transform": "Rasterize to 64x64 PNG"
+    },
+    "SZSE:159632": {
+      "checked": "2026-10-30",
+      "role": "fund-manager",
+      "label": "华安基金",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=159632&hl=0&exchange=SZSE&lang=en&search_type=undefined&domain=production",
+      "description": "HuaAn Nasdaq 100 Index ETF",
+      "sourceSha256": "b2168a0faa4bab3febc468dd365690d4fe1b28bfe66ea1f2f5cf78da79f22ee7",
+      "pngSha256": "9d043ed727487e73543c52f9285ba9b79ffa73fc0e2cf2b11253ca2153f28941",
+      "transform": "Crop official header to existing blue brand mark (0,0,49,50), trim, 64px PNG",
+      "managerSource": "https://www.tradingview.com/symbols/SZSE-159632/",
+      "note": "Issuer HuaAn Fund Management, not the Guotai Junan parent logo returned in listing metadata."
+    },
+    "SSE:513500": {
+      "checked": "2026-10-30",
+      "role": "fund-manager",
+      "label": "博时基金",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=513500&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
+      "description": "Bosera S&P500 Exchange Traded Open-end Index Securities Investment Fund",
+      "sourceSha256": "b334599df69e3cd0169787c3dd04f9f36bc10f47eff8b67bf26f724ebb1ad8eb",
+      "pngSha256": "b63df1310898004257c07d51da68e154159a418961c878805711b663f1cdb81a",
+      "transform": "Rasterize to 64x64 PNG"
+    },
+    "SSE:510300": {
+      "checked": "2026-10-30",
+      "role": "fund-manager",
+      "label": "华泰柏瑞基金",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=510300&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
+      "description": "Huatai-PineBridge CSI 300 ETF",
+      "sourceSha256": "0433cad3ab3ef283e7b7e3040b9ead4941a48af5700c7492dc94336d83a56f2e",
+      "pngSha256": "ffafc7104e688dae71b2c3fac015720416ad1a4c3425d17ceed92846aec731ac",
+      "transform": "Crop official header to existing diamond brand mark (0,0,133,127), trim, 64px PNG"
+    },
+    "SZSE:159915": {
+      "checked": "2026-10-30",
+      "role": "fund-manager",
+      "label": "易方达基金",
+      "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=159915&hl=0&exchange=SZSE&lang=en&search_type=undefined&domain=production",
+      "description": "E Fund ChiNext ETF",
+      "sourceSha256": "c6301e4a1b218c36c73b8d17945add353d4838f6d5b5f55667df67230aa0368d",
+      "pngSha256": "b8a1fabbc7ddbba2e0f90f3a7867aeb14481251fad060615e78a158c96e257ba",
+      "transform": "Rasterize to 64x64 PNG"
+    },
+    "MSFT": {
+      "pngSha256": "4c36c380ce6cdabc47715346cc0ca9784c4de606191d25818292e44ef0dd9cbd"
+    },
+    "AAPL": {
+      "pngSha256": "176cdfc06d38113ffb87248cff15ba540d457bff4f8a413b749dabe7f963809e"
+    },
+    "GOOGL": {
+      "pngSha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925"
+    },
+    "NVDA": {
+      "pngSha256": "4518ae6a9b81222510eac1635205f87c0fb118a79885529b0100b874105d94ba"
+    },
+    "TSLA": {
+      "pngSha256": "3602e044ec3f5f351f9723b8767d79326579d25b29776f26d73afdc3058d2a6c"
+    },
+    "AMZN": {
+      "pngSha256": "729b8726b47f185b4ef73096efe9dfc3552529910527f6328c34b01ccda45547"
+    },
+    "GOOG": {
+      "pngSha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925"
+    },
+    "HKEX:09988": {
+      "pngSha256": "91b9aaccfe963a58037560a50e29ac2cd2a93ecc4494fb2090b5371fb8d4bd77"
+    },
+    "crypto:BNB": {
+      "pngSha256": "db15021fb4c516d8b5d1d782ddc1bd35ff022702f0bae2b55cc3cd58d05f8f5c"
+    },
+    "crypto:BTC": {
+      "pngSha256": "a3043b7ac887dc8321fce2863963dfbfd6d66e24081326137c5b1e933efd96c8"
+    },
+    "IWM": {
+      "pngSha256": "634cd05f1f3bce387ec3bdc2f8d4c5bff2a18d99fa833bef3c8d4f35c5de6302"
+    },
+    "SPY": {
+      "pngSha256": "1e7f8695b6d5e629c280dc44221d85c96eeb180c7e85d15d6e20efc1f9ec3ef8"
+    },
+    "HKEX:01810": {
+      "pngSha256": "153d86edd6842dcf1b624e2a0d1a69ab67150ee3c6efa85f05c93083753a9d50"
+    },
+    "HKEX:03690": {
+      "pngSha256": "68e28fc4fd20b778a3e8f1142e2e4ed5609c92871220f489683538b8cd86aa3b"
+    },
+    "HKEX:00700": {
+      "pngSha256": "2f2ebdeab1886f75a99dcb85252443a725e1beb3e7f0c6a54e742e4cb9afe040"
+    },
+    "META": {
+      "pngSha256": "8226a71444503e62a28d3db52fcca141b84f11018ffff5c8fae287abaee64d75"
+    },
+    "crypto:USDC": {
+      "pngSha256": "c6c0016fd4bedb458f9eb8dc0c73fbb53922907361807831432399188f4bd590"
+    },
+    "crypto:ADA": {
+      "pngSha256": "a71c791899f33249c7a257347f7b079f5967401dfbbcf4224f82606c512862e1"
+    },
+    "crypto:DOGE": {
+      "pngSha256": "c6566da5b2061397cfe770f0ce9a9eaafd165bd84b1604746c27050ac593b342"
+    },
+    "QQQ": {
+      "pngSha256": "d8bf6c0b3c72d2edc965c8fbdfd1400d42edeb816c83e8d95b023e6f52b11fab"
+    },
+    "crypto:ETH": {
+      "pngSha256": "b3dc8a91152500a0edb08da882c912144f70d5cb5d45bf812de25a8b6916d56f"
+    },
+    "crypto:USDT": {
+      "pngSha256": "5c6bb0263f0995742aded7a2f26d66ea1d6b23e28a65810b6e7402abe93af352"
+    },
+    "crypto:XRP": {
+      "pngSha256": "210ce0e80bd8900aef521abf1bfa4646c72e68a1c962c40dfb7c697817932e48"
+    },
+    "crypto:SOL": {
+      "pngSha256": "655984db164c9c2b1a853080600d8457e37ebe633deafecf3606a5a6ea4b3b0f"
+    },
+    "SZSE:000001": {
+      "pngSha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783"
+    },
+    "SSE:601318": {
+      "pngSha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783"
+    },
+    "SSE:600519": {
+      "pngSha256": "b05c69c5db9c056522c128ac390a19b087d22e32600e6898920b249a892adf95"
+    },
+    "SZSE:300750": {
+      "pngSha256": "731f0dc2983b26e8b7504c2efe2030974f558362b754de9a3aa33284e2c2cf86"
+    },
+    "SPCX": {
+      "pngSha256": "3a04c4b36b97e36fe3eace46cfd75a519f3f05ca45e08d7501e367d9471a8cf4"
     }
   }
 }

@@ -15,6 +15,7 @@ import { marketQuotesConfig } from '@/lib/constants';
 import { type Market } from '@/lib/markets';
 import {cn} from '@/lib/utils';
 import Money from '@/components/Money';
+import CompanyLogo from '@/components/CompanyLogo';
 import { isRealtime } from '@/lib/market-data';
 import { type LiveQuote } from '@/hooks/useLiveQuotes';
 
@@ -93,7 +94,7 @@ export default function MarketExplorer({ market, chart = false }: { market: Mark
                     const q = quote(symbol);
                     const price = q?.c;
                     return <tr key={symbol}>
-                        <td>{chart ? <button data-testid={`${prefix}-symbol-${symbol}`} type="button" className="market-company" aria-pressed={selected[0] === symbol} onClick={() => setPicked(symbol)}><strong>{name}</strong><span className="mono">{symbol.split(':').at(-1)}</span></button> : <Link data-testid={`${prefix}-stock-${symbol}`} className="market-company" href={`/stocks/${quoteSymbol(symbol)}`}><strong>{name}</strong><span className="mono">{symbol.split(':').at(-1)}</span></Link>}</td>
+                        <td>{chart ? <button data-testid={`${prefix}-symbol-${symbol}`} type="button" className="market-company" aria-pressed={selected[0] === symbol} onClick={() => setPicked(symbol)}><CompanyLogo symbol={symbol} name={name}/><span className="market-company-copy"><strong>{name}</strong><span className="mono">{symbol.split(':').at(-1)}</span></span></button> : <Link data-testid={`${prefix}-stock-${symbol}`} className="market-company" href={`/stocks/${quoteSymbol(symbol)}`}><CompanyLogo symbol={symbol} name={name}/><span className="market-company-copy"><strong>{name}</strong><span className="mono">{symbol.split(':').at(-1)}</span></span></Link>}</td>
                         <td className="is-num"><PriceFlash value={price}>{finite(price) ? <Money value={price} currency={q?.currency??(market.id==='cn'?'CNY':market.id==='hk'?'HKD':market.id==='crypto'?'USDT':'USD')}/> : '—'}</PriceFlash></td>
                         <td className="is-num"><ChangePill value={finite(price) ? q?.dp : null} locale={locale} /></td>
                     </tr>;

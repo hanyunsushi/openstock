@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createPortal, flushSync } from 'react-dom';
 import { Toaster } from 'sonner';
 import { LogIn } from '@/components/icons';
-import { ApplicationRuntimeContext } from '@/components/ApplicationRuntime';
+import { ApplicationRuntimeContext,useApiPrefix } from '@/components/ApplicationRuntime';
 import { LocaleProvider, useLocale } from '@/components/LocaleProvider';
 import { type Locale } from '@/lib/i18n';
 import { getMarket, type Market } from '@/lib/markets';
@@ -31,7 +31,8 @@ import HelpPage from '@/components/views/HelpPage';
 import TermsPage from '@/components/views/TermsPage';
 import ArchitecturePage from '@/components/views/ArchitecturePage';
 import type {NavigationItem} from '@/lib/navigation';
-import {presentNavigation} from './navigation-presentation';
+import {presentNavigation,hydrateNavigationLogos} from './navigation-presentation';
+import {loadAssetLogo} from '@/lib/asset-logo.client';
 import { request } from './actions';
 import type { LiveQuote } from '@/hooks/useLiveQuotes';
 import type { getWatchlistData, getCompanyProfile } from '@/lib/actions/finnhub.actions';
@@ -99,14 +100,21 @@ function Page({path,session}:{path:string;session:Session}) {
 }
 function App({session,context,path,register}:{session:Session;context:Context;path:string;register:(handler:(key:string)=>void)=>void}) {
     const {locale,t,setLocale}=useLocale();
+    const apiPrefix=useApiPrefix();
     const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
     useEffect(()=>{
         context.onSession?.({authenticated:session.authenticated,isAdmin:session.isAdmin,username:session.username});
-        context.onNavigation?.(presentNavigation(session.navigation,t));
         context.onHeader?.({mounted:true,title,ready:true});
         context.onTopbarActions(context.topbarTarget ? [] : [{key:'locale',label:locale==='en'?'简体中文':'English',icon:'language'}]);
         register(key=>{if(key==='locale')setLocale(locale==='en'?'zh-CN':'en');});
     },[context,locale,session,title,t,setLocale,register]);
+    useEffect(()=>{
+        let cancelled=false;
+        const navigation=presentNavigation(session.navigation,t);
+        context.onNavigation?.(navigation);
+        if(session.authenticated)void hydrateNavigationLogos(navigation,symbol=>loadAssetLogo(symbol,apiPrefix)).then(items=>{if(!cancelled)context.onNavigation?.(items);});
+        return()=>{cancelled=true;};
+    },[context,session.navigation,session.authenticated,t,apiPrefix]);
     const signIn=async()=>{const value=await request<{url:string}>('/sign-in',{method:'POST'});window.location.assign(value.url);};
     return <>
         {context.topbarTarget&&createPortal(<div className="console-openstock-surface openstock-topbar-actions">

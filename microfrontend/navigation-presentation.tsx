@@ -1,6 +1,7 @@
 import {assetIdentity} from '@/lib/asset-identity';
 import glyphs from '@/components/icons/sf-glyphs.json';
 import type {NavigationItem} from '@/lib/navigation';
+import {isLogoPng,type ResolvedAssetLogo} from '@/lib/asset-logo';
 const icons={dashboard:'ChartLineUptrendXyaxisCircle',watchlist:'Bookmark',portfolio:'WalletBifold'} as const;
 const svg=Object.fromEntries(Object.entries(icons).map(([key,name])=>{
     const glyph=glyphs[name];
@@ -12,4 +13,11 @@ export function presentNavigation(items:NavigationItem[],translate:(label:string
         const stock=item.key.startsWith('stock-')?assetIdentity(item.key.slice(6),item.label):null;
         return {...item,label:stock?.name??translate(item.label),...(svg[item.key]?{iconSvg:svg[item.key]}:{}),...(stock?.logo?{iconImage:stock.logo}:{}),...(item.children?{children:presentNavigation(item.children,translate)}:{})};
     });
+}
+
+export async function hydrateNavigationLogos(items:NavigationItem[],resolve:(symbol:string)=>Promise<ResolvedAssetLogo|null>):Promise<NavigationItem[]>{
+    return Promise.all(items.map(async item=>{
+        const logo=item.key.startsWith('stock-')&&!item.iconImage?await resolve(item.key.slice(6)):null;
+        return {...item,...(logo&&isLogoPng(logo.src)?{iconImage:logo.src}:{}),...(item.children?{children:await hydrateNavigationLogos(item.children,resolve)}:{})};
+    }));
 }

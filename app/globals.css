@@ -1047,8 +1047,9 @@
     .market-quotes-table { min-width:320px; }
     .has-chart .market-quotes-table th { height:32px; padding:6px 10px; }
     .has-chart .market-quotes-table td { height:42px; padding:4px 10px; }
-    .has-chart .market-company { max-width:140px; gap:0; min-height:34px; justify-content:center; }
-    .market-company { display:flex; flex-direction:column; align-items:flex-start; gap:2px; max-width:180px; text-align:left; transition:color 300ms ease; }
+    .has-chart .market-company { max-width:180px; min-height:36px; }
+    .market-company { display:flex; align-items:center; gap:8px; max-width:180px; text-align:left; transition:color 300ms ease; }
+    .market-company-copy { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; }
     .market-company strong { max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:12px; font-weight:500; }
     .market-company .mono { color:var(--faint); font-size:11px; }
     .market-company:hover, .market-company[aria-pressed='true'] { color:var(--brand); }

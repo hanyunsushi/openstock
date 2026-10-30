@@ -17,3 +17,5 @@ app/favicon.ico 由同一圆形SVG等比生成64px PNG-in-ICO。Kreeper图形为
 - Microsoft：https://s3-symbol-logo.tradingview.com/microsoft--big.svg
 
 企业图形及商标权归各权利人所有，引用品牌资源不改变原许可与使用条件。功能图标来源与条款另见SF-SYMBOLS-NOTICE.md。
+
+A股动态标识从TradingView精确交易所/代码及普通股类型元数据解析，图形在服务端转换为64px PNG。ETF采用已核验的基金管理人品牌：159632华安、513500博时、510300华泰柏瑞、159915易方达；管理人标识不表示被跟踪指数或成分公司。华安与华泰柏瑞官网横版标志仅裁取原有图形，不重绘。原始URL、原图及衍生PNG SHA-256、裁取信息见asset-logos-sources.json；其他原有资产仅追加现有PNG摘要，未声称重新下载核验。未知基金管理人不自动套用供应商母公司Logo。
