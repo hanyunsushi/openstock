@@ -435,9 +435,9 @@
         overflow: hidden;
     }
     .sidebar-watchlist .side-item {
-        height: auto;
-        min-height: 44px;
-        padding-block: 6px;
+        height: 32px;
+        min-height: var(--control-height);
+        padding-block: 0;
     }
     .sidebar-language {
         overflow: hidden;
@@ -2315,8 +2315,8 @@
     .sidebar-watchlist-clip { overflow:hidden; }
     .sidebar-watchlist-clip .sidebar-watchlist { position:relative; overflow:visible; margin:2px 0 2px 12px; padding-left:16px; }
     .sidebar-watchlist-clip .sidebar-watchlist::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:1px; background:var(--sidebar-border); }
-    .sidebar-watchlist .side-item { min-height:44px; gap:8px; }
-    .sidebar-watchlist .company-logo { width:24px; height:24px; }
+    .sidebar-watchlist .side-item { gap:8px; }
+    .sidebar-watchlist .company-logo { width:16px; height:16px; }
     /* 品牌标识 / Logo：公司和加密资产共用同一来源，真实图片不受行情数据是否缺失影响。 */
     .company-logo.logo-well { width:36px; height:36px; }
     .company-logo.stock-header-logo { width:44px; height:44px; }

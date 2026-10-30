@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## 独立站自选股紧凑菜单（2026-10-30，待发布）
+
+独立站股票子项改为普通32px单行菜单、16px正圆Logo与公司名，长名称省略；触摸命中44px。保留路由、折叠、原Motion与用户数据，仅更新Web；Console当前menu-a和Adapter保持。合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
 ## Console自选股紧凑菜单（2026-10-30，已发布）
 
 股票子项统一为普通32px菜单行、16px正圆Logo与单行公司名；长名称省略，无代码第二行，原导航/折叠/Motion及移动抽屉保持。仅Console Host与OpenStock MFE静态发布，独立站侧栏及Web/Adapter运行镜像保持。

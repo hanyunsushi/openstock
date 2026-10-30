@@ -6,6 +6,7 @@ import {usePathname} from 'next/navigation';
 import {Star,ChevronDown} from '@/components/icons';
 import {SidebarLabel,SidebarList,sidebarSpring} from './SidebarMotion';
 import CompanyLogo from '@/components/CompanyLogo';
+import {assetIdentity} from '@/lib/asset-identity';
 import {useLocale} from '@/components/LocaleProvider';
 import {useReducedMotion} from '@/components/motion/useReducedMotion';
 const MotionLink=motion.create(Link);
@@ -20,7 +21,11 @@ export default function WatchlistBranch({watchlist,collapsed,onExpand}:{watchlis
         {!collapsed&&<button type="button" className="watchlist-disclosure" data-testid="sidebar-watchlist-toggle" aria-label={t(open?'Collapse watchlist':'Expand watchlist')} aria-expanded={open} aria-controls="sidebar-watchlist-children" onClick={()=>setOpen(value=>!value)}><motion.span animate={{rotate:open?0:-90}} transition={reduce?{duration:0}:sidebarSpring}><ChevronDown/></motion.span></button>}
         <AnimatePresence initial={false}>{open&&!collapsed&&<motion.div ref={childrenRef} id="sidebar-watchlist-children" className="sidebar-watchlist-clip" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={reduce?{duration:0}:sidebarSpring}>
             <motion.div className="sidebar-watchlist" initial="hidden" animate="visible" exit="hidden" variants={{visible:{transition:{staggerChildren:reduce?0:.045}},hidden:{transition:{staggerChildren:reduce?0:.025,staggerDirection:-1}}}}>
-                {watchlist.length?<SidebarList>{watchlist.map(({symbol,company,logo})=><MotionLink key={symbol} variants={{hidden:{opacity:0,y:reduce?0:-6,filter:reduce?'none':'blur(3px)'},visible:{opacity:1,y:0,filter:'blur(0px)'}}} data-testid={`sidebar-stock-${symbol}`} href={`/stocks/${encodeURIComponent(symbol)}`} title={company} aria-current={decodeURIComponent(path)===`/stocks/${symbol}`?'page':undefined} className={`side-item ${decodeURIComponent(path)===`/stocks/${symbol}`?'is-active':''}`}><CompanyLogo symbol={symbol} name={company} logo={logo}/><span className="min-w-0 flex-1"><span className="block truncate">{company}</span><span className="mono block truncate text-[11px] text-faint">{symbol}</span></span></MotionLink>)}</SidebarList>:<p className="px-3 py-2 text-xs text-faint">{t('Star a stock to pin it here.')}</p>}
+                {/* 侧边栏 / 股票子菜单：普通菜单行只显示圆形Logo和单行公司名，长名称省略。 */}
+                {watchlist.length?<SidebarList>{watchlist.map(({symbol,company,logo})=>{
+                    const stock=assetIdentity(symbol,company);
+                    return <MotionLink key={symbol} variants={{hidden:{opacity:0,y:reduce?0:-6,filter:reduce?'none':'blur(3px)'},visible:{opacity:1,y:0,filter:'blur(0px)'}}} data-testid={`sidebar-stock-${symbol}`} href={`/stocks/${encodeURIComponent(symbol)}`} title={stock.name} aria-current={decodeURIComponent(path)===`/stocks/${symbol}`?'page':undefined} className={`side-item ${decodeURIComponent(path)===`/stocks/${symbol}`?'is-active':''}`}><CompanyLogo symbol={symbol} name={stock.name} logo={logo}/><span className="sidebar-stock-name min-w-0 flex-1 truncate">{stock.name}</span></MotionLink>;
+                })}</SidebarList>:<p className="px-3 py-2 text-xs text-faint">{t('Star a stock to pin it here.')}</p>}
             </motion.div>
         </motion.div>}</AnimatePresence>
     </div>;
