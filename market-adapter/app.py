@@ -59,7 +59,7 @@ async def call_provider(action, args, timeout, validate=lambda value: value):
     state = _provider_health.setdefault(scope, {'failures':0, 'calls':0, 'openUntil':0})
     if state['openUntil'] > time.time(): raise RuntimeError('Source cooling down')
     try:
-        await asyncio.wait_for(_slots.acquire(), 2)
+        await asyncio.wait_for(_slots.acquire(), max(4, timeout))
     except TimeoutError:
         raise HTTPException(503, "Market data adapter is busy")
     started = time.monotonic()

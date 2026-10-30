@@ -1,4 +1,6 @@
 import {describe, it, expect, vi, afterEach} from 'vitest';
+import coverage from '@/market-adapter/coverage-cases.json';
+import {MARKETS} from '@/lib/markets';
 import cases from '@/market-adapter/instrument-cases.json';
 import {identifyInstrument, rankSearchCandidates} from '@/lib/instruments';
 import {validateQuote, bestQuote} from '@/lib/quote-quality';
@@ -10,6 +12,13 @@ describe('shared instrument identity',()=>{
         const item=identifyInstrument(row.input);
         expect(item?.canonical ?? null).toBe(row.canonical);
         expect(item?.market ?? null).toBe(row.market);
+    });
+    it('requires live coverage fixtures for every default native market symbol',()=>{
+        const tested=new Set(coverage.securities.map(s=>identifyInstrument(s.query)!.canonical));
+        for(const market of MARKETS.filter(m=>['us','cn','hk'].includes(m.id))) {
+            for(const symbol of [...market.pulse.map(p=>p.symbol),...market.groups.flatMap(g=>g.symbols.map(([symbol])=>symbol))]) expect(tested.has(identifyInstrument(symbol)!.canonical),symbol).toBe(true);
+        }
+        expect(coverage.spotPairs).toEqual(expect.arrayContaining(MARKETS.find(m=>m.id==='crypto')!.pulse.map(p=>p.symbol.slice(8))));
     });
     it('uses the same identities in holdings and keeps unsupported instruments out',()=>{
         for(const row of cases) {

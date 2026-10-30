@@ -1,7 +1,8 @@
 """Validate complete source snapshots before caching or selecting them."""
 import math
 import time
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from instruments import CONTRACT
 
 MAX_TRADE_AGE = 14 * 86400
@@ -51,7 +52,13 @@ def quote_rank(quote):
 
 def needs_backup(quote, now=None):
     now = time.time() if now is None else now
-    return any(quote.get(key) is None for key in ('pc','d','dp')) or now - quote['t'] > 20 * 60
+    market = 'CN' if quote.get('exchange') in ('SSE','SZSE') else 'HK' if quote.get('exchange') == 'HKEX' else 'US'
+    session = CONTRACT['sessions'][market]
+    local = datetime.fromtimestamp(now, ZoneInfo(session['timeZone']))
+    minute = local.hour * 60 + local.minute
+    opened = local.weekday() < 5 and any(start <= minute < end for start,end in session['hours'])
+    age = now - quote['t']
+    return any(quote.get(key) is None for key in ('pc','d','dp')) or age > 3*86400 or opened and age > 20*60
 
 
 def validate_history(raw, code, start, end, adjust):

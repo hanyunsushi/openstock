@@ -10,15 +10,9 @@ import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 
-SAMPLES = [
-    ('600519','600519.SS','CNY','Common Stock'), ('688981','688981.SS','CNY','Common Stock'),
-    ('300750','300750.SZ','CNY','Common Stock'), ('301269','301269.SZ','CNY','Common Stock'),
-    ('510300','510300.SS','CNY','ETF'), ('159915','159915.SZ','CNY','ETF'),
-    ('159632','159632.SZ','CNY','ETF'), ('513500','513500.SS','CNY','ETF'),
-    ('HKEX:00700','00700.HK','HKD',None), ('HKEX:02800','02800.HK','HKD',None),
-    ('HKEX:82800','82800.HK','CNY',None), ('AAPL','AAPL','USD','Common Stock'),
-    ('SPY','SPY','USD','ETF'), ('QQQ','QQQ','USD','ETF'), ('BRK-B','BRK.B','USD','Common Stock'),
-]
+from pathlib import Path
+SAMPLES = json.loads(Path(__file__).with_name('coverage-cases.json').read_text())
+
 
 
 def main():
@@ -49,11 +43,18 @@ def main():
         assert 0<q['t']<=time.time()+300 and time.time()-q['t']<14*86400
         assert q.get('dp') is not None, 'Missing daily change'
         return dict(provider=q['provider'],currency=q['currency'],exchange=q['exchange'],tradeTime=q['t'],stale=q.get('stale',False))
-    for query,symbol,currency,kind in SAMPLES:
+    for sample in SAMPLES['securities']:
+        query,symbol,currency,kind = (sample[k] for k in ('query','symbol','currency','type'))
         check('search:'+query,lambda:search(query,symbol,kind))
         check('quote:'+query,lambda:quote(query,currency))
     for query,symbol in [('纳斯达克ETF华安','159632.SZ'),('标普500ETF博时','513500.SS'),('中芯国际','688981.SS'),('SSE:513500','513500.SS'),('NYSE:BRK.B','BRK.B')]:
         check('alias:'+query,lambda:search(query,symbol))
+    for pair in SAMPLES['spotPairs']:
+        def spot():
+            with urllib.request.urlopen('https://api.binance.com/api/v3/ticker/24hr?symbol='+pair,timeout=12) as response:q=json.load(response)
+            assert q['symbol']==pair and float(q['lastPrice'])>0 and 0<q['closeTime']<=time.time()*1000+300000
+            return dict(provider='binance',quote=pair,changePresent=q.get('priceChangePercent') is not None)
+        check('spot:'+pair,spot)
     if args.history:
         end=date.today();start=end-timedelta(days=14)
         for symbol in ['600519.SS','159632.SZ']:

@@ -7,6 +7,7 @@ sources:
   - lib/actions/finnhub.actions.ts
   - lib/market-adapter.ts
   - market-adapter/instrument-contract.json
+  - market-adapter/coverage-cases.json
   - market-adapter/instruments.py
   - market-adapter/quality.py
   - market-adapter/app.py
@@ -26,7 +27,7 @@ CN 保存 `SSE:代码`/`SZSE:代码`，供应商使用 `.SS`/`.SZ`；HK 保存�
 | Binance Spot | public ticker报价；未实现独立搜索目录 | 按交易对实际计价资产 | 无 |
 | 其他已配置市场 | TradingView组件范围 | 不伪装成原生报价/持仓支持 | 无 |
 
-LOF、场外基金、B股、指数、债券、权证、期权、期货及未知供应商类型不自动当股票。港股目录类型不能稳定区分股票与基金时使用 `Listed Security`，不捏造 Common Stock。行情门户不具备交易所授权实时流保证，统一保留延迟标签。
+LOF、场外基金、B股、指数、债券、权证、期权、期货及未知供应商类型不自动当股票。默认沃尔玛使用已核实的NASDAQ:WMT；完整展示样本的实网矩阵会拒绝陈旧交易所配置。港股目录类型不能稳定区分股票与基金时使用 `Listed Security`，不捏造 Common Stock。行情门户不具备交易所授权实时流保证，统一保留延迟标签。
 
 # 检索
 
@@ -38,7 +39,7 @@ Nasdaq `nasdaqlisted.txt` 与 `otherlisted.txt` 同时通过表头、测试标�
 
 # 报价与选源
 
-`getQuote` 使用统一身份路由：CN/HK到Adapter，US有key时先Finnhub，否则Adapter，Binance单独适配。Finnhub失败、空价、质量不合格、缺少涨跌或成交时间较旧时读取Adapter备用；合法的新鲜完整主源走快速路径。Adapter腾讯优先，东方财富备用；日线腾讯优先、东方财富其次、普通股最后BaoStock，ETF跳过BaoStock。
+`getQuote` 使用统一身份路由：CN/HK到Adapter，US有key时先Finnhub，否则Adapter，Binance单独适配。Finnhub失败、空价、质量不合格、缺少涨跌、交易时段内成交超过20分钟、或成交超过三天时读取Adapter备用；合法的新鲜完整主源走快速路径。Adapter腾讯优先，东方财富备用；日线腾讯优先、东方财富其次、普通股最后BaoStock，ETF跳过BaoStock。
 
 每份报价在进入缓存前校验代码、交易所、币种、有限正价、成交时间（允许5分钟时钟偏差，超过14天拒绝）、昨收/涨跌算术一致性和高低范围。有昨收时只在同一份快照内推导缺失涨跌。多份可用快照按成交分钟新旧、字段完整度、固定来源优先级选一整份，禁止跨交易日拼接字段。非交易时间仍可返回最后成交，不把抓取时间当成交时间，也不把最后成交较旧直接叫网络缓存过期。
 
@@ -46,15 +47,17 @@ Nasdaq `nasdaqlisted.txt` 与 `otherlisted.txt` 同时通过表头、测试标�
 
 # 故障边界
 
-`load` 负责同键去重、1000项有界缓存、30秒失败冷却。每次源调用单独持有四进程信号量，子进程超时后kill关闭阻塞socket；按操作/市场记录源调用、延迟、成功/失败、拒绝结果和类型过滤。连续三次传输故障触发30秒来源冷却；无此标的、未知类型或校验拒绝不会熔断整市场。
+`load` 负责同键去重、1000项有界缓存、30秒失败冷却。每次源调用单独持有四进程信号量，排队预算至少4秒以承接默认页面批量请求，子进程超时后kill关闭阻塞socket；按操作/市场记录源调用、延迟、成功/失败、拒绝结果和类型过滤。连续三次传输故障触发30秒来源冷却；无此标的、未知类型或校验拒绝不会熔断整市场。
 
 报价故障降级只在原始抓取后10分钟内返回，标记stale且保持成交/抓取时间；Web的Finnhub缓存也保持原始抓取时间，失败不能无限续期。自选缺失涨跌显示未知，不能转成0%；轮询的新快照不会继承上一快照的涨跌字段。Binance校验实际返回pair，识别已声明的计价资产；未知后缀拒绝，不默认BNB。股票日变动与币安24小时滚动变动保留各自语义，币安私人账户估值不改。
 
 # 日线与验证
 
+交易时段按共享合同的交易所时区、工作日和午休判断，纽约时区覆盖夏令时；未接入法定节假日历。闭市且完整的最近三天快照不因20分钟阈值额外触发慢速备用。
+
 日线必须非空、代码/复权/周期匹配、日期有序且落在请求区间、OHLC及非负量额有效，失败继续备用。复权none/forward/backward明确映射；成交量为股、金额为货币基本单位。AKShare 1.19.1腾讯接口已转换单位，不能重复乘100/10000；东方财富原始成交量为手，在适配边界乘100。
 
-离线入口：`npm test`、`npm run typecheck`、`npm run test:adapter`，CI使用Python unittest discover；运行环境需安装适配器requirements。只读实网入口：`npm run test:market:live -- --base http://market-adapter:8000 --history --report /tmp/market-report.json`，需处于Adapter可达网络。覆盖主板/科创/创业板、境内ETF/QDII、港币/人民币柜台、美股股票/ETF/股类、别名、三种日线复权；任一缺项退出非零。报告不含用户账户、持仓或秘密。
+离线入口：`npm test`、`npm run typecheck`、`npm run test:adapter`，CI使用Python unittest discover；运行环境需安装适配器requirements。只读实网入口：`npm run test:market:live -- --base http://market-adapter:8000 --history --report /tmp/market-report.json`，需处于Adapter可达网络。coverage-cases.json覆盖全部默认原生市场展示标的及关键回归：44只证券、10个Binance Spot交易对，含主板/科创/创业板、境内ETF/QDII、港币/人民币柜台、美股股票/ETF/股类、别名与三种日线复权，共109项。应用测试核对默认MARKETS项必须存在实网矩阵样本，扩展菜单时不能漏掉验收；25标的冷请求并发另有专项回归。任一缺项退出非零。报告不含用户账户、持仓或秘密。
 
 `/health`只报告进程和已发生调用状态，不能替代实网样本验收。`/capabilities`发布明确支持边界，不声称全球市场完整覆盖。免费源无可用报价时保持未知并可重试，不编造数据。
 

@@ -59,7 +59,7 @@ def ak_quote(market, code):
             if code.startswith('8') and not name.endswith(('-R', '—R')): raise ValueError('Unverified RMB counter')
             if code.startswith('09') and not name.endswith(('-U', '—U')): raise ValueError('Unverified USD counter')
             result['currency'] = 'CNY' if code.startswith('8') else 'USD' if code.startswith('09') else 'HKD'
-        if market == 'CN' and is_etf(code) and 'ETF' not in result['name'].upper(): raise ValueError('Unverified ETF quote')
+        if market == 'CN' and is_etf(code) and ('ETF' not in result['name'].upper() or re.search(r'LOF|联接', result['name'], re.I)): raise ValueError('Unverified ETF quote')
         if market == 'US': result['exchange'] = CONTRACT['eastmoney']['usExchanges'][market_id]
         return result
     raise ValueError('Unsupported quote market')
@@ -115,7 +115,7 @@ def search(query, limit):
                 and (int(code) < 10000 or 80000 <= int(code) < 90000)):
             symbol, exchange = f"{code.zfill(5)}.HK", "HKEX"
         elif (kind in CONTRACT['eastmoney']['stockTypes'] and re.fullmatch(r"[036]\d{5}", code)
-              or kind == "Fund" and cn_exchange(code) and is_etf(code) and "ETF" in raw.get("Name", "").upper()):
+              or kind == "Fund" and cn_exchange(code) and is_etf(code) and "ETF" in raw.get("Name", "").upper() and not re.search(r"LOF|联接", raw.get("Name", ""), re.I)):
             exchange = cn_exchange(code)
             if raw.get("MktNum") != ("1" if exchange == "SSE" else "0"):
                 continue

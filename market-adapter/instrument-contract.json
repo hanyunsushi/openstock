@@ -190,5 +190,42 @@
     "options",
     "futures",
     "unverified provider types"
-  ]
+  ],
+  "sessions": {
+    "US": {
+      "timeZone": "America/New_York",
+      "hours": [
+        [
+          570,
+          960
+        ]
+      ]
+    },
+    "CN": {
+      "timeZone": "Asia/Shanghai",
+      "hours": [
+        [
+          570,
+          690
+        ],
+        [
+          780,
+          900
+        ]
+      ]
+    },
+    "HK": {
+      "timeZone": "Asia/Hong_Kong",
+      "hours": [
+        [
+          570,
+          720
+        ],
+        [
+          780,
+          960
+        ]
+      ]
+    }
+  }
 }

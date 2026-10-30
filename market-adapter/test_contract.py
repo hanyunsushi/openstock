@@ -8,7 +8,7 @@ from unittest.mock import patch, AsyncMock
 import app
 import instruments
 import providers
-from quality import validate_quote, validate_history
+from quality import validate_quote, validate_history, needs_backup
 
 
 def snapshot(**fields):
@@ -17,7 +17,7 @@ def snapshot(**fields):
 
 class IdentityTests(unittest.TestCase):
     def test_shared_identity_cases(self):
-        for case in json.loads(Path('instrument-cases.json').read_text()):
+        for case in json.loads(Path(__file__).with_name('instrument-cases.json').read_text()):
             with self.subTest(symbol=case['input']):
                 item=instruments.identify(case['input'])
                 self.assertEqual(item and item['canonical'],case['canonical'])
@@ -48,6 +48,15 @@ class IdentityTests(unittest.TestCase):
             self.assertEqual(providers.tencent_quote('HK','82800')['currency'],'CNY')
         parts[75]=''
         with patch.object(providers,'http_get',return_value='v="'+'~'.join(parts)+'";'), self.assertRaises(ValueError):providers.tencent_quote('HK','82800')
+
+    def test_complete_last_session_quote_does_not_probe_closed_market(self):
+        from datetime import datetime, timezone
+        closed=datetime(2026,10,30,8,0,tzinfo=timezone.utc).timestamp()
+        q={**snapshot(),'exchange':'NYSE','currency':'USD','t':closed-12*3600}
+        self.assertFalse(needs_backup(q,closed))
+        opened=datetime(2026,10,30,15,0,tzinfo=timezone.utc).timestamp()
+        self.assertTrue(needs_backup(q,opened))
+        self.assertTrue(needs_backup({**q,'pc':None},closed))
 
     def test_history_rejects_wrong_adjustment_empty_dates_and_ranges(self):
         history={'symbol':'159632','adjust':'none','interval':'1d','data':[dict(date='2026-10-29',open=2,close=2.1,high=2.2,low=1.9,volume=100,amount=205)]}
@@ -103,6 +112,15 @@ class SelectionTests(unittest.IsolatedAsyncioTestCase):
             app._provider_health['tencent_quote:CN']['openUntil']=0
             await app.call_provider('tencent_quote',['CN','600519'],1)
         self.assertEqual(app._provider_health['tencent_quote:CN']['failures'],0)
+
+    async def test_default_page_burst_keeps_primary_capacity(self):
+        async def provider(action,args,timeout):
+            await asyncio.sleep(.35)
+            return {**snapshot(),'code':args[1]}
+        with patch.object(app,'run_provider',side_effect=provider) as mock:
+            values=await asyncio.gather(*[app.quote(str(600000+i)) for i in range(25)])
+        self.assertTrue(all(v['quality']=='validated' for v in values))
+        self.assertEqual(mock.call_count,25)
 
     async def test_global_provider_concurrency_bound(self):
         active=peak=0

@@ -98,7 +98,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([(r["symbol"], r["type"]) for r in rows], [("510300.SS", "ETF"), ("159915.SZ", "ETF"), ("159632.SZ", "ETF"), ("513500.SS", "ETF")])
         data = [{"Code": c, "Name": n, "Classify": k, "MktNum": m} for c, n, k, m in [
             ("510300", "沪深300ETF", "Fund", "1"), ("159915", "创业板ETF", "Fund", "0"),
-            ("161725", "白酒LOF", "Fund", "0"), ("510300", "场外ETF联接", "OTCFUND", "150"),
+            ("161725", "白酒LOF", "Fund", "0"), ("501225", "海外ETF联接LOF", "Fund", "1"), ("510300", "场外ETF联接", "OTCFUND", "150"),
             ("518880", "黄金ETF", "Fund", "0"), ("600519", "贵州茅台", "AStock", "1")]]
         with patch.object(providers, "http_get", return_value=json.dumps({"QuotationCodeTable": {"Data": data}})):
             rows = providers.search("ETF", "15")["result"]

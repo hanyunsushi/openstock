@@ -1,3 +1,4 @@
+import contract from '@/market-adapter/instrument-contract.json';
 import { identifyInstrument } from '@/lib/instruments';
 import type { AdapterQuote } from '@/lib/market-adapter';
 
@@ -32,7 +33,12 @@ export function validateQuote(raw: unknown, symbol: string, provider: string): A
 }
 
 export function needsQuoteBackup(q: AdapterQuote) {
-    return q.stale || q.pc == null || q.d == null || q.dp == null || Date.now()/1000-(q.t || 0) > 20*60;
+    const session = contract.sessions.US;
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:session.timeZone,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+    const minute=Number(parts.hour)*60+Number(parts.minute);
+    const opened=!['Sat','Sun'].includes(parts.weekday) && session.hours.some(([start,end])=>minute>=start && minute<end);
+    const age=Date.now()/1000-(q.t || 0);
+    return q.stale || q.pc == null || q.d == null || q.dp == null || age>3*86400 || opened && age>20*60;
 }
 
 export function bestQuote(a: AdapterQuote, b: AdapterQuote | null) {

@@ -40,7 +40,7 @@ export default function DashboardView({ market, pulse }: { market: Market; pulse
                 <div className="section-head">
                     <div>
                         <h2 className="section-title">{t('Pulse')}</h2>
-                        <p className="section-sub">{native ? (market.id === 'cn' || market.id === 'hk' ? t('Market snapshots') : t('Our shared quotes via Finnhub')) : `${t(market.feed)} ${t('Quotes')} via TradingView`}</p>
+                        <p className="section-sub">{native ? t('Market snapshots') : `${t(market.feed)} ${t('Quotes')} via TradingView`}</p>
                     </div>
                     {native && <DataFreshness delayed={market.id === 'cn' || market.id === 'hk'} />}
                 </div>
