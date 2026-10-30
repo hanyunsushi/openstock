@@ -93,7 +93,7 @@ export function SidebarList({ children }: { children: ReactNode }) {
                             'aria-current'?: string;
                         }>;
                         const key = String(el.key ?? i);
-                        const selected = el.props['aria-current'] === 'page';
+                        const selected = el.props['aria-current'] === 'page' || el.props.className?.split(' ').includes('is-active');
                         return (
                             <div
                                 key={key}

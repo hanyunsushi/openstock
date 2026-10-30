@@ -3,7 +3,7 @@
 import DataTableFrame from '@/components/DataTableFrame';
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import CompanyLogo from "@/components/CompanyLogo";
 import { Bell, Search, Star } from "@/components/icons";
 import CreateAlertModal from "./CreateAlertModal";
 import WatchlistButton from "@/components/WatchlistButton";
@@ -67,11 +67,7 @@ export default function WatchlistTable({ initialRows }: { initialRows: Row[] }) 
                         <tr key={row.symbol}>
                             <td className="max-w-[320px]">
                                 <Link data-testid={`watchlist-stock-${row.symbol}`} href={`/stocks/${row.symbol}`} className="group flex items-center gap-3">
-                                    {row.logo ? (
-                                        <span className="logo-well"><Image src={row.logo} alt="" width={36} height={36} unoptimized className="size-full object-contain p-1" /></span>
-                                    ) : (
-                                        <span className="logo-well is-empty">{row.symbol[0]}</span>
-                                    )}
+                                    <CompanyLogo symbol={row.symbol} name={row.name} logo={row.logo} className="logo-well"/>
                                     <span className="min-w-0">
                                         <span className="block truncate font-semibold text-foreground group-hover:text-brand-ink transition-colors" title={row.name}>{row.name}</span>
                                         <span className="mono block text-[12px] text-faint">{row.symbol}</span>

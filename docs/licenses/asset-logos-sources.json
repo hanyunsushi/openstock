@@ -1,0 +1,42 @@
+{
+  "note": "Company and cryptocurrency marks belong to their respective owners. These public brand graphics identify assets and do not convey market data. 64px PNG derivatives are bundled to avoid depending on private quote API keys or remote image availability.",
+  "sources": {
+    "MSFT": "https://s3-symbol-logo.tradingview.com/microsoft--big.svg",
+    "AAPL": "https://s3-symbol-logo.tradingview.com/apple--big.svg",
+    "GOOGL": "https://s3-symbol-logo.tradingview.com/alphabet--big.svg",
+    "NVDA": "https://s3-symbol-logo.tradingview.com/nvidia--big.svg",
+    "TSLA": "https://s3-symbol-logo.tradingview.com/tesla--big.svg",
+    "AMZN": "https://s3-symbol-logo.tradingview.com/amazon--big.svg",
+    "GOOG": "https://s3-symbol-logo.tradingview.com/alphabet--big.svg",
+    "HKEX:09988": "https://s3-symbol-logo.tradingview.com/alibaba--big.svg",
+    "crypto:BNB": "https://s3-symbol-logo.tradingview.com/crypto/XTVCBNB--big.svg",
+    "crypto:BTC": "https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC--big.svg",
+    "IWM": "https://s3-symbol-logo.tradingview.com/ishares--big.svg",
+    "SPY": "https://s3-symbol-logo.tradingview.com/spdr-sandp500-etf-tr--big.svg",
+    "HKEX:01810": "https://s3-symbol-logo.tradingview.com/xiaomi--big.svg",
+    "HKEX:03690": "https://s3-symbol-logo.tradingview.com/meituan--big.svg",
+    "HKEX:00700": "https://s3-symbol-logo.tradingview.com/tencent--big.svg",
+    "META": "https://s3-symbol-logo.tradingview.com/meta-platforms--big.svg",
+    "crypto:USDC": "https://s3-symbol-logo.tradingview.com/crypto/XTVCUSDC--big.svg",
+    "crypto:ADA": "https://s3-symbol-logo.tradingview.com/crypto/XTVCADA--big.svg",
+    "crypto:DOGE": "https://s3-symbol-logo.tradingview.com/crypto/XTVCDOGE--big.svg",
+    "QQQ": "https://s3-symbol-logo.tradingview.com/invesco--big.svg",
+    "crypto:ETH": "https://s3-symbol-logo.tradingview.com/crypto/XTVCETH--big.svg",
+    "crypto:USDT": "https://s3-symbol-logo.tradingview.com/crypto/XTVCUSDT--big.svg",
+    "crypto:XRP": "https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP--big.svg",
+    "crypto:SOL": "https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL--big.svg",
+    "SZSE:000001": "https://s3-symbol-logo.tradingview.com/ping-an--big.svg",
+    "SSE:601318": "https://s3-symbol-logo.tradingview.com/ping-an--big.svg",
+    "SSE:600519": "https://www.moutaichina.com/mtgf/imageDir/siteIcon.ico",
+    "SZSE:300750": "https://www.catl.com/en/favicon.ico",
+    "SPCX": "https://s3-symbol-logo.tradingview.com/spacex--big.svg"
+  },
+  "identityVerification": {
+    "SPCX": {
+      "source": "https://query1.finance.yahoo.com/v1/finance/search?q=SPCX&quotesCount=3&newsCount=0",
+      "name": "Space Exploration Technologies",
+      "quoteType": "EQUITY",
+      "checked": "2026-10-30"
+    }
+  }
+}

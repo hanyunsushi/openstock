@@ -1,7 +1,7 @@
 'use client';
 
 import Link from "next/link";
-import { LineChart } from "@/components/icons";
+import CompanyLogo from "@/components/CompanyLogo";
 import ChangePill from "@/components/ChangePill";
 import PriceFlash from "@/components/PriceFlash";
 import { useLiveQuotes, type LiveQuote } from "@/hooks/useLiveQuotes";
@@ -21,7 +21,7 @@ export default function PulseTile({ symbol, label, initial }: { symbol: string; 
     return (
         <Link data-testid={`pulse-${symbol}`} href={`/stocks/${encodeURIComponent(symbol)}`} className="bento-tile">
             <div className="bento-head">
-                <span className="bento-ico"><LineChart /></span>
+                <CompanyLogo symbol={symbol} name={label} className="pulse-logo"/>
                 <span className="truncate">{label}</span>
                 <span className="mono ml-auto text-xs text-faint">{symbol.replace('BINANCE:', '')}</span>
             </div>

@@ -1,19 +1,14 @@
 'use client';
 import {useState} from 'react';
 import Image from 'next/image';
-import {normalizeHoldingSymbol} from '@/lib/holdings';
-// 品牌标识：企业自己的Logo，不使用状态点或功能SF符号冒充。
-export default function CompanyLogo({symbol,name,logo,className=''}:{symbol:string;name:string;logo?:string;className?:string}){
-    const [failed,setFailed]=useState<string|null>(null);
-    let normalized=symbol;try{normalized=normalizeHoldingSymbol(symbol);}catch{}
-    const known:Record<string,string>={
-        'SSE:600519':'https://www.moutaichina.com/mtgf/imageDir/siteIcon.ico',
-        'HKEX:00700':'https://s3-symbol-logo.tradingview.com/tencent--big.svg',
-        MSFT:'https://s3-symbol-logo.tradingview.com/microsoft--big.svg',
-        AAPL:'https://s3-symbol-logo.tradingview.com/apple--big.svg',
-    };
-    const src=logo||known[normalized];
-    return <span className={`company-logo ${className}`} aria-hidden="true">
-        {src&&failed!==src?<Image src={src} alt="" width={28} height={28} unoptimized onError={()=>setFailed(src)}/>:<span>{(name||symbol).slice(0,1).toUpperCase()}</span>}
+import {assetIdentity,type AssetKind} from '@/lib/asset-identity';
+// 品牌标识：同源内嵌品牌资产优先于缺失行情资料；失败仍保留可识别首字。
+export default function CompanyLogo({symbol,name,logo,className='',kind='stock'}:{symbol:string;name:string;logo?:string;className?:string;kind?:AssetKind}){
+    const identity=assetIdentity(symbol,name,kind);
+    const [failed,setFailed]=useState<string[]>([]);
+    const fallback=/^[A-Z][A-Z0-9.-]{0,14}$/.test(identity.symbol)?identity.kind==='crypto'?`https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@0.18.1/128/color/${identity.symbol.toLowerCase()}.png`:`https://financialmodelingprep.com/image-stock/${identity.symbol}.png`:undefined;
+    const src=[identity.logo,logo,fallback].find(source=>source&&!failed.includes(source));
+    return <span className={`company-logo ${!src?'is-empty':''} ${className}`} aria-hidden="true" data-asset-kind={identity.kind}>
+        {src?<Image src={src} alt="" width={36} height={36} unoptimized onError={()=>setFailed(previous=>[...previous,src])}/>:<span>{identity.name.slice(0,1).toUpperCase()}</span>}
     </span>;
 }

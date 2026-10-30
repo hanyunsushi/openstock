@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import CompanyLogo from '@/components/CompanyLogo';
 import { useLocale } from '@/components/LocaleProvider';
 import { Bell, CalendarClock, Gauge, Landmark, MoveVertical } from "@/components/icons";
 import WatchlistButton from "@/components/WatchlistButton";
@@ -62,11 +62,7 @@ export default function StockHeaderView({symbol, isInWatchlist, quote, profile}:
         <section className="hatch">
             <div className="card flex flex-wrap items-center gap-x-6 gap-y-4 p-4">
                 <div className="flex min-w-0 flex-1 basis-64 items-center gap-5">
-                    {profile?.logo ? (
-                        <span className="logo-well size-11"><Image src={profile.logo} alt="" width={44} height={44} unoptimized className="size-full object-contain p-1.5" /></span>
-                    ) : (
-                        <span className="logo-well is-empty size-11">{symbol[0]}</span>
-                    )}
+                    <CompanyLogo symbol={symbol} name={company} logo={profile?.logo} className="stock-header-logo"/>
                     <div className="min-w-0">
                         <h1 className="truncate text-xl font-medium tracking-[-0.03em]">{company}</h1>
                         <p className="mono truncate text-[12.5px] text-faint">

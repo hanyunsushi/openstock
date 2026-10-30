@@ -30,6 +30,8 @@ import AboutPage from '@/components/views/AboutPage';
 import HelpPage from '@/components/views/HelpPage';
 import TermsPage from '@/components/views/TermsPage';
 import ArchitecturePage from '@/components/views/ArchitecturePage';
+import type {NavigationItem} from '@/lib/navigation';
+import {presentNavigation} from './navigation-presentation';
 import { request } from './actions';
 import type { LiveQuote } from '@/hooks/useLiveQuotes';
 import type { getWatchlistData, getCompanyProfile } from '@/lib/actions/finnhub.actions';
@@ -39,7 +41,6 @@ import '@/app/globals.css';
 import './style.css';
 
 declare const __APP_VERSION__: string;
-type NavigationItem = { key:string; label:string; path:string; public?:boolean };
 type Session = { authenticated:boolean; isAdmin:boolean; username:string; locale:Locale; navigation:NavigationItem[]; user?:ProfileUser; initialStocks?:StockWithWatchlistStatus[] };
 type Context = {
     initialPath:string; topbarTarget?:HTMLElement;
@@ -101,7 +102,7 @@ function App({session,context,path,register}:{session:Session;context:Context;pa
     const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
     useEffect(()=>{
         context.onSession?.({authenticated:session.authenticated,isAdmin:session.isAdmin,username:session.username});
-        context.onNavigation?.(session.navigation.map(item=>({...item,label:t(item.label)})));
+        context.onNavigation?.(presentNavigation(session.navigation,t));
         context.onHeader?.({mounted:true,title,ready:true});
         context.onTopbarActions(context.topbarTarget ? [] : [{key:'locale',label:locale==='en'?'简体中文':'English',icon:'language'}]);
         register(key=>{if(key==='locale')setLocale(locale==='en'?'zh-CN':'en');});

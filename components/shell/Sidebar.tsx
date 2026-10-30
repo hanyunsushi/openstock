@@ -8,14 +8,13 @@ import { usePathname } from 'next/navigation';
 import {
     LayoutDashboard,
     PanelLeftClose,
-    Star,
     WalletCards,
     X,
 } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/components/LocaleProvider';
 import Brand from '@/components/Brand';
-import CompanyLogo from '@/components/CompanyLogo';
+import WatchlistBranch from './WatchlistBranch';
 
 type SidebarProps = {
     watchlist: { symbol: string; company: string; logo?:string }[];
@@ -73,92 +72,9 @@ export default function Sidebar({
                     variants={reduce ? undefined : staggerVariants}
                 >
                     <p className="side-label">{t('Workspace')}</p>
-                    <SidebarList>
-                        {[
-                            {
-                                href: '/dashboard',
-                                label: 'Overview',
-                                icon: LayoutDashboard,
-                            },
-                            {
-                                href: '/watchlist',
-                                label: 'Watchlist',
-                                icon: Star,
-                            },
-                            {
-                                href: '/portfolio',
-                                label: 'My assets',
-                                icon: WalletCards,
-                            },
-                        ].map(({ href, label, icon: Icon }) => (
-                            <Link
-                                key={href}
-                                data-testid={`sidebar-${href.slice(1)}`}
-                                href={href}
-                                title={t(label)}
-                                aria-current={
-                                    pathname === href ? 'page' : undefined
-                                }
-                                className={cn(
-                                    'side-item',
-                                    pathname === href && 'is-active'
-                                )}
-                            >
-                                <Icon selected={pathname === href} aria-hidden="true" />
-                                <SidebarLabel className="flex flex-1 items-center">
-                                    {t(label)}
-                                    {href === '/watchlist' && <span className="sidebar-count num text-xs text-faint">{watchlist.length}</span>}
-                                </SidebarLabel>
-                            </Link>
-                        ))}
-                    </SidebarList>
-                <div
-                    inert={collapsed || undefined}
-                    className="sidebar-watchlist flex min-h-0 flex-col"
-                    hidden={collapsed}
-                >
-                    <p className="side-label">{t('Watching')}</p>
-                    {watchlist.length ? (
-                        <div className="scrollbar-hide-default min-h-0 overflow-y-auto">
-                            <SidebarList>
-                                {watchlist.map(({ symbol, company, logo }) => (
-                                    <Link
-                                        key={symbol}
-                                        data-testid={`sidebar-stock-${symbol}`}
-                                        href={`/stocks/${symbol}`}
-                                        title={company}
-                                        aria-current={
-                                            pathname === `/stocks/${symbol}`
-                                                ? 'page'
-                                                : undefined
-                                        }
-                                        className={cn(
-                                            'side-item',
-                                            pathname === `/stocks/${symbol}` &&
-                                                'is-active'
-                                        )}
-                                    >
-                                        <CompanyLogo symbol={symbol} name={company} logo={logo}/>
-                                        <span className="min-w-0 flex-1">
-                                            <span className="mono block truncate text-xs">
-                                                {symbol}
-                                            </span>
-                                            {company !== symbol && (
-                                                <span className="block truncate text-[11px] text-faint">
-                                                    {company}
-                                                </span>
-                                            )}
-                                        </span>
-                                    </Link>
-                                ))}
-                            </SidebarList>
-                        </div>
-                    ) : (
-                        <p className="px-3 text-xs leading-relaxed text-faint">
-                            {t('Star a stock to pin it here.')}
-                        </p>
-                    )}
-                </div>
+                    <SidebarList><Link data-testid="sidebar-dashboard" href="/dashboard" title={t('Overview')} aria-current={pathname==='/dashboard'?'page':undefined} className={cn('side-item',pathname==='/dashboard'&&'is-active')}><LayoutDashboard selected={pathname==='/dashboard'}/><SidebarLabel>{t('Overview')}</SidebarLabel></Link></SidebarList>
+                    <WatchlistBranch watchlist={watchlist} collapsed={collapsed} onExpand={onCollapse}/>
+                    <SidebarList><Link data-testid="sidebar-portfolio" href="/portfolio" title={t('My assets')} aria-current={pathname==='/portfolio'?'page':undefined} className={cn('side-item',pathname==='/portfolio'&&'is-active')}><WalletCards selected={pathname==='/portfolio'}/><SidebarLabel>{t('My assets')}</SidebarLabel></Link></SidebarList>
                 </motion.nav>
                 <div className="sidebar-footer">
                     <div className="sidebar-footer-actions">

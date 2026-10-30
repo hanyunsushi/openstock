@@ -3,16 +3,11 @@ import { getSession } from '@/lib/better-auth/auth';
 import { hasActiveAuthentikAdminClaim } from '@/lib/authentik';
 import { getLocale } from '@/lib/locale.server';
 import { getUserWatchlist } from '@/lib/actions/watchlist.actions';
+import {workspaceNavigation} from '@/lib/navigation';
 import { searchStocks } from '@/lib/actions/finnhub.actions';
 
 const publicNavigation = [
     { key: 'dashboard', label: 'Overview', path: '/dashboard', public: true },
-];
-
-const authenticatedNavigation = [
-    ...publicNavigation,
-    { key: 'watchlist', label: 'Watchlist', path: '/watchlist' },
-    { key: 'portfolio', label: 'My assets', path: '/portfolio' },
 ];
 
 export async function GET() {
@@ -37,7 +32,6 @@ export async function GET() {
         locale,
         user: { ...session.user, role: hasActiveAuthentikAdminClaim(session.user.role,session.user.roleClaimExpiresAt) ? 'admin' : 'user' },
         initialStocks,
-        navigation: [...authenticatedNavigation, ...watchlist.map((item:{symbol:string;company:string}) => ({ key:`stock-${item.symbol}`, label:item.company || item.symbol, path:`/stocks/${encodeURIComponent(item.symbol)}` })),
-            ...['help','api-docs','about','terms'].map((path,index) => ({key:path,label:['Help','API docs','About','Terms'][index],path:`/${path}`,public:true}))],
+        navigation: workspaceNavigation(watchlist),
     }, { headers: { 'Cache-Control': 'private, no-store' } });
 }

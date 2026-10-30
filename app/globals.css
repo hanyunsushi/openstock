@@ -2274,3 +2274,64 @@
 @layer components {
     .pill.is-success { color:var(--success); background:color-mix(in srgb,var(--success) 15%,white); }
 }
+
+@layer components {
+    /* 复选框 / 单选框：16px圆内选中动画；选项没有额外卡片或点击外晕。 */
+    .market-color-options { gap:16px 24px; }
+    .market-color-option { position:relative; padding:0; gap:12px; background:transparent; border-radius:0; min-height:32px; }
+    .market-color-option input { appearance:none; flex:none; margin:0; width:16px; height:16px; border-radius:50%; background:#fff; border:1px solid #d1d1d6; box-shadow:0 1px 1px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.04); transition:background-color 200ms ease-out,border-color 200ms ease-out,transform 100ms ease-out; }
+    .market-color-option input::after { content:''; display:block; width:6px; height:6px; margin:4px; border-radius:50%; background:#fff; transform:scale(0); transition:transform 200ms ease-out; }
+    .market-color-option input:checked { border-color:var(--brand); background:var(--brand); }
+    .market-color-option input:checked::after { transform:scale(1); }
+    .market-color-option input:active { transform:scale(.95); }
+    .market-color-option input:checked:active::after { transform:scale(1.3333); }
+    .market-color-option input:focus { outline:none; }
+    .market-color-option input:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+    .market-color-options:disabled { opacity:.5; }
+    .market-color-options:disabled .market-color-option { cursor:default; }
+    .market-color-sample { margin-left:0; gap:6px; }
+    .market-color-sample i { background:transparent!important; width:auto; height:auto; color:var(--sample-color); font:500 16px/20px var(--ff-numeric); }
+    /* 悬浮下拉菜单：中性整行选中面，移除语言菜单的圆点与空占位。 */
+    .workspace-menu[data-slot='dropdown-menu-content'] { padding:12px; box-shadow:0 4px 24px rgba(0,0,0,.05); }
+    .workspace-menu [data-slot='dropdown-menu-item'],.workspace-menu [data-slot='dropdown-menu-radio-item'] { min-height:40px; padding:8px 12px; color:var(--text); }
+    .workspace-menu [data-slot='dropdown-menu-radio-item'] > span:first-child { display:none; }
+    .workspace-menu [data-slot='dropdown-menu-radio-item'][data-state='checked'],.workspace-menu [data-highlighted] { background:var(--hover); color:var(--text); }
+    /* 提示信息 / 警告信息：18px浅色面、语义图形和正文，保留缺失账户说明。 */
+    .notice-with-icon { width:100%; padding:10px 12px; border-radius:18px; border:0; box-shadow:none; font:400 12.5px/1.7 var(--ff-body); }
+    .notice-with-icon.is-warning { background:color-mix(in srgb,var(--warn) 15%,white); }
+    .notice-icon { display:grid; place-items:center; flex:none; width:20px; height:22px; color:var(--brand); }
+    .notice-icon svg { width:20px; height:20px; }
+    .notice-with-icon.is-warning .notice-icon { color:var(--warn); }
+    .notice-with-icon.is-error .notice-icon { color:var(--danger); }
+    .notice-body { flex:1; min-width:0; }
+    /* 侧边栏 / 菜单归类级别：自选股原导航子菜单和独立层级线。 */
+    .sidebar-watchlist-branch { position:relative; margin-block:2px; }
+    .watchlist-parent { padding-right:36px; }
+    .watchlist-disclosure { position:absolute; z-index:3; right:4px; top:0; display:grid; place-items:center; width:32px; height:32px; color:var(--sidebar-muted); border-radius:8px; }
+    .watchlist-disclosure span { display:grid; place-items:center; }
+    .watchlist-disclosure svg { width:14px; height:14px; }
+    .watchlist-disclosure:hover { color:var(--brand); }
+    .watchlist-disclosure:focus-visible { outline:2px solid var(--sidebar-ring); outline-offset:-2px; }
+    .sidebar-watchlist-clip { overflow:hidden; }
+    .sidebar-watchlist-clip .sidebar-watchlist { position:relative; overflow:visible; margin:2px 0 2px 12px; padding-left:16px; }
+    .sidebar-watchlist-clip .sidebar-watchlist::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:1px; background:var(--sidebar-border); }
+    .sidebar-watchlist .side-item { min-height:44px; gap:8px; }
+    .sidebar-watchlist .company-logo { width:24px; height:24px; border-radius:6px; }
+    /* 品牌标识 / Logo：公司和加密资产共用同一来源，真实图片不受行情数据是否缺失影响。 */
+    .company-logo.logo-well { width:36px; height:36px; border-radius:12px; }
+    .company-logo.stock-header-logo { width:44px; height:44px; border-radius:12px; }
+    .company-logo.pulse-logo { width:32px; height:32px; border-radius:10px; }
+    .company-logo.is-empty { background:var(--surface-depth-3); }
+    .company-logo.heatmap-logo { width:32px; height:32px; border-radius:9px; }
+    .heatmap-asset { display:flex; align-items:center; gap:10px; min-width:0; }
+    .holding-tile-name:empty { display:none; }
+}
+@media(pointer:coarse) { .market-color-option { min-height:44px; }.workspace-menu [data-slot='dropdown-menu-item'],.workspace-menu [data-slot='dropdown-menu-radio-item'] { min-height:44px; } }
+@media(prefers-reduced-motion:reduce) { .market-color-option input,.market-color-option input::after { transition:none; }.market-color-option input:active { transform:none; } }
+@layer components {
+    .dropdown-radio-item { position:relative; display:flex; align-items:center; gap:8px; cursor:pointer; border-radius:8px; padding:8px 12px; min-height:40px; font:400 13px/20px var(--ff-body); color:var(--text); outline:none; user-select:none; }
+    .dropdown-radio-item[data-disabled] { pointer-events:none; opacity:.5; }
+}
+@layer components {
+    .holding-tile.is-compact .heatmap-logo { width:20px; height:20px; border-radius:6px; }
+}
