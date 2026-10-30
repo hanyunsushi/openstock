@@ -6,9 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
-## 沪深公司与ETF标识（2026-10-30，待发布）
+## 沪深公司与ETF标识（2026-10-30，已发布）
 
-补齐默认A股公司及159632/513500/510300/159915管理人标识，加入精确交易所/代码的登录同源解析；独立站和Console共用PNG来源与圆形样式。实现与来源边界归[前端设计](../.llm-wiki/guides/frontend-design.md)和[行情API](../.llm-wiki/apis/market-data.md)。本地实网核验浦发、美的、兴业及汇丰动态标识；未知管理人仍回退首字，不声明全市场图形覆盖。发布前状态见下方现行运行身份。
+补齐默认A股公司及159632/513500/510300/159915管理人标识，加入精确交易所/代码的登录同源解析；独立站和Console共用PNG来源与圆形样式，行情表补共享Logo。实现、来源与未知标识边界归[前端设计](../.llm-wiki/guides/frontend-design.md)和[行情API](../.llm-wiki/apis/market-data.md)。
+
+Web/MFE/服务器源码 `5abd8fc41aacc5351141d19ef19cad7433ca9d89` 已推送main/openstock-kreeper；Web `openstock-openstock:logos-5abd8fc`，OCI manifest `sha256:b2788d6d0f09e98d361b65c3bee9aff97da743ea61bb709fd7e5763dfe8414f2`、config `sha256:cf69e7180ae74bc80ba47c95fd992edd29c39c864fdbb40a92dc1eff8d5c41af`。Console当前 `console-20261030-openstock-logos-a`，previous market-b；Host720351d和营销0eb04af保持，1188其他应用文件原字节、1220项manifest通过。Adapter仍为market-40f6bea，仅替换Web，12容器healthy，其他11容器/三服务/.env/Mongo正式挂载保持。
+
+280应用/4跳过、32Adapter、类型/定向lint/104TSX117locator零缺口、干净Next与MFE构建、双CI、10项候选、86公网资源及双OIDC通过。OCI实网确认浦发/美的/兴业/汇丰及两个ETF来源；线上真实会话只读确认双入口A股表Logo、原生浦发44px动态PNG、Console华安159632管理人PNG与动态Logo API。390px本地表格275/320px内滚且无文档横溢，圆形/零padding保持。未写真实自选/持仓/偏好，未新增物理触摸、OS低动态或其他引擎验收。
+
+恢复点OpenStock `20261030T100247Z`（Mongo dryRun）、Console `20261030T100254Z`；Web回滚20261030T100313Z/091721Z/083809Z，Adapter三份原历史保持。Console保留当前加market-b/market-a/marketing-targets-a三个完整回滚；4880项manifest、573递归引用与466兼容资源核对，seal/apply精确清理2路径与3镜像引用，之后重验运行身份及Mongo ping；详情归[本批回执](../.llm-wiki/guides/logos-release-20261030.json)。普通代码回滚不覆盖用户数据。
+
+私有异机 `/Users/hinaw/.local/share/oci-recovery/20261030-openstock-logos/` 保存356文件源码、完整1220文件Console包、11文件一致性基线与独立Web镜像，OCI manifest/config/10层全部摘要核对；0700/0600，未另加密、未完整启动恢复演练。未知公司/未核验基金管理人仍回退首字，不声明全市场Logo覆盖。下方为历史发布快照。
 
 ## 市场识别、检索与来源系统（2026-10-30，已发布）
 

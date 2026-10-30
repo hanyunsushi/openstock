@@ -1,0 +1,96 @@
+{
+  "source": "5abd8fc41aacc5351141d19ef19cad7433ca9d89",
+  "web": {
+    "manifest": "sha256:b2788d6d0f09e98d361b65c3bee9aff97da743ea61bb709fd7e5763dfe8414f2",
+    "config": "sha256:cf69e7180ae74bc80ba47c95fd992edd29c39c864fdbb40a92dc1eff8d5c41af",
+    "layersVerified": 10,
+    "revision": "5abd8fc41aacc5351141d19ef19cad7433ca9d89",
+    "standaloneArchive": true,
+    "sha256": "a79d084ec814af54b2ed6c4873c51f383bd322d0dac72cd32d0d10eeda435162"
+  },
+  "console": "console-20261030-openstock-logos-a",
+  "baseConsole": "console-20261030-openstock-market-b",
+  "unrelatedArtifactsPreserved": 1188,
+  "consoleManifestFiles": 1220,
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:b2788d6d0f09e98d361b65c3bee9aff97da743ea61bb709fd7e5763dfe8414f2",
+    "revision": "5abd8fc41aacc5351141d19ef19cad7433ca9d89",
+    "console": "console-20261030-openstock-logos-a",
+    "adapterUnchanged": true
+  },
+  "tests": {
+    "applicationPassed": 280,
+    "skipped": 4,
+    "adapterPassed": 32,
+    "frontendFiles": 104,
+    "locators": 117,
+    "gaps": 0,
+    "publicChecks": 86,
+    "oidcEntries": 2,
+    "ci": "Both branch runs succeeded"
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261030T100247Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261030T100254Z",
+      "validation": "no database in this project"
+    }
+  },
+  "webRollbackTags": [
+    "openstock-openstock:rollback-20261030T100313Z",
+    "openstock-openstock:rollback-20261030T091721Z",
+    "openstock-openstock:rollback-20261030T083809Z"
+  ],
+  "consoleRetained": [
+    "console-20261030-openstock-logos-a",
+    "console-20261030-openstock-market-b",
+    "console-20261030-openstock-market-a",
+    "console-20261030-marketing-targets-a"
+  ],
+  "privateBackup": "/Users/hinaw/.local/share/oci-recovery/20261030-openstock-logos",
+  "privateValidation": {
+    "baselineFilesVerified": 11,
+    "sourceFilesVerified": 356,
+    "consoleFilesVerified": 1220,
+    "images": "images-verified.json",
+    "encryption": "Not separately encrypted; directory and files are private.",
+    "restoreDrill": "Manifest checks and Mongo dryRun, no complete startup restore drill."
+  },
+  "browserEvidence": {
+    "file": "work/logo-audit-20261030/browser-checks.json",
+    "nativeDynamic": "SSE:600000 PNG 44px",
+    "consoleFundManager": "SZSE:159632 HuaAn PNG 44px",
+    "consoleDynamicAPI": "SSE:600000 PNG",
+    "realAccountWrites": false,
+    "localMobile": {
+      "width": 390,
+      "overflow": false,
+      "tableClient": 275,
+      "tableScroll": 320
+    }
+  },
+  "limits": [
+    "Unknown company or unverified ETF manager falls back to initial; not a claim of all-market logo coverage.",
+    "Public brand source may be unavailable; one-day success and one-minute failure caches are process-local.",
+    "No new physical touch, OS reduced motion, or other browser engine acceptance.",
+    "No full startup restore drill; private backup not separately encrypted."
+  ],
+  "retention": {
+    "manifestFilesVerified": 4880,
+    "recursiveReferencesVerified": 573,
+    "aliasFilesVerified": 466,
+    "status": "seal/apply completed",
+    "removedPaths": 2,
+    "removedImageReferences": 3,
+    "runtimeRechecked": true,
+    "databasePing": true
+  }
+}

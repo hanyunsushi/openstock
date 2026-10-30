@@ -137,6 +137,8 @@ TradingView 使用官方浅色参数与蓝色趋势线，仍为第三方 iframe�
 
 Console 只接共享正文和独立作用域的应用顶栏操作；不创建第二套侧栏/顶栏。资源包需连同 `fonts/` 一起安装，并保持 `CONSOLE_MFE_ASSET_BASE` 的版本路径。样式隔离与生命周期见 [Console 接入](../modules/console-microfrontend.md)。
 
+本批真实双入口及动态A股/华安ETF标识验收与运行产物见[标识发布回执](logos-release-20261030.json)。
+
 # See Also
 
 - [页面与自选股](../modules/ui-watchlist.md)
