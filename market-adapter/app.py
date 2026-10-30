@@ -26,6 +26,8 @@ _failures: dict[str, float] = {}
 _inflight: dict[str, asyncio.Task] = {}
 _provider_health: dict[str, dict] = {}
 _slots = asyncio.Semaphore(4)
+_quote_pending = {}
+_quote_batch_task = None
 logger = logging.getLogger("uvicorn.error")
 
 
@@ -54,7 +56,7 @@ async def run_provider(action: str, args: list[str], timeout: float) -> Any:
 
 
 async def call_provider(action, args, timeout, validate=lambda value: value):
-    # Cooldown is scoped by operation AND market, so a failed CN source cannot disable HK.
+    # Single-symbol calls scope cooldown by market; coalesced quotes share one transport.
     scope = action + ':' + (args[0] if args and args[0] in ('CN','HK','US') else 'global')
     state = _provider_health.setdefault(scope, {'failures':0, 'calls':0, 'openUntil':0})
     if state['openUntil'] > time.time(): raise RuntimeError('Source cooling down')
@@ -83,6 +85,44 @@ async def call_provider(action, args, timeout, validate=lambda value: value):
     finally:
         state['latencyMs'] = round((time.monotonic() - started) * 1000)
         _slots.release()
+
+
+async def batched_tencent_quote(market, code, timeout):
+    global _quote_batch_task
+    if len(_quote_pending) >= MAX_CACHE_ENTRIES: raise HTTPException(503, 'Quote queue is full')
+    key = market + ':' + code
+    future = asyncio.get_running_loop().create_future()
+    _quote_pending[key] = (market,code,timeout,future)
+    if _quote_batch_task is None:
+        _quote_batch_task = asyncio.create_task(dispatch_quote_batch())
+    return await asyncio.shield(future)
+
+
+async def dispatch_quote_batch():
+    global _quote_batch_task
+    # Coalesce one dashboard/portfolio burst; each child still owns one bounded source call.
+    await asyncio.sleep(.02)
+    pending = list(_quote_pending.values())
+    _quote_pending.clear()
+    _quote_batch_task = None
+    async def fetch_group(group):
+        try:
+            def validate(raw):
+                if not isinstance(raw,dict) or not isinstance(raw.get('quotes'),dict): raise ValueError('Invalid batch quote schema')
+                return raw['quotes']
+            quotes = await call_provider('tencent_quotes', [json.dumps([[m,c] for m,c,_,_ in group])],
+                                         min(t for _,_,t,_ in group), validate)
+            for market,code,_,future in group:
+                if future.done(): continue
+                try: future.set_result(validate_quote(quotes.get(market+':'+code),market,code))
+                except (ValueError,KeyError,TypeError) as error:
+                    state=_provider_health['tencent_quotes:global']
+                    state['rejectedResults']=state.get('rejectedResults',0)+1
+                    future.set_exception(error)
+        except ERRORS as error:
+            for _,_,_,future in group:
+                if not future.done(): future.set_exception(error)
+    await asyncio.gather(*[fetch_group(pending[i:i+25]) for i in range(0,len(pending),25)])
 
 
 ERRORS = (RuntimeError, TimeoutError, ValueError, IndexError, KeyError, TypeError, HTTPException)
@@ -141,7 +181,7 @@ async def refresh(key: str, providers: list[str], args: list[str], ttl: int, tim
                         if key.startswith('history:'): return validate_history(raw, args[0], date.fromisoformat(args[1]), date.fromisoformat(args[2]), args[3])
                         if key.startswith('directory:'): return search_payload(raw)
                         return raw
-                    result = await call_provider(provider, args, timeout, validate)
+                    result = await batched_tencent_quote(args[0], args[1], timeout) if provider == 'tencent_quote' and key.startswith('quote:') else await call_provider(provider, args, timeout, validate)
                     valid.append(result)
                     if not key.startswith('quote:') or not needs_backup(result): break
                 except ERRORS:

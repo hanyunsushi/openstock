@@ -18,6 +18,8 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         app._failures.clear()
         app._inflight.clear()
         app._slots = asyncio.Semaphore(4)
+        app._quote_pending.clear()
+        app._quote_batch_task = None
         app._provider_health.clear()
 
     async def test_deduplicates_parallel_requests(self):

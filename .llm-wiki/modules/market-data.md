@@ -47,7 +47,7 @@ Nasdaq `nasdaqlisted.txt` 与 `otherlisted.txt` 同时通过表头、测试标�
 
 # 故障边界
 
-`load` 负责同键去重、1000项有界缓存、30秒失败冷却。每次源调用单独持有四进程信号量，排队预算至少4秒以承接默认页面批量请求，子进程超时后kill关闭阻塞socket；按操作/市场记录源调用、延迟、成功/失败、拒绝结果和类型过滤。连续三次传输故障触发30秒来源冷却；无此标的、未知类型或校验拒绝不会熔断整市场。
+`load` 负责同键去重、1000项有界缓存、30秒失败冷却。报价先按20毫秒窗口合并并发请求，每批最多25个代码，通过腾讯批量接口一次获取；逐标的核实代码/币种/时间，单个坏记录只为该标的启用备用。缓存和inflight仍按标的隔离，不把跨来源字段拼接。每次实际源调用单独持有四进程信号量，排队预算至少4秒，子进程超时后kill关闭阻塞socket；单标的按操作/市场记录状态，批量传输共享腾讯源状态，同时记录拒绝结果和类型过滤。连续三次传输故障触发30秒来源冷却；无此标的、未知类型或校验拒绝不会熔断整市场。
 
 报价故障降级只在原始抓取后10分钟内返回，标记stale且保持成交/抓取时间；Web的Finnhub缓存也保持原始抓取时间，失败不能无限续期。自选缺失涨跌显示未知，不能转成0%；轮询的新快照不会继承上一快照的涨跌字段。Binance校验实际返回pair，识别已声明的计价资产；未知后缀拒绝，不默认BNB。股票日变动与币安24小时滚动变动保留各自语义，币安私人账户估值不改。
 
@@ -57,7 +57,7 @@ Nasdaq `nasdaqlisted.txt` 与 `otherlisted.txt` 同时通过表头、测试标�
 
 日线必须非空、代码/复权/周期匹配、日期有序且落在请求区间、OHLC及非负量额有效，失败继续备用。复权none/forward/backward明确映射；成交量为股、金额为货币基本单位。AKShare 1.19.1腾讯接口已转换单位，不能重复乘100/10000；东方财富原始成交量为手，在适配边界乘100。
 
-离线入口：`npm test`、`npm run typecheck`、`npm run test:adapter`，CI使用Python unittest discover；运行环境需安装适配器requirements。只读实网入口：`npm run test:market:live -- --base http://market-adapter:8000 --history --report /tmp/market-report.json`，需处于Adapter可达网络。coverage-cases.json覆盖全部默认原生市场展示标的及关键回归：44只证券、10个Binance Spot交易对，含主板/科创/创业板、境内ETF/QDII、港币/人民币柜台、美股股票/ETF/股类、别名与三种日线复权，共109项。应用测试核对默认MARKETS项必须存在实网矩阵样本，扩展菜单时不能漏掉验收；25标的冷请求并发另有专项回归。任一缺项退出非零。报告不含用户账户、持仓或秘密。
+离线入口：`npm test`、`npm run typecheck`、`npm run test:adapter`，CI使用Python unittest discover；运行环境需安装适配器requirements。只读实网入口：`npm run test:market:live -- --base http://market-adapter:8000 --history --report /tmp/market-report.json`，需处于Adapter可达网络。coverage-cases.json覆盖全部默认原生市场展示标的及关键回归：44只证券、10个Binance Spot交易对，含主板/科创/创业板、境内ETF/QDII、港币/人民币柜台、美股股票/ETF/股类、别名与三种日线复权，共109项。应用测试核对默认MARKETS项必须存在实网矩阵样本，扩展菜单时不能漏掉验收；25标的冷请求并发另有专项回归，要求一个批量源调用完成全部有效记录，并核对单个错误记录只触发自身备用。任一缺项退出非零。报告不含用户账户、持仓或秘密。
 
 `/health`只报告进程和已发生调用状态，不能替代实网样本验收。`/capabilities`发布明确支持边界，不声称全球市场完整覆盖。免费源无可用报价时保持未知并可重试，不编造数据。
 

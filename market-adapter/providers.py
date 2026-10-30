@@ -68,6 +68,10 @@ def ak_quote(market, code):
 def tencent_quote(market, code):
     prefix = {"US": "us", "HK": "hk"}.get(market) or ("sh" if cn_exchange(code) == "SSE" else "sz")
     response = http_get(f"https://qt.gtimg.cn/q={prefix}{code}", "gbk")
+    return parse_tencent_quote(market, code, response)
+
+
+def parse_tencent_quote(market, code, response):
     parts = response.split('"')[1].split("~")
     returned_code = parts[2].rsplit(".", 1)[0] if market == "US" and len(parts) > 2 else parts[2] if len(parts) > 2 else ""
     if len(parts) < 46 or returned_code != code or not number(parts[3]) or number(parts[3]) <= 0:
@@ -97,6 +101,23 @@ def tencent_quote(market, code):
     except ValueError:
         pass
     return result
+
+
+def tencent_quotes(requests):
+    requested = json.loads(requests)
+    if not isinstance(requested, list) or not 1 <= len(requested) <= 25: raise ValueError('Invalid quote batch')
+    tokens = {}
+    for market,code in requested:
+        prefix = {'US':'us','HK':'hk'}.get(market) or ('sh' if cn_exchange(code) == 'SSE' else 'sz')
+        tokens[prefix+code] = (market,code)
+    response = http_get('https://qt.gtimg.cn/q='+','.join(tokens), 'gbk')
+    quotes = {}
+    for token,(market,code) in tokens.items():
+        match = re.search(r'\bv_'+re.escape(token)+r'="[^"\r\n]*";', response, re.I)
+        if not match: continue
+        try: quotes[market+':'+code] = parse_tencent_quote(market,code,match[0])
+        except (ValueError, IndexError, KeyError, TypeError): continue
+    return {'quotes':quotes}
 
 
 def search(query, limit):
@@ -239,7 +260,7 @@ def ak_history_tx(code, start, end, adjust):
 
 
 if __name__ == "__main__":
-    actions = {"ak_quote": ak_quote, "tencent_quote": tencent_quote, "search": search, "search_tx": search_tx,
+    actions = {"ak_quote": ak_quote, "tencent_quote": tencent_quote, "tencent_quotes":tencent_quotes, "search": search, "search_tx": search_tx,
                "baostock_history": baostock_history, "ak_history_tx": ak_history_tx, "ak_history": ak_history, "us_directory":us_directory}
     try:
         result = actions[sys.argv[1]](*sys.argv[2:])
