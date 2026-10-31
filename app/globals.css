@@ -2202,10 +2202,10 @@
 @media(max-width:768px) { .market-explorer { padding:12px; } }
 
 @layer components {
-    /* 品牌标识 / Logo：Console同源K图形；公司与数字货币统一正圆、图片无内距满铺。 */
+    /* 品牌标识 / Logo：正圆底无内框；图片等比完整显示，基金图案在PNG内保留圆形安全区。 */
     .brand-mark { width:40px; height:40px; border-radius:8px; }
     .company-logo { display:inline-flex; flex:none; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:transparent; overflow:hidden; color:var(--faint); font:500 13px/20px var(--ff-body); }
-    .company-logo img { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; padding:0; }
+    .company-logo img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; border-radius:inherit; padding:0; }
     .sidebar-watchlist .side-item { gap:10px; }
     .market-preferences { display:contents; }
     /* 复选框 / 单选框：价格方向偏好；成功/失败与涨跌语义相互独立。 */

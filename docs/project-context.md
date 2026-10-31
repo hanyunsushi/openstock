@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-10-30
 ---
 
+## 基金标识比例修正（2026-11-01，待发布）
+
+保留既有Logo来源，修正华安/博时方形图案被trim满铺后圆裁截角、华泰柏瑞贴边；按比例完整保留前景，圆形底不增加方形内框。通用图片与服务端栅格化改contain，合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。生产仍以下方已发布记录为准。
+
 ## 沪深公司与ETF标识（2026-10-30，已发布）
 
 补齐默认A股公司及159632/513500/510300/159915管理人标识，加入精确交易所/代码的登录同源解析；独立站和Console共用PNG来源与圆形样式，行情表补共享Logo。实现、来源与未知标识边界归[前端设计](../.llm-wiki/guides/frontend-design.md)和[行情API](../.llm-wiki/apis/market-data.md)。

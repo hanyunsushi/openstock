@@ -91,10 +91,11 @@
       "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=159632&hl=0&exchange=SZSE&lang=en&search_type=undefined&domain=production",
       "description": "HuaAn Nasdaq 100 Index ETF",
       "sourceSha256": "b2168a0faa4bab3febc468dd365690d4fe1b28bfe66ea1f2f5cf78da79f22ee7",
-      "pngSha256": "9d043ed727487e73543c52f9285ba9b79ffa73fc0e2cf2b11253ca2153f28941",
-      "transform": "Crop official header to existing blue brand mark (0,0,49,50), trim, 64px PNG",
+      "pngSha256": "297244c9399b4c361c0ae431258f351b96e0b696c5adfca9fc69f5e316f3bdc9",
+      "transform": "Crop original brand mark {\"left\":0,\"top\":0,\"width\":49,\"height\":50}, trim external header space; preserve aspect ratio in 44x44px foreground; composite on full white 64x64 circular presentation canvas; no foreground crop",
       "managerSource": "https://www.tradingview.com/symbols/SZSE-159632/",
-      "note": "Issuer HuaAn Fund Management, not the Guotai Junan parent logo returned in listing metadata."
+      "note": "Issuer HuaAn Fund Management, not the Guotai Junan parent logo returned in listing metadata.",
+      "presentationChecked": "2026-11-01"
     },
     "SSE:513500": {
       "checked": "2026-10-30",
@@ -103,8 +104,9 @@
       "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=513500&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
       "description": "Bosera S&P500 Exchange Traded Open-end Index Securities Investment Fund",
       "sourceSha256": "b334599df69e3cd0169787c3dd04f9f36bc10f47eff8b67bf26f724ebb1ad8eb",
-      "pngSha256": "b63df1310898004257c07d51da68e154159a418961c878805711b663f1cdb81a",
-      "transform": "Rasterize to 64x64 PNG"
+      "pngSha256": "caa458c4f7c7ff5b647648849ecb15e7f12bf4c4cb7a33f891aa0f67c370052b",
+      "transform": "Decode original 32px ICO, trim external header space; preserve aspect ratio in 44x44px foreground; composite on full white 64x64 circular presentation canvas; no foreground crop",
+      "presentationChecked": "2026-11-01"
     },
     "SSE:510300": {
       "checked": "2026-10-30",
@@ -113,8 +115,9 @@
       "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=510300&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
       "description": "Huatai-PineBridge CSI 300 ETF",
       "sourceSha256": "0433cad3ab3ef283e7b7e3040b9ead4941a48af5700c7492dc94336d83a56f2e",
-      "pngSha256": "ffafc7104e688dae71b2c3fac015720416ad1a4c3425d17ceed92846aec731ac",
-      "transform": "Crop official header to existing diamond brand mark (0,0,133,127), trim, 64px PNG"
+      "pngSha256": "00603dfb88d14c8c744073e850890ee8e42b0918dc98ac515e5fafaaab4a080d",
+      "transform": "Crop original brand mark {\"left\":0,\"top\":0,\"width\":133,\"height\":127}, trim external header space; preserve aspect ratio in 48x48px foreground; composite on full white 64x64 circular presentation canvas; no foreground crop",
+      "presentationChecked": "2026-11-01"
     },
     "SZSE:159915": {
       "checked": "2026-10-30",

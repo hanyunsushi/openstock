@@ -20,7 +20,7 @@ async function boundedBody(response:Response,limit:number){
 export async function rasterizeLogo(bytes:Buffer){
     // Fixed-host SVGs are rasterized on the server; external resources are never accepted.
     if(/<!DOCTYPE|<!ENTITY|<image\b|<foreignObject\b|(?:href|url)\s*[=(]/i.test(bytes.toString('utf8')))throw new Error('Unsupported logo resources');
-    const png=await sharp(bytes,{density:96,limitInputPixels:1_000_000}).timeout({seconds:2}).resize(64,64,{fit:'cover'}).png().toBuffer();
+    const png=await sharp(bytes,{density:96,limitInputPixels:1_000_000}).timeout({seconds:2}).resize(64,64,{fit:'contain',background:'#ffffff'}).png().toBuffer();
     const src=`data:image/png;base64,${png.toString('base64')}`;
     if(!isLogoPng(src))throw new Error('Invalid logo output');
     return src;

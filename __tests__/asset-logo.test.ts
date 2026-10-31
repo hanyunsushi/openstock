@@ -66,6 +66,24 @@ describe('verified listing logos',()=>{
         expect(await sharp(Buffer.from(src.split(',')[1],'base64')).metadata()).toMatchObject({format:'png',width:64,height:64});
         await expect(rasterizeLogo(Buffer.from('<svg><image href="https://example.com/a"/></svg>'))).rejects.toThrow();
     });
+    it('keeps both ends of a landscape mark instead of cropping its centre',async()=>{
+        const src=await rasterizeLogo(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64"><path fill="red" d="M0 0h64v64H0z"/><path fill="blue" d="M64 0h64v64H64z"/></svg>'));
+        const {data,info}=await sharp(Buffer.from(src.split(',')[1],'base64')).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+        const pixel=(x:number,y:number)=>[...data.subarray((y*info.width+x)*4,(y*info.width+x)*4+3)];
+        expect(pixel(0,32)).toEqual([255,0,0]);expect(pixel(63,32)).toEqual([0,0,255]);
+        expect(pixel(32,0)).toEqual([255,255,255]);
+    });
+    it('keeps the official fund marks inside the circular mask at every display size',async()=>{
+        for(const symbol of ['SZSE:159632','SSE:513500','SSE:510300'] as const){
+            const {data,info}=await sharp(Buffer.from(logos[symbol].src.split(',')[1],'base64')).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+            let clipped=0;
+            for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++){
+                const i=(y*info.width+x)*4;
+                if(data[i+3]>32&&Math.min(data[i],data[i+1],data[i+2])<220&&Math.hypot(x+.5-info.width/2,y+.5-info.height/2)>info.width/2-1)clipped++;
+            }
+            expect(clipped,symbol).toBe(0);
+        }
+    });
     it('enriches Console nested rows with PNG data only and preserves routes and structure',async()=>{
         const navigation=presentNavigation(workspaceNavigation([{symbol:'600000.SS',company:'浦发银行'}]),label=>label);
         const items=await hydrateNavigationLogos(navigation,async()=>({symbol:'SSE:600000',src:png,source:'test',role:'company'}));
