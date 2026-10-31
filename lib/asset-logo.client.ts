@@ -1,12 +1,15 @@
-import {isLogoPng,logoInstrument,type ResolvedAssetLogo} from '@/lib/asset-logo';
+import {isLogoPng,logoInstrument,publicLogoSources,type ResolvedAssetLogo} from '@/lib/asset-logo';
 
 const cache=new Map<string,{expires:number;value:Promise<ResolvedAssetLogo|null>}>();
-export function loadAssetLogo(raw:string,apiPrefix='/api'):Promise<ResolvedAssetLogo|null>{
+export function loadAssetLogo(raw:string,apiPrefix='/api',hint?:string):Promise<ResolvedAssetLogo|null>{
     const item=logoInstrument(raw);if(!item)return Promise.resolve(null);
-    const key=`${apiPrefix}:${item.canonical}`;const hit=cache.get(key);
+    const sources=publicLogoSources(item,hint),source=sources[0];
+    const key=`${apiPrefix}:${item.canonical}:${source??''}`;const hit=cache.get(key);
     if(hit&&hit.expires>Date.now())return hit.value;
     const entry={expires:Date.now()+60_000,value:Promise.resolve<ResolvedAssetLogo|null>(null)};
-    entry.value=fetch(`${apiPrefix}/asset-logo?symbol=${encodeURIComponent(item.canonical)}`,{credentials:'same-origin',signal:AbortSignal.timeout(15000)})
+    const params=new URLSearchParams({symbol:item.canonical});
+    if(sources.length>1)params.set('source',source);
+    entry.value=fetch(`${apiPrefix}/asset-logo?${params}`,{credentials:'same-origin',signal:AbortSignal.timeout(15000)})
         .then(async response=>{
             if(!response.ok)return null;
             const value=await response.json();

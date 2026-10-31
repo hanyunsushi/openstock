@@ -13,6 +13,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "index:build": "node scripts/index-frontend.mjs",
+    "logos:normalize": "node scripts/normalize-asset-logos.mjs",
+    "logos:check": "node scripts/normalize-asset-logos.mjs --check",
     "docs:check": "node scripts/check-docs.mjs",
     "docs:sync": "node scripts/sync-project-docs.mjs",
     "verify": "npm test && npm run typecheck && npm run index:build && npm run docs:check",

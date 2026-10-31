@@ -70,8 +70,22 @@ describe('verified listing logos',()=>{
         const src=await rasterizeLogo(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64"><path fill="red" d="M0 0h64v64H0z"/><path fill="blue" d="M64 0h64v64H64z"/></svg>'));
         const {data,info}=await sharp(Buffer.from(src.split(',')[1],'base64')).ensureAlpha().raw().toBuffer({resolveWithObject:true});
         const pixel=(x:number,y:number)=>[...data.subarray((y*info.width+x)*4,(y*info.width+x)*4+3)];
-        expect(pixel(0,32)).toEqual([255,0,0]);expect(pixel(63,32)).toEqual([0,0,255]);
+        expect(pixel(10,32)).toEqual([255,0,0]);expect(pixel(53,32)).toEqual([0,0,255]);
         expect(pixel(32,0)).toEqual([255,255,255]);
+    });
+    it.each([['NFLX','https://financialmodelingprep.com/image-stock/NFLX.png'],['crypto:LTC','https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@0.18.1/128/color/ltc.png']])('normalizes dynamic %s from the existing fixed public provider',async(symbol,source)=>{
+        const fetcher=vi.fn().mockResolvedValue(new Response(Buffer.from(png.split(',')[1],'base64'),{headers:{'Content-Type':'image/png'}}));
+        const rasterize=vi.fn().mockResolvedValue(png);
+        expect(await createAssetLogoResolver({fetcher,rasterize})(symbol)).toMatchObject({symbol,src:png,source});
+        expect(fetcher.mock.calls[0][0]).toBe(source);expect(rasterize).toHaveBeenCalledTimes(1);
+    });
+    it('only accepts exact symbol Finnhub profile paths and falls back after provider failure',async()=>{
+        const fetcher=vi.fn().mockResolvedValueOnce(new Response('',{status:404})).mockResolvedValue(new Response(Buffer.from(png.split(',')[1],'base64'),{headers:{'Content-Type':'image/png'}}));
+        const resolve=createAssetLogoResolver({fetcher,rasterize:async()=>png});
+        await resolve('NFLX','https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NFLX.png');
+        expect(fetcher.mock.calls.map(call=>call[0])).toEqual(['https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/NFLX.png','https://financialmodelingprep.com/image-stock/NFLX.png']);
+        for(const source of ['http://127.0.0.1/a','https://static2.finnhub.io@127.0.0.1/a','https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/MSFT.png','https://static2.finnhub.io:123/file/publicdatany/finnhubimage/stock_logo/NFLX.png'])await resolve('NFLX',source);
+        expect(fetcher).toHaveBeenCalledTimes(3);expect(fetcher.mock.calls[2][0]).toBe('https://financialmodelingprep.com/image-stock/NFLX.png');
     });
     it('keeps the official fund marks inside the circular mask at every display size',async()=>{
         for(const symbol of ['SZSE:159632','SSE:513500','SSE:510300'] as const){

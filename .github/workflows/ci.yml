@@ -33,6 +33,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run logos:check
       - run: npm test
       - run: npm run index:build
       - run: npm run docs:check

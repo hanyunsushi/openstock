@@ -1,6 +1,6 @@
 ---
 title: 前端设计与组件合同
-updated: 2026-10-30
+updated: 2026-11-01
 sources:
   - app/globals.css
   - app/fonts.css
@@ -28,6 +28,9 @@ sources:
   - lib/constants.ts
   - lib/asset-identity.ts
   - lib/asset-logos.json
+  - lib/normalize-asset-logo.ts
+  - lib/asset-logo.server.ts
+  - scripts/normalize-asset-logos.mjs
   - lib/navigation.ts
   - components/CompanyLogo.tsx
   - components/Notice.tsx
@@ -75,7 +78,13 @@ sources:
 
 自有行情使用 `MarketPreferencesProvider` 的涨跌变量，默认红涨绿跌，个人设置按账户保存反向习惯；错误/成功/在线状态独立于市场色。TradingView仅传支持的方向色配置，不对跨域固定调色板作统一保证。表格按实际币种显示金额，热力图面积使用USD估值，不将不同币种直接相加。
 
-`Brand` 使用 `public/brand/kreeper-logo.png`，40px contain与8px圆角；`app/icon.svg` 为Console同源圆形标签页标志，ICO由该SVG生成。侧栏、认证、公开页面共用主标志。`CompanyLogo` 先使用 `assetIdentity` 的已内嵌PNG，再尝试profile.logo；未覆盖的沪深/港股通过登录后的同源`/api/asset-logo`按交易所与代码精确解析，其他股票/加密资产保留受限公共图片，逐个失败后回退首字，不显示状态圆点。常用美股、A/HK公司与数字货币无需依赖行情profile即可显示；Watchlist、股票详情、PulseTile、侧栏、持仓热图及币安表共享身份解析。品牌来源归 `docs/licenses/BRAND-ASSETS-NOTICE.md`，企业/代币原图URL、PNG摘要及新增内嵌资源的原图摘要归 `docs/licenses/asset-logos-sources.json`。内嵌覆盖沪深默认公司及159632/513500/510300/159915，ETF使用已核验基金管理人标识；华安不得误用供应商返回的国泰君安母公司Logo。动态解析只接受同交易所、精确代码的普通股，基金仅接受已核验华安/博时/华泰柏瑞/易方达名称前缀；其他未知基金不猜图。服务器固定来源、限时限量读取，contain等比居中栅格化64px PNG，长方形标识不截掉两端，成功缓存一天、失败一分钟，最多4并发；浏览器复用请求且禁止旧代码请求回写新标的。Console先发布原导航，再异步补同一PNG data URL，继续遵守宿主32KiB限制与取消卸载更新。来源故障/未知标识回退首字，不代表证券不存在。公司和数字货币容器统一50%正圆、零padding，图像object-fit:contain等比完整显示；圆形底铺满且无额外方框，不把前景图案强行扩到圆边；自选表36px、行情表28px、股票详情44px、Pulse32px、侧栏16px、热图32/20px各自尺寸保持，无白色框内缝隙；首字fallback仍为正圆。华安/博时官方方形图案分别在64px白底画布内占44px，华泰柏瑞菱形占48px；保留完整原始笔画与比例，所有显示尺寸复用同一PNG，Console宿主无需额外缩放。裁取、trim和方形满铺再圆裁曾使华安/博时边缘笔画被截，源文件摘要保持，衍生PNG摘要和处理说明随资产清单更新。此规则为资产品牌图形专项，网站主K品牌保持原构图。
+`Brand` 使用 `public/brand/kreeper-logo.png`，40px contain与8px圆角；`app/icon.svg` 为Console同源圆形标签页标志，ICO由该SVG生成。侧栏、认证、公开页面共用主标志。`CompanyLogo` 和 Console 导航共用64px PNG，容器50%正圆、零padding、object-fit:contain；自选36px、行情28px、详情44px、Pulse32px、侧栏16px、热图32/20px保持。所有内嵌与动态图片通过 `lib/normalize-asset-logo.ts` 的 `circle-v1` 同一规则：用边缘采样确认纯色底，透明圆底另校验圆周与角落；仅用前景像素测量范围，不抠图、不重绘。前景按实际最远像素连同像素半径计算圆形安全区（目标半径28/64px），只等比缩小；已处于29.5px安全范围的64px不透明纯色底PNG原字节保留，不自动放大或强制居中。复杂背景无法可靠分离时保留整个矩形并保守缩小，白色圆底铺满；不能保证所有复杂品牌图有相同视觉重量。背景与前景分别适配，不把方形图案拉到圆边，不按证券代码指定44/48px。
+
+输入在 `docs/licenses/asset-logo-inputs/` 按SHA命名，来源、原图摘要、必要的官网横标图形裁取与解码记录归 `docs/licenses/asset-logos-sources.json`；其他既有资源使用现有64px衍生图作为基准，没有声称重新下载核验原图。三张ETF从原始图形重建，裁取位置只是来源选择，不参与缩放规则。Node >=22.18 下运行 `npm run logos:normalize` 重建；`npm run logos:check` 离线校验全部输入、输出与处理记录，禁止把生成物重新当输入。37张内嵌中32张保留原字节，包括全部现有美股及币种；华安/博时/华泰柏瑞与茅台/宁德时代由内容规则计算。
+
+内嵌PNG优先；未覆盖标的经登录后的同源 `/api/asset-logo` 解析与归一化，再显示PNG，失败回退首字，浏览器不直接展示未经适配的外站原图。沪深/港股沿TradingView同交易所、精确代码与普通股校验；基金仅接受已核验的华安/博时/华泰柏瑞/易方达管理人，华安不得误用国泰君安母公司标识。美股沿用FMP固定符号图片；profile仅接受精确符号、HTTPS固定Finnhub stock_logo路径，失败再试FMP；币种沿用jsDelivr cryptocurrency-icons固定版本路径。来源保持，任意URL、重定向、外部SVG资源不代理；请求限时限量、像素上限与2秒Sharp处理超时。成功缓存一天，失败一分钟，最多4并发/100待处理/1000缓存；身份、来源与原生/Console前缀分别入缓存键，卸载或换标的取消回写。Console先发布原导航，再异步补同一PNG，保留32KiB上限。未知标识只代表没有可靠图形，不表示证券不存在。网站主K品牌保持原构图。
+
+自动适配的合成浏览器证据在 `work/logo-normalize-20261101/`：37张完整对照、44/36/28/16px实际组件与390px无文档横溢、全部图像加载成功。自动测试覆盖多种几何、纯色/透明/复杂底、原字节保持、来源限制与可重复生成；部署和真实会话验收归项目权威。
 
 持仓扩展证据在 `work/design-review/holdings-20261029/`：独立站和编译ESM各1440/768/390/360px共8组实际viewport测量，文档无横向溢出，680px宽表在299/269px容器内滚动。360px编辑弹窗横向x=12/right=348，键盘选股、小数股保存后刷新、编辑估值与取消移除通过；零股触发原生无效状态。反向配色保存并刷新后恢复，默认红涨绿跌已复位；Console宿主哨兵与HTML不受影响，取消弹窗并卸载后dialog/scope为零。截图与JSON为本地合成身份、行情和资产验证，不替代真实数据库、SSO或私人币安验收。
 

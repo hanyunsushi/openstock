@@ -55,7 +55,30 @@
       "description": "China Merchants Bank Co., Ltd. Class A",
       "sourceSha256": "f279f70def89ea0ba31b69707f4eac6cd1eee687cc4d5daefcbf6d12435a90ce",
       "pngSha256": "ee4e45250fefe8d051a6fdfad548f2166425ca7f87ade3c1f667541591edb439",
-      "transform": "Rasterize to 64x64 PNG"
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
+      "input": {
+        "file": "asset-logo-inputs/ee4e45250fefe8d051a6fdfad548f2166425ca7f87ade3c1f667541591edb439.png",
+        "sha256": "ee4e45250fefe8d051a6fdfad548f2166425ca7f87ade3c1f667541591edb439",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 255,
+          "g": 0,
+          "b": 0
+        },
+        "bounds": {
+          "left": 13,
+          "top": 13,
+          "width": 38,
+          "height": 38
+        },
+        "radius": 19.313207915827967,
+        "scale": 1,
+        "preserved": true
+      }
     },
     "SZSE:000858": {
       "checked": "2026-10-30",
@@ -64,7 +87,30 @@
       "description": "Wuliangye Yibin Co., Ltd. Class A",
       "sourceSha256": "a4f25a71364f14183d2e121b6ea2158a744e1f2870ce9954863a3233bba18dec",
       "pngSha256": "4dafd1b7b7bb43e0b23224b80f48d0fdf8330f809522a95d2b966bf27d7403d6",
-      "transform": "Rasterize to 64x64 PNG"
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
+      "input": {
+        "file": "asset-logo-inputs/4dafd1b7b7bb43e0b23224b80f48d0fdf8330f809522a95d2b966bf27d7403d6.png",
+        "sha256": "4dafd1b7b7bb43e0b23224b80f48d0fdf8330f809522a95d2b966bf27d7403d6",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 223,
+          "g": 6,
+          "b": 21
+        },
+        "bounds": {
+          "left": 12,
+          "top": 12,
+          "width": 40,
+          "height": 40
+        },
+        "radius": 20.518284528683193,
+        "scale": 1,
+        "preserved": true
+      }
     },
     "SSE:688981": {
       "checked": "2026-10-30",
@@ -73,7 +119,30 @@
       "description": "Semiconductor Manufacturing International Corp. Class A",
       "sourceSha256": "90d12b4f88746a83bff80d78f2cf8e76ac94cc2ae0ed7b154471d674f6a348c9",
       "pngSha256": "7d7a8fa7149326f11b39f25e90f4a08a2e96c36254241212e8f11a296b57f37e",
-      "transform": "Rasterize to 64x64 PNG"
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
+      "input": {
+        "file": "asset-logo-inputs/7d7a8fa7149326f11b39f25e90f4a08a2e96c36254241212e8f11a296b57f37e.png",
+        "sha256": "7d7a8fa7149326f11b39f25e90f4a08a2e96c36254241212e8f11a296b57f37e",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 33,
+          "g": 63,
+          "b": 152
+        },
+        "bounds": {
+          "left": 4,
+          "top": 18,
+          "width": 56,
+          "height": 29
+        },
+        "radius": 28.535066146760553,
+        "scale": 1,
+        "preserved": true
+      }
     },
     "SZSE:301269": {
       "checked": "2026-10-30",
@@ -82,7 +151,30 @@
       "description": "Empyrean Technology Co., Ltd. Class A",
       "sourceSha256": "a3f9c62ace62cdc6108ebb11b00875bc3eac9991214663639d1493311ec864e4",
       "pngSha256": "c9f53010e999ce57997a68a259b0874ddb467c02aef3ce71f7a5e5f151e68db8",
-      "transform": "Rasterize to 64x64 PNG"
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
+      "input": {
+        "file": "asset-logo-inputs/c9f53010e999ce57997a68a259b0874ddb467c02aef3ce71f7a5e5f151e68db8.png",
+        "sha256": "c9f53010e999ce57997a68a259b0874ddb467c02aef3ce71f7a5e5f151e68db8",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 0,
+          "g": 45,
+          "b": 110
+        },
+        "bounds": {
+          "left": 16,
+          "top": 13,
+          "width": 30,
+          "height": 38
+        },
+        "radius": 20.518284528683193,
+        "scale": 1,
+        "preserved": true
+      }
     },
     "SZSE:159632": {
       "checked": "2026-10-30",
@@ -91,11 +183,34 @@
       "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=159632&hl=0&exchange=SZSE&lang=en&search_type=undefined&domain=production",
       "description": "HuaAn Nasdaq 100 Index ETF",
       "sourceSha256": "b2168a0faa4bab3febc468dd365690d4fe1b28bfe66ea1f2f5cf78da79f22ee7",
-      "pngSha256": "297244c9399b4c361c0ae431258f351b96e0b696c5adfca9fc69f5e316f3bdc9",
-      "transform": "Crop original brand mark {\"left\":0,\"top\":0,\"width\":49,\"height\":50}, trim external header space; preserve aspect ratio in 44x44px foreground; composite on full white 64x64 circular presentation canvas; no foreground crop",
+      "pngSha256": "0c11495ddb7001ccc1ec60883bf449623d2d40d96f4b942a17e51f2d3df62e1f",
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
       "managerSource": "https://www.tradingview.com/symbols/SZSE-159632/",
       "note": "Issuer HuaAn Fund Management, not the Guotai Junan parent logo returned in listing metadata.",
-      "presentationChecked": "2026-11-01"
+      "presentationChecked": "2026-11-01",
+      "input": {
+        "file": "asset-logo-inputs/f16ea03ef26fa332f56464d1cddf495657a7179c61f9f493ce2374108b121927.png",
+        "sha256": "f16ea03ef26fa332f56464d1cddf495657a7179c61f9f493ce2374108b121927",
+        "preparation": "Extract original glyph {\"left\":0,\"top\":0,\"width\":49,\"height\":50}; no scaling"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "conservative",
+        "background": {
+          "r": 255,
+          "g": 255,
+          "b": 255
+        },
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "width": 49,
+          "height": 50
+        },
+        "radius": 35.00357124637428,
+        "scale": 0.799918379839608,
+        "preserved": false
+      }
     },
     "SSE:513500": {
       "checked": "2026-10-30",
@@ -104,9 +219,32 @@
       "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=513500&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
       "description": "Bosera S&P500 Exchange Traded Open-end Index Securities Investment Fund",
       "sourceSha256": "b334599df69e3cd0169787c3dd04f9f36bc10f47eff8b67bf26f724ebb1ad8eb",
-      "pngSha256": "caa458c4f7c7ff5b647648849ecb15e7f12bf4c4cb7a33f891aa0f67c370052b",
-      "transform": "Decode original 32px ICO, trim external header space; preserve aspect ratio in 44x44px foreground; composite on full white 64x64 circular presentation canvas; no foreground crop",
-      "presentationChecked": "2026-11-01"
+      "pngSha256": "7b2c8a0e6f86dcb4e78aeece0de2f88c26f419378a5f1da72007e1c9f18ed2f4",
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
+      "presentationChecked": "2026-11-01",
+      "input": {
+        "file": "asset-logo-inputs/4f3a0d524c058ba6c87007ec046f0491991746b97947b655001067379b290b7b.png",
+        "sha256": "4f3a0d524c058ba6c87007ec046f0491991746b97947b655001067379b290b7b",
+        "preparation": "Lossless ICO frame decode; no scaling"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "conservative",
+        "background": {
+          "r": 255,
+          "g": 255,
+          "b": 255
+        },
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "width": 32,
+          "height": 32
+        },
+        "radius": 22.627416997969522,
+        "scale": 1.2374368670764582,
+        "preserved": false
+      }
     },
     "SSE:510300": {
       "checked": "2026-10-30",
@@ -115,9 +253,32 @@
       "identitySource": "https://symbol-search.tradingview.com/symbol_search/v3/?text=510300&hl=0&exchange=SSE&lang=en&search_type=undefined&domain=production",
       "description": "Huatai-PineBridge CSI 300 ETF",
       "sourceSha256": "0433cad3ab3ef283e7b7e3040b9ead4941a48af5700c7492dc94336d83a56f2e",
-      "pngSha256": "00603dfb88d14c8c744073e850890ee8e42b0918dc98ac515e5fafaaab4a080d",
-      "transform": "Crop original brand mark {\"left\":0,\"top\":0,\"width\":133,\"height\":127}, trim external header space; preserve aspect ratio in 48x48px foreground; composite on full white 64x64 circular presentation canvas; no foreground crop",
-      "presentationChecked": "2026-11-01"
+      "pngSha256": "45ae690c5d2db90361d5dbe5fc102d3c8359b2ac8d182448c8a7f73e6ea80151",
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
+      "presentationChecked": "2026-11-01",
+      "input": {
+        "file": "asset-logo-inputs/eb99a87f37ee61748bb054beab2dd74e924b17c5b5d2ed1a9a515acaf69578d1.png",
+        "sha256": "eb99a87f37ee61748bb054beab2dd74e924b17c5b5d2ed1a9a515acaf69578d1",
+        "preparation": "Extract original glyph {\"left\":0,\"top\":0,\"width\":133,\"height\":127}; no scaling"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "alpha",
+        "background": {
+          "r": 255,
+          "g": 255,
+          "b": 255
+        },
+        "bounds": {
+          "left": 8,
+          "top": 2,
+          "width": 123,
+          "height": 123
+        },
+        "radius": 61.74544517614234,
+        "scale": 0.453474744900193,
+        "preserved": false
+      }
     },
     "SZSE:159915": {
       "checked": "2026-10-30",
@@ -127,94 +288,813 @@
       "description": "E Fund ChiNext ETF",
       "sourceSha256": "c6301e4a1b218c36c73b8d17945add353d4838f6d5b5f55667df67230aa0368d",
       "pngSha256": "b8a1fabbc7ddbba2e0f90f3a7867aeb14481251fad060615e78a158c96e257ba",
-      "transform": "Rasterize to 64x64 PNG"
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale",
+      "input": {
+        "file": "asset-logo-inputs/b8a1fabbc7ddbba2e0f90f3a7867aeb14481251fad060615e78a158c96e257ba.png",
+        "sha256": "b8a1fabbc7ddbba2e0f90f3a7867aeb14481251fad060615e78a158c96e257ba",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 1,
+          "g": 78,
+          "b": 158
+        },
+        "bounds": {
+          "left": 8,
+          "top": 18,
+          "width": 45,
+          "height": 28
+        },
+        "radius": 26.5,
+        "scale": 1,
+        "preserved": true
+      }
     },
     "MSFT": {
-      "pngSha256": "4c36c380ce6cdabc47715346cc0ca9784c4de606191d25818292e44ef0dd9cbd"
+      "pngSha256": "4c36c380ce6cdabc47715346cc0ca9784c4de606191d25818292e44ef0dd9cbd",
+      "input": {
+        "file": "asset-logo-inputs/4c36c380ce6cdabc47715346cc0ca9784c4de606191d25818292e44ef0dd9cbd.png",
+        "sha256": "4c36c380ce6cdabc47715346cc0ca9784c4de606191d25818292e44ef0dd9cbd",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 240,
+          "g": 243,
+          "b": 250
+        },
+        "bounds": {
+          "left": 13,
+          "top": 13,
+          "width": 38,
+          "height": 38
+        },
+        "radius": 26.1725046566048,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "AAPL": {
-      "pngSha256": "176cdfc06d38113ffb87248cff15ba540d457bff4f8a413b749dabe7f963809e"
+      "pngSha256": "176cdfc06d38113ffb87248cff15ba540d457bff4f8a413b749dabe7f963809e",
+      "input": {
+        "file": "asset-logo-inputs/176cdfc06d38113ffb87248cff15ba540d457bff4f8a413b749dabe7f963809e.png",
+        "sha256": "176cdfc06d38113ffb87248cff15ba540d457bff4f8a413b749dabe7f963809e",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 17,
+          "g": 20,
+          "b": 23
+        },
+        "bounds": {
+          "left": 17,
+          "top": 12,
+          "width": 30,
+          "height": 35
+        },
+        "radius": 19.67866865415443,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "GOOGL": {
-      "pngSha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925"
+      "pngSha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925",
+      "input": {
+        "file": "asset-logo-inputs/3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925.png",
+        "sha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 240,
+          "g": 243,
+          "b": 250
+        },
+        "bounds": {
+          "left": 13,
+          "top": 13,
+          "width": 38,
+          "height": 38
+        },
+        "radius": 19.313207915827967,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "NVDA": {
-      "pngSha256": "4518ae6a9b81222510eac1635205f87c0fb118a79885529b0100b874105d94ba"
+      "pngSha256": "4518ae6a9b81222510eac1635205f87c0fb118a79885529b0100b874105d94ba",
+      "input": {
+        "file": "asset-logo-inputs/4518ae6a9b81222510eac1635205f87c0fb118a79885529b0100b874105d94ba.png",
+        "sha256": "4518ae6a9b81222510eac1635205f87c0fb118a79885529b0100b874105d94ba",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 17,
+          "g": 20,
+          "b": 23
+        },
+        "bounds": {
+          "left": 9,
+          "top": 18,
+          "width": 46,
+          "height": 28
+        },
+        "radius": 26.92582403567252,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "TSLA": {
-      "pngSha256": "3602e044ec3f5f351f9723b8767d79326579d25b29776f26d73afdc3058d2a6c"
+      "pngSha256": "3602e044ec3f5f351f9723b8767d79326579d25b29776f26d73afdc3058d2a6c",
+      "input": {
+        "file": "asset-logo-inputs/3602e044ec3f5f351f9723b8767d79326579d25b29776f26d73afdc3058d2a6c.png",
+        "sha256": "3602e044ec3f5f351f9723b8767d79326579d25b29776f26d73afdc3058d2a6c",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 232,
+          "g": 33,
+          "b": 39
+        },
+        "bounds": {
+          "left": 14,
+          "top": 16,
+          "width": 36,
+          "height": 36
+        },
+        "radius": 23.430749027719965,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "AMZN": {
-      "pngSha256": "729b8726b47f185b4ef73096efe9dfc3552529910527f6328c34b01ccda45547"
+      "pngSha256": "729b8726b47f185b4ef73096efe9dfc3552529910527f6328c34b01ccda45547",
+      "input": {
+        "file": "asset-logo-inputs/729b8726b47f185b4ef73096efe9dfc3552529910527f6328c34b01ccda45547.png",
+        "sha256": "729b8726b47f185b4ef73096efe9dfc3552529910527f6328c34b01ccda45547",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 254,
+          "g": 83,
+          "b": 0
+        },
+        "bounds": {
+          "left": 9,
+          "top": 26,
+          "width": 46,
+          "height": 13
+        },
+        "radius": 23.648467180770936,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "GOOG": {
-      "pngSha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925"
+      "pngSha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925",
+      "input": {
+        "file": "asset-logo-inputs/3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925.png",
+        "sha256": "3725771d593099360af97fbdbd684aed8cb4e006d6c9ee0dcfb0383181220925",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 240,
+          "g": 243,
+          "b": 250
+        },
+        "bounds": {
+          "left": 13,
+          "top": 13,
+          "width": 38,
+          "height": 38
+        },
+        "radius": 19.313207915827967,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "HKEX:09988": {
-      "pngSha256": "91b9aaccfe963a58037560a50e29ac2cd2a93ecc4494fb2090b5371fb8d4bd77"
+      "pngSha256": "91b9aaccfe963a58037560a50e29ac2cd2a93ecc4494fb2090b5371fb8d4bd77",
+      "input": {
+        "file": "asset-logo-inputs/91b9aaccfe963a58037560a50e29ac2cd2a93ecc4494fb2090b5371fb8d4bd77.png",
+        "sha256": "91b9aaccfe963a58037560a50e29ac2cd2a93ecc4494fb2090b5371fb8d4bd77",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 255,
+          "g": 102,
+          "b": 0
+        },
+        "bounds": {
+          "left": 9,
+          "top": 18,
+          "width": 50,
+          "height": 27
+        },
+        "radius": 27.115493725912497,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:BNB": {
-      "pngSha256": "db15021fb4c516d8b5d1d782ddc1bd35ff022702f0bae2b55cc3cd58d05f8f5c"
+      "pngSha256": "db15021fb4c516d8b5d1d782ddc1bd35ff022702f0bae2b55cc3cd58d05f8f5c",
+      "input": {
+        "file": "asset-logo-inputs/db15021fb4c516d8b5d1d782ddc1bd35ff022702f0bae2b55cc3cd58d05f8f5c.png",
+        "sha256": "db15021fb4c516d8b5d1d782ddc1bd35ff022702f0bae2b55cc3cd58d05f8f5c",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 17,
+          "g": 20,
+          "b": 23
+        },
+        "bounds": {
+          "left": 13,
+          "top": 11,
+          "width": 38,
+          "height": 42
+        },
+        "radius": 21.95449840010015,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:BTC": {
-      "pngSha256": "a3043b7ac887dc8321fce2863963dfbfd6d66e24081326137c5b1e933efd96c8"
+      "pngSha256": "a3043b7ac887dc8321fce2863963dfbfd6d66e24081326137c5b1e933efd96c8",
+      "input": {
+        "file": "asset-logo-inputs/a3043b7ac887dc8321fce2863963dfbfd6d66e24081326137c5b1e933efd96c8.png",
+        "sha256": "a3043b7ac887dc8321fce2863963dfbfd6d66e24081326137c5b1e933efd96c8",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 247,
+          "g": 147,
+          "b": 26
+        },
+        "bounds": {
+          "left": 17,
+          "top": 13,
+          "width": 29,
+          "height": 38
+        },
+        "radius": 19.5,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "IWM": {
-      "pngSha256": "634cd05f1f3bce387ec3bdc2f8d4c5bff2a18d99fa833bef3c8d4f35c5de6302"
+      "pngSha256": "634cd05f1f3bce387ec3bdc2f8d4c5bff2a18d99fa833bef3c8d4f35c5de6302",
+      "input": {
+        "file": "asset-logo-inputs/634cd05f1f3bce387ec3bdc2f8d4c5bff2a18d99fa833bef3c8d4f35c5de6302.png",
+        "sha256": "634cd05f1f3bce387ec3bdc2f8d4c5bff2a18d99fa833bef3c8d4f35c5de6302",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 29,
+          "g": 168,
+          "b": 220
+        },
+        "bounds": {
+          "left": 4,
+          "top": 25,
+          "width": 56,
+          "height": 13
+        },
+        "radius": 28.74456470360962,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "SPY": {
-      "pngSha256": "1e7f8695b6d5e629c280dc44221d85c96eeb180c7e85d15d6e20efc1f9ec3ef8"
+      "pngSha256": "1e7f8695b6d5e629c280dc44221d85c96eeb180c7e85d15d6e20efc1f9ec3ef8",
+      "input": {
+        "file": "asset-logo-inputs/1e7f8695b6d5e629c280dc44221d85c96eeb180c7e85d15d6e20efc1f9ec3ef8.png",
+        "sha256": "1e7f8695b6d5e629c280dc44221d85c96eeb180c7e85d15d6e20efc1f9ec3ef8",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 240,
+          "g": 243,
+          "b": 250
+        },
+        "bounds": {
+          "left": 10,
+          "top": 22,
+          "width": 45,
+          "height": 20
+        },
+        "radius": 24.233241632105273,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "HKEX:01810": {
-      "pngSha256": "153d86edd6842dcf1b624e2a0d1a69ab67150ee3c6efa85f05c93083753a9d50"
+      "pngSha256": "153d86edd6842dcf1b624e2a0d1a69ab67150ee3c6efa85f05c93083753a9d50",
+      "input": {
+        "file": "asset-logo-inputs/153d86edd6842dcf1b624e2a0d1a69ab67150ee3c6efa85f05c93083753a9d50.png",
+        "sha256": "153d86edd6842dcf1b624e2a0d1a69ab67150ee3c6efa85f05c93083753a9d50",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 255,
+          "g": 103,
+          "b": 9
+        },
+        "bounds": {
+          "left": 13,
+          "top": 20,
+          "width": 38,
+          "height": 24
+        },
+        "radius": 21.95449840010015,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "HKEX:03690": {
-      "pngSha256": "68e28fc4fd20b778a3e8f1142e2e4ed5609c92871220f489683538b8cd86aa3b"
+      "pngSha256": "68e28fc4fd20b778a3e8f1142e2e4ed5609c92871220f489683538b8cd86aa3b",
+      "input": {
+        "file": "asset-logo-inputs/68e28fc4fd20b778a3e8f1142e2e4ed5609c92871220f489683538b8cd86aa3b.png",
+        "sha256": "68e28fc4fd20b778a3e8f1142e2e4ed5609c92871220f489683538b8cd86aa3b",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 254,
+          "g": 208,
+          "b": 47
+        },
+        "bounds": {
+          "left": 10,
+          "top": 21,
+          "width": 44,
+          "height": 22
+        },
+        "radius": 24.596747752497688,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "HKEX:00700": {
-      "pngSha256": "2f2ebdeab1886f75a99dcb85252443a725e1beb3e7f0c6a54e742e4cb9afe040"
+      "pngSha256": "2f2ebdeab1886f75a99dcb85252443a725e1beb3e7f0c6a54e742e4cb9afe040",
+      "input": {
+        "file": "asset-logo-inputs/2f2ebdeab1886f75a99dcb85252443a725e1beb3e7f0c6a54e742e4cb9afe040.png",
+        "sha256": "2f2ebdeab1886f75a99dcb85252443a725e1beb3e7f0c6a54e742e4cb9afe040",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 52,
+          "g": 88,
+          "b": 176
+        },
+        "bounds": {
+          "left": 4,
+          "top": 26,
+          "width": 55,
+          "height": 11
+        },
+        "radius": 28.044607324760317,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "META": {
-      "pngSha256": "8226a71444503e62a28d3db52fcca141b84f11018ffff5c8fae287abaee64d75"
+      "pngSha256": "8226a71444503e62a28d3db52fcca141b84f11018ffff5c8fae287abaee64d75",
+      "input": {
+        "file": "asset-logo-inputs/8226a71444503e62a28d3db52fcca141b84f11018ffff5c8fae287abaee64d75.png",
+        "sha256": "8226a71444503e62a28d3db52fcca141b84f11018ffff5c8fae287abaee64d75",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 240,
+          "g": 243,
+          "b": 250
+        },
+        "bounds": {
+          "left": 11,
+          "top": 18,
+          "width": 42,
+          "height": 28
+        },
+        "radius": 22.825424421026653,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:USDC": {
-      "pngSha256": "c6c0016fd4bedb458f9eb8dc0c73fbb53922907361807831432399188f4bd590"
+      "pngSha256": "c6c0016fd4bedb458f9eb8dc0c73fbb53922907361807831432399188f4bd590",
+      "input": {
+        "file": "asset-logo-inputs/c6c0016fd4bedb458f9eb8dc0c73fbb53922907361807831432399188f4bd590.png",
+        "sha256": "c6c0016fd4bedb458f9eb8dc0c73fbb53922907361807831432399188f4bd590",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 39,
+          "g": 117,
+          "b": 202
+        },
+        "bounds": {
+          "left": 13,
+          "top": 13,
+          "width": 38,
+          "height": 38
+        },
+        "radius": 19.235384061671343,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:ADA": {
-      "pngSha256": "a71c791899f33249c7a257347f7b079f5967401dfbbcf4224f82606c512862e1"
+      "pngSha256": "a71c791899f33249c7a257347f7b079f5967401dfbbcf4224f82606c512862e1",
+      "input": {
+        "file": "asset-logo-inputs/a71c791899f33249c7a257347f7b079f5967401dfbbcf4224f82606c512862e1.png",
+        "sha256": "a71c791899f33249c7a257347f7b079f5967401dfbbcf4224f82606c512862e1",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 36,
+          "g": 109,
+          "b": 211
+        },
+        "bounds": {
+          "left": 11,
+          "top": 13,
+          "width": 42,
+          "height": 38
+        },
+        "radius": 21.023796041628636,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:DOGE": {
-      "pngSha256": "c6566da5b2061397cfe770f0ce9a9eaafd165bd84b1604746c27050ac593b342"
+      "pngSha256": "c6566da5b2061397cfe770f0ce9a9eaafd165bd84b1604746c27050ac593b342",
+      "input": {
+        "file": "asset-logo-inputs/c6566da5b2061397cfe770f0ce9a9eaafd165bd84b1604746c27050ac593b342.png",
+        "sha256": "c6566da5b2061397cfe770f0ce9a9eaafd165bd84b1604746c27050ac593b342",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 195,
+          "g": 166,
+          "b": 52
+        },
+        "bounds": {
+          "left": 15,
+          "top": 8,
+          "width": 37,
+          "height": 47
+        },
+        "radius": 25.465663156493687,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "QQQ": {
-      "pngSha256": "d8bf6c0b3c72d2edc965c8fbdfd1400d42edeb816c83e8d95b023e6f52b11fab"
+      "pngSha256": "d8bf6c0b3c72d2edc965c8fbdfd1400d42edeb816c83e8d95b023e6f52b11fab",
+      "input": {
+        "file": "asset-logo-inputs/d8bf6c0b3c72d2edc965c8fbdfd1400d42edeb816c83e8d95b023e6f52b11fab.png",
+        "sha256": "d8bf6c0b3c72d2edc965c8fbdfd1400d42edeb816c83e8d95b023e6f52b11fab",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 0,
+          "g": 10,
+          "b": 210
+        },
+        "bounds": {
+          "left": 9,
+          "top": 17,
+          "width": 46,
+          "height": 29
+        },
+        "radius": 24.88473427625861,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:ETH": {
-      "pngSha256": "b3dc8a91152500a0edb08da882c912144f70d5cb5d45bf812de25a8b6916d56f"
+      "pngSha256": "b3dc8a91152500a0edb08da882c912144f70d5cb5d45bf812de25a8b6916d56f",
+      "input": {
+        "file": "asset-logo-inputs/b3dc8a91152500a0edb08da882c912144f70d5cb5d45bf812de25a8b6916d56f.png",
+        "sha256": "b3dc8a91152500a0edb08da882c912144f70d5cb5d45bf812de25a8b6916d56f",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 70,
+          "g": 81,
+          "b": 145
+        },
+        "bounds": {
+          "left": 18,
+          "top": 9,
+          "width": 28,
+          "height": 46
+        },
+        "radius": 23.021728866442675,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:USDT": {
-      "pngSha256": "5c6bb0263f0995742aded7a2f26d66ea1d6b23e28a65810b6e7402abe93af352"
+      "pngSha256": "5c6bb0263f0995742aded7a2f26d66ea1d6b23e28a65810b6e7402abe93af352",
+      "input": {
+        "file": "asset-logo-inputs/5c6bb0263f0995742aded7a2f26d66ea1d6b23e28a65810b6e7402abe93af352.png",
+        "sha256": "5c6bb0263f0995742aded7a2f26d66ea1d6b23e28a65810b6e7402abe93af352",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 0,
+          "g": 147,
+          "b": 147
+        },
+        "bounds": {
+          "left": 9,
+          "top": 17,
+          "width": 46,
+          "height": 37
+        },
+        "radius": 23.817010727629107,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:XRP": {
-      "pngSha256": "210ce0e80bd8900aef521abf1bfa4646c72e68a1c962c40dfb7c697817932e48"
+      "pngSha256": "210ce0e80bd8900aef521abf1bfa4646c72e68a1c962c40dfb7c697817932e48",
+      "input": {
+        "file": "asset-logo-inputs/210ce0e80bd8900aef521abf1bfa4646c72e68a1c962c40dfb7c697817932e48.png",
+        "sha256": "210ce0e80bd8900aef521abf1bfa4646c72e68a1c962c40dfb7c697817932e48",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 17,
+          "g": 20,
+          "b": 23
+        },
+        "bounds": {
+          "left": 14,
+          "top": 16,
+          "width": 36,
+          "height": 32
+        },
+        "radius": 24.08318915758459,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "crypto:SOL": {
-      "pngSha256": "655984db164c9c2b1a853080600d8457e37ebe633deafecf3606a5a6ea4b3b0f"
+      "pngSha256": "655984db164c9c2b1a853080600d8457e37ebe633deafecf3606a5a6ea4b3b0f",
+      "input": {
+        "file": "asset-logo-inputs/655984db164c9c2b1a853080600d8457e37ebe633deafecf3606a5a6ea4b3b0f.png",
+        "sha256": "655984db164c9c2b1a853080600d8457e37ebe633deafecf3606a5a6ea4b3b0f",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 17,
+          "g": 20,
+          "b": 23
+        },
+        "bounds": {
+          "left": 15,
+          "top": 17,
+          "width": 34,
+          "height": 30
+        },
+        "radius": 22.671568097509265,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "SZSE:000001": {
-      "pngSha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783"
+      "pngSha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783",
+      "input": {
+        "file": "asset-logo-inputs/722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783.png",
+        "sha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 234,
+          "g": 85,
+          "b": 4
+        },
+        "bounds": {
+          "left": 4,
+          "top": 27,
+          "width": 56,
+          "height": 10
+        },
+        "radius": 28.442925306655788,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "SSE:601318": {
-      "pngSha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783"
+      "pngSha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783",
+      "input": {
+        "file": "asset-logo-inputs/722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783.png",
+        "sha256": "722586d2b712ceb6d27d8c1161a03950c707476296d6099c51c3dada1f97b783",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 234,
+          "g": 85,
+          "b": 4
+        },
+        "bounds": {
+          "left": 4,
+          "top": 27,
+          "width": 56,
+          "height": 10
+        },
+        "radius": 28.442925306655788,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "SSE:600519": {
-      "pngSha256": "b05c69c5db9c056522c128ac390a19b087d22e32600e6898920b249a892adf95"
+      "pngSha256": "9c6b7f66995364187d69a84ae0098b52401b2b5d1293bc003daff6d324c6b034",
+      "input": {
+        "file": "asset-logo-inputs/b05c69c5db9c056522c128ac390a19b087d22e32600e6898920b249a892adf95.png",
+        "sha256": "b05c69c5db9c056522c128ac390a19b087d22e32600e6898920b249a892adf95",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "alpha",
+        "background": {
+          "r": 255,
+          "g": 255,
+          "b": 255
+        },
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "width": 64,
+          "height": 64
+        },
+        "radius": 34.40930106817051,
+        "scale": 0.813733471206735,
+        "preserved": false
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "SZSE:300750": {
-      "pngSha256": "731f0dc2983b26e8b7504c2efe2030974f558362b754de9a3aa33284e2c2cf86"
+      "pngSha256": "62f6980e942a0e38a77c0468907c460571b5b13b179279f42abf2426be33fa70",
+      "input": {
+        "file": "asset-logo-inputs/731f0dc2983b26e8b7504c2efe2030974f558362b754de9a3aa33284e2c2cf86.png",
+        "sha256": "731f0dc2983b26e8b7504c2efe2030974f558362b754de9a3aa33284e2c2cf86",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "alpha",
+        "background": {
+          "r": 255,
+          "g": 255,
+          "b": 255
+        },
+        "bounds": {
+          "left": 0,
+          "top": 25,
+          "width": 64,
+          "height": 14
+        },
+        "radius": 32.7566787083184,
+        "scale": 0.854787515221729,
+        "preserved": false
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     },
     "SPCX": {
-      "pngSha256": "3a04c4b36b97e36fe3eace46cfd75a519f3f05ca45e08d7501e367d9471a8cf4"
+      "pngSha256": "3a04c4b36b97e36fe3eace46cfd75a519f3f05ca45e08d7501e367d9471a8cf4",
+      "input": {
+        "file": "asset-logo-inputs/3a04c4b36b97e36fe3eace46cfd75a519f3f05ca45e08d7501e367d9471a8cf4.png",
+        "sha256": "3a04c4b36b97e36fe3eace46cfd75a519f3f05ca45e08d7501e367d9471a8cf4",
+        "preparation": "Existing 64px derivative; no new download or source verification"
+      },
+      "normalization": {
+        "version": "circle-v1",
+        "mode": "flat",
+        "background": {
+          "r": 17,
+          "g": 20,
+          "b": 23
+        },
+        "bounds": {
+          "left": 8,
+          "top": 27,
+          "width": 51,
+          "height": 7
+        },
+        "radius": 25.739075352467502,
+        "scale": 1,
+        "preserved": true
+      },
+      "transform": "circle-v1: content measured, proportional foreground within circular safe area, full background; no symbol-specific scale"
     }
   }
 }

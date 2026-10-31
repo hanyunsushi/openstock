@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-01
 ---
 
+## 通用Logo内容适配（2026-11-01，开发验证）
+
+按用户确认保持来源，建立circle-v1共享归一化与离线可重建输入；内嵌、动态及Console导航统一PNG，移除直接外链展示与三张ETF专用缩放参数。37张中32张原字节保持，包括全部既有美股与币种。算法、来源边界与命令归[前端设计](../.llm-wiki/guides/frontend-design.md)；本段尚不代表生产更新，发布身份与运行验收待本批完成后替换。
+
 ## 基金标识比例修正（2026-11-01，已发布）
 
 保留既有Logo来源，修正华安/博时图案trim满铺后圆裁截角、华泰柏瑞贴边；保留前景完整比例与圆形底，通用图片/栅格化使用contain。业务及品牌来源合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。

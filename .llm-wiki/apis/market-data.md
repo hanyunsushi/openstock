@@ -12,7 +12,7 @@ sources:
 | 路径 | 权限 | 用途 |
 | --- | --- | --- |
 | Web GET `/api/quotes?symbols=AAPL,600519.SS,0700.HK` | 登录 session | 最多 25 个唯一 symbol，返回 symbol → quote 或 null |
-| Web GET `/api/asset-logo?symbol=600000.SS` / Console `/api/openstock/asset-logo` | 登录 session | 沪深/港股同源PNG data URL、canonical symbol、来源和company/fund-manager角色；400无效代码、404未知/不可用、401未登录，private no-store |
+| Web GET `/api/asset-logo?symbol=600000.SS` / Console `/api/openstock/asset-logo` | 登录 session | 沪深/港股/美股或`crypto:LTC`，同源64px PNG、canonical symbol、来源和company/fund-manager角色；可选source仅接受精确美股符号的固定Finnhub图片路径，其余忽略，绝不代理任意URL；400无效代码、404未知/不可用、401未登录，private no-store。内容适配与缓存合同见[前端](../guides/frontend-design.md) |
 | Adapter GET `/capabilities` | Compose 内网 | 共用版本化市场/类型/币种/来源能力合同 |
 | Adapter GET `/health` | Compose 内网 | 进程健康/源配置，不探测上游 |
 | Adapter GET `/quote?symbol=600519.SS` | Compose 内网 | US/A/HK股票及沪深ETF快照；美股例AAPL/BRK.B，ETF例510300.SS/159915.SZ |

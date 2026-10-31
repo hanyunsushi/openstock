@@ -1,6 +1,6 @@
-import sharp from 'sharp';
 import logos from '@/lib/asset-logos.json';
-import {isLogoPng,logoInstrument,type ResolvedAssetLogo} from '@/lib/asset-logo';
+import {isLogoPng,logoInstrument,publicLogoSources,type ResolvedAssetLogo} from '@/lib/asset-logo';
+import {normalizeAssetLogo} from '@/lib/normalize-asset-logo';
 
 // Fund marks identify the verified manager, never a constituent or an unverified parent logo.
 const managers=[
@@ -18,9 +18,7 @@ async function boundedBody(response:Response,limit:number){
     return Buffer.concat(chunks);
 }
 export async function rasterizeLogo(bytes:Buffer){
-    // Fixed-host SVGs are rasterized on the server; external resources are never accepted.
-    if(/<!DOCTYPE|<!ENTITY|<image\b|<foreignObject\b|(?:href|url)\s*[=(]/i.test(bytes.toString('utf8')))throw new Error('Unsupported logo resources');
-    const png=await sharp(bytes,{density:96,limitInputPixels:1_000_000}).timeout({seconds:2}).resize(64,64,{fit:'contain',background:'#ffffff'}).png().toBuffer();
+    const {png}=await normalizeAssetLogo(bytes);
     const src=`data:image/png;base64,${png.toString('base64')}`;
     if(!isLogoPng(src))throw new Error('Invalid logo output');
     return src;
@@ -29,13 +27,25 @@ export function createAssetLogoResolver({fetcher=fetch,rasterize=rasterizeLogo,n
     const cache=new Map<string,{expires:number;value:ResolvedAssetLogo|null}>();
     const inflight=new Map<string,Promise<ResolvedAssetLogo|null>>();
     let active=0;const queue:(()=>void)[]=[];
-    async function lookup(symbol:string):Promise<ResolvedAssetLogo|null>{
+    async function lookup(symbol:string,hint?:string):Promise<ResolvedAssetLogo|null>{
         const item=logoInstrument(symbol)!;
+        const signal=AbortSignal.timeout(8000);
+        const options={signal,redirect:'error' as const,cache:'no-store' as const,headers:{'User-Agent':'Mozilla/5.0','Origin':'https://www.tradingview.com'}};
+        const publicSources=publicLogoSources(item,hint);
+        if(publicSources.length){
+            for(const source of publicSources){
+                try{
+                    const response=await fetcher(source,options);
+                    if(!/^image\/png(?:;|$)/i.test(response.headers.get('content-type')??''))continue;
+                    const src=await rasterize(await boundedBody(response,256_000));
+                    if(isLogoPng(src))return {symbol:item.canonical,src,source,role:'company'};
+                }catch{/* A failed profile source can fall back to the existing public provider. */}
+            }
+            return null;
+        }
         const text=item.market==='HK'?String(Number(item.code)):item.code;
         const url=new URL('https://symbol-search.tradingview.com/symbol_search/v3/');
         url.search=new URLSearchParams({text,hl:'0',exchange:item.exchange,lang:'en',search_type:'undefined',domain:'production'}).toString();
-        const signal=AbortSignal.timeout(8000);
-        const options={signal,redirect:'error' as const,cache:'no-store' as const,headers:{'User-Agent':'Mozilla/5.0','Origin':'https://www.tradingview.com'}};
         const metadata=JSON.parse((await boundedBody(await fetcher(url,options),512_000)).toString('utf8'));
         const rows=Array.isArray(metadata.symbols)?metadata.symbols:[];
         const row=rows.find((row:Record<string,unknown>)=>row&&row.exchange===item.exchange&&row.symbol===text);
@@ -52,25 +62,26 @@ export function createAssetLogoResolver({fetcher=fetch,rasterize=rasterizeLogo,n
         const src=await rasterize(await boundedBody(response,256_000));
         return isLogoPng(src)?{symbol:item.canonical,src,source,role:'company'}:null;
     }
-    return function resolveAssetLogo(raw:string):Promise<ResolvedAssetLogo|null>{
+    return function resolveAssetLogo(raw:string,hint?:string):Promise<ResolvedAssetLogo|null>{
         const item=logoInstrument(raw);if(!item)return Promise.resolve(null);
         const symbol=item.canonical;const local=bundled[symbol];
         if(local)return Promise.resolve({...local,symbol,role:local.role??'company'});
-        const hit=cache.get(symbol);if(hit&&hit.expires>now())return Promise.resolve(hit.value);
-        const pending=inflight.get(symbol);if(pending)return pending;
+        const key=`${symbol}:${publicLogoSources(item,hint)[0]??''}`;
+        const hit=cache.get(key);if(hit&&hit.expires>now())return Promise.resolve(hit.value);
+        const pending=inflight.get(key);if(pending)return pending;
         // Bound pending work as well as network concurrency for authenticated arbitrary input.
         if(inflight.size>=100)return Promise.resolve(null);
         const result=(async()=>{
             if(active>=4)await new Promise<void>(resolve=>queue.push(resolve));
             else active++;
             let value:ResolvedAssetLogo|null=null;
-            try{value=await lookup(symbol);}catch{/* An unavailable brand source is not an asset identity. */}
+            try{value=await lookup(symbol,hint);}catch{/* An unavailable brand source is not an asset identity. */}
             finally{const next=queue.shift();if(next)next();else active--;}
             if(cache.size>=1000)cache.delete(cache.keys().next().value!);
-            cache.set(symbol,{value,expires:now()+(value?86_400_000:60_000)});
-            inflight.delete(symbol);return value;
+            cache.set(key,{value,expires:now()+(value?86_400_000:60_000)});
+            inflight.delete(key);return value;
         })();
-        inflight.set(symbol,result);return result;
+        inflight.set(key,result);return result;
     };
 }
 export const resolveAssetLogo=createAssetLogoResolver();
