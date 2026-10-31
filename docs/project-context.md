@@ -6,9 +6,19 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-01
 ---
 
-## 通用Logo内容适配（2026-11-01，开发验证）
+## 通用Logo内容适配（2026-11-01，已发布）
 
-按用户确认保持来源，建立circle-v1共享归一化与离线可重建输入；内嵌、动态及Console导航统一PNG，移除直接外链展示与三张ETF专用缩放参数。37张中32张原字节保持，包括全部既有美股与币种。算法、来源边界与命令归[前端设计](../.llm-wiki/guides/frontend-design.md)；本段尚不代表生产更新，发布身份与运行验收待本批完成后替换。
+按用户确认保留来源，建立circle-v1共享规则和离线可重建输入；内嵌、动态及Console导航统一PNG，移除三张ETF的44/48px缩放特例。37张内嵌中32张原字节保持，含全部既有美股与币种；复杂底保守处理。算法、来源和命令归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
+源码 `d29bd4754c6f7c798d5eaddafce52ed43e557908` 已推送main/openstock-kreeper，双CI成功；Web `openstock-openstock:logo-system-d29bd47`，OCI manifest `sha256:20ba159ed554864c6dde1beb6deda44c904c7fac7acfb0858fe5d0ded317b2a5`、config `sha256:618c0fca8fcdfdb723384054e525b8d7163cb88542c0dd4c8482f2b131dbc611`。Console当前 `console-20261101-openstock-logo-system-a`，previous logo-fit-a；1220项manifest和1188其他应用文件原字节核对，Host720351d与营销0eb04af保持。仅更新Web和OpenStock MFE，12容器healthy，其余11容器/三服务/.env/Mongo正式挂载保持。
+
+296应用/4跳过、32Adapter、类型/定向lint/104TSX117locator零缺口、37标识重建门禁、干净Next/MFE、候选10项与ETF零越界、真实FMP/jsDelivr栅格化、86公网和双OIDC通过。1280px真实独立站Netflix显示动态PNG，Console华安44px PNG摘要与生成结果一致，16px Apple保持；真实Console LTC接口返回880字节64px PNG。390px合成实际组件无文档横溢，77张图均加载。A/HK生产报价已核对；未改真实自选/持仓/偏好，未新增物理触摸/OS低动态/其他引擎验收。
+
+首次切换漏装Console候选目录，被校验拒绝后自动恢复原版；补齐install并在重启Web前verify后第二次切换成功。沿用同一有效rollback tag，无伪造额外历史；原版数据恢复点与本批原始审计快照保持，详见[本批回执](../.llm-wiki/guides/logo-system-release-20261101.json)。
+
+恢复点OpenStock `20261031T195549Z`（Mongo dryRun）、Console `20261031T195556Z`；Web保留20261031T195704Z/20261031T171421Z/20261030T100313Z，Adapter三份原历史保持。Console保留当前加fit-a/logos-a/market-b三个完整回滚；4880项manifest、562递归引用与464兼容文件核对后seal/apply精确清理，清理后重验运行身份、健康、挂载与Mongo ping，普通代码回滚保留用户数据。
+
+私有异机 `/Users/hinaw/.local/share/oci-recovery/20261101-openstock-logo-system/` 保存397文件源码、完整1220文件Console包、11份恢复材料、两份清单和独立Web镜像，manifest/config/10层、传输及内容摘要核对；0700/0600，未另加密、未完整启动恢复演练。下方为历史发布快照。
 
 ## 基金标识比例修正（2026-11-01，已发布）
 

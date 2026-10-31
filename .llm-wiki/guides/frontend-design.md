@@ -150,6 +150,8 @@ Console 只接共享正文和独立作用域的应用顶栏操作；不创建第
 
 基金前景安全区修正及线上验收见[比例发布回执](logo-fit-release-20261101.json)。
 
+通用Logo系统的发布和只读线上验收见[系统发布回执](logo-system-release-20261101.json)。
+
 # See Also
 
 - [页面与自选股](../modules/ui-watchlist.md)

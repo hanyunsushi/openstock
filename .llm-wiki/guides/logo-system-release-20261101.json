@@ -1,0 +1,200 @@
+{
+  "source": "d29bd4754c6f7c798d5eaddafce52ed43e557908",
+  "web": {
+    "manifest": "sha256:20ba159ed554864c6dde1beb6deda44c904c7fac7acfb0858fe5d0ded317b2a5",
+    "config": "sha256:618c0fca8fcdfdb723384054e525b8d7163cb88542c0dd4c8482f2b131dbc611",
+    "layersVerified": 10,
+    "revision": "d29bd4754c6f7c798d5eaddafce52ed43e557908",
+    "standaloneArchive": true,
+    "sha256": "ca2fd6b01c2e0e9a9fc0d7b3b2098fd769adb776eac0cd98ecd062de976444ba"
+  },
+  "console": "console-20261101-openstock-logo-system-a",
+  "baseConsole": "console-20261101-openstock-logo-fit-a",
+  "consoleManifestFiles": 1220,
+  "unrelatedArtifactsPreserved": 1188,
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:20ba159ed554864c6dde1beb6deda44c904c7fac7acfb0858fe5d0ded317b2a5",
+    "revision": "d29bd4754c6f7c798d5eaddafce52ed43e557908",
+    "console": "console-20261101-openstock-logo-system-a",
+    "adapterUnchanged": true
+  },
+  "policy": {
+    "version": "circle-v1",
+    "inputCount": 37,
+    "preservedByteForByte": 32,
+    "allExistingUsAndCryptoPreserved": true,
+    "symbolSpecificScale": false,
+    "providersUnchanged": true,
+    "backgroundAndForegroundSeparate": true,
+    "complexBackground": "conservative full rectangle fit",
+    "canvas": 64,
+    "targetForegroundRadius": 28,
+    "safeExistingRadius": 29.5,
+    "regeneration": "npm run logos:normalize",
+    "verification": "npm run logos:check"
+  },
+  "verification": {
+    "applicationPassed": 296,
+    "skipped": 4,
+    "adapterPassed": 32,
+    "typecheck": true,
+    "targetedLint": true,
+    "frontendFiles": 104,
+    "locators": 117,
+    "gaps": 0,
+    "publicChecks": 86,
+    "oidcEntries": 2,
+    "ciRuns": [
+      41235521728,
+      41235522014
+    ],
+    "builds": [
+      "clean Next ARM64 image",
+      "clean Console ESM"
+    ],
+    "localEvidence": "work/logo-normalize-20261101/comparison.png",
+    "localMobile": {
+      "width": 390,
+      "documentWidth": 375,
+      "imagesLoaded": 77
+    },
+    "productionEvidence": [
+      {
+        "entry": "native",
+        "logos": [
+          {
+            "classes": "company-logo  ",
+            "fit": "contain",
+            "loaded": true,
+            "padding": "0px",
+            "radius": "50%",
+            "width": 16,
+            "png": true,
+            "sha256": "176cdfc06d38113ffb87248cff15ba540d457bff4f8a413b749dabe7f963809e"
+          },
+          {
+            "classes": "company-logo  stock-header-logo",
+            "fit": "contain",
+            "loaded": true,
+            "padding": "0px",
+            "radius": "50%",
+            "width": 44,
+            "png": true,
+            "sha256": "64184479e6bc8cc1294e76428ebedf14487887428ec0f24f8f96f09b52b568fe"
+          }
+        ],
+        "scrollWidth": 1280,
+        "width": 1280
+      },
+      {
+        "entry": "console",
+        "logos": [
+          {
+            "classes": "company-logo  stock-header-logo",
+            "fit": "contain",
+            "loaded": true,
+            "padding": "0px",
+            "radius": "50%",
+            "width": 44,
+            "png": true,
+            "sha256": "0c11495ddb7001ccc1ec60883bf449623d2d40d96f4b942a17e51f2d3df62e1f"
+          }
+        ],
+        "scrollWidth": 1280,
+        "width": 1280
+      }
+    ],
+    "cryptoApi": {
+      "symbol": "crypto:LTC",
+      "source": "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@0.18.1/128/color/ltc.png",
+      "png": true,
+      "bytes": 880,
+      "sha256": "f07d5256484785c09082061ce8c60cf9212b89d245c1a817466689279f562293"
+    },
+    "realSources": [
+      {
+        "source": "https://financialmodelingprep.com/image-stock/NFLX.png",
+        "bytes": 5173,
+        "pngBytes": 1408,
+        "mode": "alpha"
+      },
+      {
+        "source": "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@0.18.1/128/color/ltc.png",
+        "bytes": 1660,
+        "pngBytes": 880,
+        "mode": "round"
+      }
+    ]
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261031T195549Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261031T195556Z",
+      "validation": "no database in this project"
+    }
+  },
+  "webRollbackTags": [
+    "openstock-openstock:rollback-20261031T195704Z",
+    "openstock-openstock:rollback-20261031T171421Z",
+    "openstock-openstock:rollback-20261030T100313Z"
+  ],
+  "consoleRetained": [
+    "console-20261101-openstock-logo-system-a",
+    "console-20261101-openstock-logo-fit-a",
+    "console-20261030-openstock-logos-a",
+    "console-20261030-openstock-market-b"
+  ],
+  "retention": {
+    "apply": true,
+    "sealed": false,
+    "paths": 2,
+    "image_tags": 2,
+    "runtime_healthy": true
+  },
+  "retentionReferences": {
+    "verifiedManifestFiles": 4880,
+    "aliasFilesCompared": 464,
+    "staticReferences": 562
+  },
+  "privateBackup": "/Users/hinaw/.local/share/oci-recovery/20261101-openstock-logo-system",
+  "privateValidation": {
+    "sourceFilesVerified": 397,
+    "consoleFilesVerified": 1220,
+    "runtimeMatchesExportedImage": true,
+    "baselines": {
+      "manifests": 2,
+      "manifestArtifactsVerified": 11,
+      "archiveFiles": 13
+    },
+    "images": {
+      "web": {
+        "manifest": "sha256:20ba159ed554864c6dde1beb6deda44c904c7fac7acfb0858fe5d0ded317b2a5",
+        "config": "sha256:618c0fca8fcdfdb723384054e525b8d7163cb88542c0dd4c8482f2b131dbc611",
+        "layersVerified": 10,
+        "revision": "d29bd4754c6f7c798d5eaddafce52ed43e557908",
+        "standaloneArchive": true,
+        "sha256": "ca2fd6b01c2e0e9a9fc0d7b3b2098fd769adb776eac0cd98ecd062de976444ba"
+      }
+    }
+  },
+  "activation": {
+    "attempts": 2,
+    "initialFailure": "Console candidate installation omitted; activation rejected missing artifact and automatically restored previous Web/source",
+    "correction": "Installed and verified complete Console artifact before restarting Web; reused same valid rollback tag",
+    "finalVerified": true
+  },
+  "limits": [
+    "No real watchlist, holdings or preferences changed.",
+    "No physical touch, OS reduced motion or other engine acceptance added.",
+    "No complete startup restore drill; private backup not separately encrypted.",
+    "Complex or low contrast marks can require source review; no universal optical size guarantee."
+  ]
+}
