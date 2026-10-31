@@ -3,12 +3,20 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-10-30
+updated: 2026-11-01
 ---
 
-## 基金标识比例修正（2026-11-01，待发布）
+## 基金标识比例修正（2026-11-01，已发布）
 
-保留既有Logo来源，修正华安/博时方形图案被trim满铺后圆裁截角、华泰柏瑞贴边；按比例完整保留前景，圆形底不增加方形内框。通用图片与服务端栅格化改contain，合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。生产仍以下方已发布记录为准。
+保留既有Logo来源，修正华安/博时图案trim满铺后圆裁截角、华泰柏瑞贴边；保留前景完整比例与圆形底，通用图片/栅格化使用contain。业务及品牌来源合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
+源码 `ae66ae99bc88da4b687062492e3f3694f6651463` 已推送main/openstock-kreeper；Web `openstock-openstock:logo-fit-ae66ae9`，OCI manifest `sha256:2ccad1a647a54de62859068912e7942597cd02e369093d0ad7896bc878310ada`、config `sha256:6712ec97d5056b09e2b2a0666e5fd64a910f82e26d034340e7f1b13155847dba`。Console当前 `console-20261101-openstock-logo-fit-a`，previous logos-a，1188其他应用文件原字节、1220项manifest通过；Host720351d和营销0eb04af保持。仅替换Web；12容器healthy，其他11容器含Adapter、三服务、.env与Mongo正式挂载保持。
+
+282应用/4跳过、32Adapter、类型/定向lint/104TSX117locator零缺口、干净Next/MFE构建与双CI、10候选/86公网/双OIDC通过。对照全套内嵌标识，华安/博时/华泰柏瑞前景越过圆形安全边界像素均为0；44/36/16px实际组件与390px本地无文档横溢。线上真实独立站及Console只读确认修正图案与contain；未写自选/持仓/偏好，未新增物理触摸、OS低动态或其他引擎验收。
+
+恢复点OpenStock `20261031T171355Z`（Mongo dryRun）、Console `20261031T171402Z`；Web回滚20261031T171421Z/100313Z/091721Z，Adapter三份原历史保持。Console保留当前加logos-a/market-b/market-a三个完整回滚；引用与seal/apply精确清理结果归[本批回执](../.llm-wiki/guides/logo-fit-release-20261101.json)。清理后重验健康、运行身份与Mongo ping，普通代码回滚不覆盖用户数据。
+
+私有异机 `/Users/hinaw/.local/share/oci-recovery/20261101-openstock-logo-fit/` 保存356文件源码、完整1220文件Console包、11文件一致性基线与独立Web镜像，OCI manifest/config/10层及文件摘要核对；0700/0600，未另加密、未完整启动恢复演练。本批回执曾误用上批目录，已分离并从已验证私有归档恢复可用历史元数据；上批三项原始审计快照before.json/before-services.json/source-before.tar.gz缺口已在双方回执注明，旧版本可部署源码、数据恢复点及线上服务保持可用。下方为历史发布快照。
 
 ## 沪深公司与ETF标识（2026-10-30，已发布）
 

@@ -139,6 +139,8 @@ Console 只接共享正文和独立作用域的应用顶栏操作；不创建第
 
 本批真实双入口及动态A股/华安ETF标识验收与运行产物见[标识发布回执](logos-release-20261030.json)。
 
+基金前景安全区修正及线上验收见[比例发布回执](logo-fit-release-20261101.json)。
+
 # See Also
 
 - [页面与自选股](../modules/ui-watchlist.md)

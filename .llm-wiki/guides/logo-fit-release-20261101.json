@@ -1,0 +1,138 @@
+{
+  "source": "ae66ae99bc88da4b687062492e3f3694f6651463",
+  "web": {
+    "manifest": "sha256:2ccad1a647a54de62859068912e7942597cd02e369093d0ad7896bc878310ada",
+    "config": "sha256:6712ec97d5056b09e2b2a0666e5fd64a910f82e26d034340e7f1b13155847dba",
+    "layersVerified": 10,
+    "revision": "ae66ae99bc88da4b687062492e3f3694f6651463",
+    "standaloneArchive": true,
+    "sha256": "bc08dad0a0888f0ef20f853d863275b76ee67904c48324391c67f83e13412048"
+  },
+  "console": "console-20261101-openstock-logo-fit-a",
+  "baseConsole": "console-20261030-openstock-logos-a",
+  "consoleManifestFiles": 1220,
+  "unrelatedArtifactsPreserved": 1188,
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:2ccad1a647a54de62859068912e7942597cd02e369093d0ad7896bc878310ada",
+    "revision": "ae66ae99bc88da4b687062492e3f3694f6651463",
+    "console": "console-20261101-openstock-logo-fit-a",
+    "adapterUnchanged": true
+  },
+  "scope": {
+    "sourceProvidersUnchanged": true,
+    "fundForegroundPixels": {
+      "SZSE:159632": 44,
+      "SSE:513500": 44,
+      "SSE:510300": 48
+    },
+    "canvas": 64,
+    "preserveAspectRatio": true,
+    "foregroundClippedPixels": 0,
+    "rawSourceHashesPreserved": true,
+    "otherBundledImagesUnchanged": true
+  },
+  "verification": {
+    "applicationPassed": 282,
+    "skipped": 4,
+    "adapterPassed": 32,
+    "frontendFiles": 104,
+    "locators": 117,
+    "gaps": 0,
+    "publicChecks": 86,
+    "oidcEntries": 2,
+    "ci": "Both source branch runs succeeded",
+    "localEvidence": "work/logo-fit-20261101/comparison.png",
+    "localMobile": {
+      "allLoaded": true,
+      "logoSizes": [
+        44,
+        44,
+        36,
+        16,
+        44,
+        44,
+        36,
+        16,
+        44,
+        44,
+        36,
+        16,
+        44,
+        44,
+        36,
+        16,
+        44,
+        44,
+        36,
+        16
+      ],
+      "overflow": false,
+      "width": 390
+    },
+    "productionEvidence": "work/logo-fit-20261101/browser.json"
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261031T171355Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261031T171402Z",
+      "validation": "no database in this project"
+    }
+  },
+  "webRollbackTags": [
+    "openstock-openstock:rollback-20261031T171421Z",
+    "openstock-openstock:rollback-20261030T100313Z",
+    "openstock-openstock:rollback-20261030T091721Z"
+  ],
+  "consoleRetained": [
+    "console-20261101-openstock-logo-fit-a",
+    "console-20261030-openstock-logos-a",
+    "console-20261030-openstock-market-b",
+    "console-20261030-openstock-market-a"
+  ],
+  "retention": {
+    "apply": true,
+    "sealed": false,
+    "paths": 2,
+    "image_tags": 2,
+    "runtime_healthy": true
+  },
+  "retentionReferences": {
+    "verifiedManifestFiles": 4880,
+    "aliasFilesCompared": 464,
+    "staticReferences": 562
+  },
+  "privateBackup": "/Users/hinaw/.local/share/oci-recovery/20261101-openstock-logo-fit",
+  "privateValidation": {
+    "baselineFilesVerified": 11,
+    "sourceFilesVerified": 356,
+    "consoleFilesVerified": 1220,
+    "image": "images-verified.json",
+    "encryption": "Not separately encrypted; private 0700/0600",
+    "restoreDrill": "Mongo dryRun and manifests, no full startup restore drill",
+    "retentionApplied": true,
+    "runtimeHealthy": true
+  },
+  "receiptCorrection": {
+    "directoryReuseCorrected": true,
+    "verifiedPriorMetadataRestored": true,
+    "historicalAuditGaps": [
+      "before.json",
+      "before-services.json",
+      "source-before.tar.gz"
+    ],
+    "deployableSourcesAndDataUnaffected": true
+  },
+  "limits": [
+    "Real account data not modified.",
+    "No new physical touch, OS reduced motion, or other engine acceptance.",
+    "No complete startup restore drill; private backup not separately encrypted."
+  ]
+}
