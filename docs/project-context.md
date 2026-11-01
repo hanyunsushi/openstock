@@ -6,11 +6,15 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-02
 ---
 
-## 资产页面分区与规范图表（2026-11-02，待发布）
+## 资产页面分区与规范图表（2026-11-02，已发布）
 
-按用户更正拆分资产数据、股票行情、个人设置；自定义股票和币安余额都在股票行情，个人设置从右上角迁入资产子菜单；旧profile兼容。独立站与Console同步侧栏顺序和SF GridCircle总览配对。业务归[个人组合](../.llm-wiki/modules/personal-portfolio.md)，图表、控件与许可归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+按用户更正拆分三个真实路由：资产数据保留总额、占比、总额/分类历史和现金；股票行情包含涨跌面板、持仓价值变化、自定义股票及币安余额；个人设置迁入资产子菜单，右上角仅保留身份和退出。独立站旧profile跳转新地址，Console保留兼容；我的资产紧随总览，SF GridCircle配对替换总览图形。业务归[个人组合](../.llm-wiki/modules/personal-portfolio.md)，ECharts、Roboto、AntV配色、复选框与提示间距归[前端设计](../.llm-wiki/guides/frontend-design.md)。
 
-本地320应用/4跳过、32Adapter、49Host测试通过，类型/定向lint/前端locator和Next/MFE/Host构建通过；360/390px合成三分区无文档横溢。编译MFE初次预览的字体路径指向旧测试目录，修正fixture后环图绘制成功，生产产物路径另验证。历史、现金、个人资料、币安凭据及数据源权限合同不变；不写真实金融数据或密钥。生产尚未切换，活动版仍见下方已发布快照。
+Web/MFE源码 `132e1ab142ae99067b79ee963ad672bff2ecdc99` 已推送main/openstock-kreeper/codex分支，三CI成功；Host `032997678b3049bf9ce6182546191815de8444ca` 已推送main/codex分支。Web `openstock-openstock:pages-132e1ab`，OCI manifest `sha256:aaad690d30135430af687b61a5ed73db329834fe101ec853a307626fa1f36387`、config `sha256:e47056157520f3e277453ebf7362ce8f55a255571c63c9e1ae4d2be1750373b2`；Console当前 `console-20261102-openstock-pages-a`，previous assets-b。1221项manifest通过，其他应用1151文件原字节保留。12容器healthy，其余11容器、三服务、.env与Mongo正式挂载保持；Adapter未替换。
+
+文档24页/148内部链接、320应用/4跳过、32Adapter、49Host、类型/定向lint/112TSX142locator零缺口及干净Next/MFE/Host构建通过；360/390px本地三页无文档横溢。86公网完整响应/资源和8大字体前1024字节range、服务端全部摘要通过。真实双入口只读确认菜单、设置与旧地址迁移；Console占比与持仓曲线Canvas绘制成功，Roboto就绪；16px正圆复选框、12px提示间距通过。A/HK生产报价、Mongo和400天TTL通过，清理后155条带覆盖观测记录。历史、现金、个人资料、币安凭据和数据源权限合同保持；未写真实金融数据、偏好或密钥，未新增物理触摸/OS低动态/其他引擎验收。
+
+恢复点OpenStock `20261101T171030Z`（Mongo dryRun）、Console `20261101T171037Z`。当前加assets-b/assets-a/logo-system-a三完整回滚，Web保留171206Z/142320Z/135132Z三tag，Adapter原三份保持；4881manifest、582递归引用与464兼容文件核对，seal/apply精确清2路径与1旧tag，清理后重验运行/挂载/Mongo与报价。私有异机 `~/.local/share/oci-recovery/20261102-openstock-pages/` 保存434文件源码、完整1221文件Console包、11份恢复材料/2清单及独立Web镜像，manifest/config/10层和摘要通过；0700/0600、未另加密、未完整启动恢复演练。详情见[本批回执](../.llm-wiki/guides/portfolio-pages-release-20261102.json)。下方为历史发布快照。
 
 ## 现金、资产历史与管理员数据源（2026-11-01，已发布）
 

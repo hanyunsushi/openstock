@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-02",
+  "sourceCommit": "132e1ab142ae99067b79ee963ad672bff2ecdc99",
+  "hostCommit": "032997678b3049bf9ce6182546191815de8444ca",
+  "console": "console-20261102-openstock-pages-a",
+  "previousConsole": "console-20261101-openstock-assets-b",
+  "webImage": "openstock-openstock:pages-132e1ab",
+  "oci": {
+    "manifest": "sha256:aaad690d30135430af687b61a5ed73db329834fe101ec853a307626fa1f36387",
+    "config": "sha256:e47056157520f3e277453ebf7362ce8f55a255571c63c9e1ae4d2be1750373b2",
+    "layersVerified": 10,
+    "revision": "132e1ab142ae99067b79ee963ad672bff2ecdc99",
+    "standaloneArchive": true,
+    "sha256": "0b18bdc2ff7f01f39b5d837010a3142e575b36e6fba2e555fddde22eee2cafca"
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:aaad690d30135430af687b61a5ed73db329834fe101ec853a307626fa1f36387",
+    "revision": "132e1ab142ae99067b79ee963ad672bff2ecdc99",
+    "console": "console-20261102-openstock-pages-a",
+    "adapterUnchanged": true
+  },
+  "consoleFiles": 1221,
+  "retainedOtherAppsFiles": 1151,
+  "routes": {
+    "assets": "/portfolio",
+    "stocks": "/portfolio/stocks",
+    "settings": "/portfolio/settings"
+  },
+  "moduleOwnership": {
+    "assets": [
+      "total",
+      "allocation",
+      "total-category-history",
+      "cash"
+    ],
+    "stocks": [
+      "heatmap",
+      "holding-history",
+      "manual-holdings",
+      "binance-balances"
+    ],
+    "settings": [
+      "profile",
+      "display-currency",
+      "market-colors",
+      "binance-credentials",
+      "admin-data-source-link"
+    ]
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261101T171030Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261101T171037Z",
+      "validation": "no database in this project"
+    }
+  },
+  "privateCopy": "/Users/hinaw/.local/share/oci-recovery/20261102-openstock-pages",
+  "privateProof": {
+    "sourceFiles": 434,
+    "consoleFiles": 1221,
+    "imageLayers": 10,
+    "restoreArtifacts": 11,
+    "manifestChecks": 2,
+    "runtimeMatchesExportedImage": true,
+    "permissions": "0700/0600",
+    "encryptedSeparately": false,
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "kept": [
+      "console-20261102-openstock-pages-a",
+      "console-20261101-openstock-assets-b",
+      "console-20261101-openstock-assets-a",
+      "console-20261101-openstock-logo-system-a"
+    ],
+    "manifestFilesVerified": 4881,
+    "recursiveReferences": 582,
+    "aliasFilesVerified": 464,
+    "pathsRemoved": 2,
+    "imageTagsRemoved": 1,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261101T171206Z",
+      "openstock-openstock:rollback-20261101T142320Z",
+      "openstock-openstock:rollback-20261101T135132Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "validation": {
+    "applicationPassed": 320,
+    "applicationSkipped": 4,
+    "adapterPassed": 32,
+    "hostPassed": 49,
+    "typescript": true,
+    "scopedLint": true,
+    "nativeMfeHostCleanBuilds": true,
+    "frontendFiles": 112,
+    "locators": 142,
+    "locatorGaps": 0,
+    "publicFullChecks": 86,
+    "publicLargeFontFirst1024ByteChecks": 8,
+    "fullLargeFontsInServerManifest": true,
+    "threeOpenStockCiBranchesPassed": true,
+    "docsCheck": "24 pages / 148 internal links passed"
+  },
+  "browser": {
+    "nativeAndConsoleAuthenticatedReadOnly": true,
+    "threeRouteModuleOwnership": true,
+    "nativeProfileRedirect": true,
+    "topbarOnlySignOut": true,
+    "actualAllocationCanvas": true,
+    "actualHoldingHistoryCanvas": true,
+    "chartRobotoReady": true,
+    "responsiveDocumentWidths": [
+      360,
+      390
+    ],
+    "checkboxSizePx": 16,
+    "checkboxRadius": "50%",
+    "noticeGapPx": 12,
+    "noticeRadiusPx": 18,
+    "productionFinancialWrites": false,
+    "productionProviderKeyWrites": false
+  },
+  "liveData": {
+    "market": [
+      {
+        "symbol": "SSE:600519",
+        "currency": "CNY",
+        "priced": true
+      },
+      {
+        "symbol": "HKEX:00700",
+        "currency": "HKD",
+        "priced": true
+      }
+    ],
+    "historyRecordsWithCoverage": 155,
+    "historyRetentionDays": 400,
+    "mongoConnected": true
+  },
+  "limits": [
+    "No new physical touch, OS reduced-motion or cross-engine acceptance.",
+    "No production financial, preference or API-key writes in this page migration.",
+    "Full startup recovery was not rehearsed.",
+    "Historical valuation coverage and permissions retain the existing contracts."
+  ]
+}
