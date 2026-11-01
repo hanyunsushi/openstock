@@ -18,6 +18,7 @@ import WatchlistTable from '@/components/watchlist/WatchlistTable';
 import NewsList from '@/components/watchlist/NewsList';
 import StockSentimentCard from '@/components/stocks/StockSentimentCard';
 import PortfolioView from '@/components/views/PortfolioView';
+import {portfolioPage,PORTFOLIO_PAGES} from '@/lib/portfolio-navigation';
 import PulseTile from '@/components/PulseTile';
 import Panel from '@/components/Panel';
 import LoadingIndicator from '@/components/LoadingIndicator';
@@ -94,16 +95,17 @@ function Page({path,session}:{path:string;session:Session}) {
         return <DashboardView market={market} pulse={<Pulse key={market.id} market={market}/>}/>;
     }
     if(url.pathname==='/watchlist') return <Data<WatchData> query="/page?page=watchlist">{data=><WatchlistView symbols={data.items.map(item=>item.symbol)} alerts={data.alerts} symbolsContent={<WatchlistTable initialRows={data.rows}/>} newsContent={<NewsList news={data.news} locale={locale}/>}/>}</Data>;
-    if(url.pathname==='/profile') return <Data<ProfileData> query="/page?page=profile">{data=><ProfileView user={session.user!} {...data}/>}</Data>;
+    if(url.pathname==='/profile'||portfolioPage(url.pathname)==='settings') return <Data<ProfileData> query="/page?page=profile">{data=><PortfolioView page="settings" connection={data.connection} settings={<ProfileView embedded user={session.user!} {...data}/>}/>}</Data>;
     if(url.pathname==='/admin/data-sources')return session.isAdmin?<DataSourcesView/>:<div className="empty-state">{t('Administrator access required.')}</div>;
-    if(url.pathname==='/portfolio') return <Data<ProfileData> query="/page?page=portfolio">{data=><PortfolioView connection={data.connection}/>}</Data>;
+    const assetPage=portfolioPage(url.pathname);
+    if(assetPage) return <PortfolioView page={assetPage} connection={null}/>;
     if(url.pathname.startsWith('/stocks/')) return <Data<StockData> query={`/page?page=stock&symbol=${encodeURIComponent(decodeURIComponent(url.pathname.slice(8)))}`}>{data=><StockDetailsView symbol={data.symbol} header={<StockHeaderView {...data}/>} sentiment={data.sentiment?<Panel title={t('Sentiment')} sub={t('Reddit, X.com, news and Polymarket')}><StockSentimentCard insight={data.sentiment}/></Panel>:null}/>}</Data>;
     return <p role="alert">{t('Page not found')}</p>;
 }
 function App({session,context,path,register}:{session:Session;context:Context;path:string;register:(handler:(key:string)=>void)=>void}) {
     const {locale,t,setLocale}=useLocale();
     const apiPrefix=useApiPrefix();
-    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/admin/data-sources':'Data sources','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
+    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(PORTFOLIO_PAGES.find(page=>page.path===path.split('?')[0])?.label??({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/admin/data-sources':'Data sources','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
     useEffect(()=>{
         context.onSession?.({authenticated:session.authenticated,isAdmin:session.isAdmin,username:session.username});
         context.onHeader?.({mounted:true,title,ready:true});

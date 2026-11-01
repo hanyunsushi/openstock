@@ -53,11 +53,10 @@ export default function WorkspaceActions({ user, onSignOut }: {
             </DropdownMenuContent>
         </DropdownMenu>
         <DropdownMenu modal={false} open={open === 'account'} onOpenChange={value => { if (!pending) setOpen(value ? 'account' : ''); }}>
-            <DropdownMenuTrigger asChild><button data-testid="topbar-account" className="chrome-btn account-trigger" aria-label={t('Profile')} title={user.name || t('Profile')}><IdentityAvatar name={user.name ?? ''} /><UserRound selected={open === 'account'} /></button></DropdownMenuTrigger>
+            <DropdownMenuTrigger asChild><button data-testid="topbar-account" className="chrome-btn account-trigger" aria-label={t('Account menu')} title={user.name || t('Profile')}><IdentityAvatar name={user.name ?? ''} /><UserRound selected={open === 'account'} /></button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="workspace-menu account-menu">
                 <DropdownMenuLabel className="account-summary"><strong>{user.name}</strong><span>{user.email}</span></DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem data-testid="topbar-profile" onSelect={() => router.push('/profile')}><UserRound selected={path === '/profile'} />{t('Profile')}</DropdownMenuItem>
                 <DropdownMenuItem data-testid="topbar-sign-out" disabled={pending} aria-busy={pending} onSelect={event => { event.preventDefault(); void leave(); }}>
                     {pending ? <LoadingIndicator small /> : <LogOut />}{t('Sign out')}
                 </DropdownMenuItem>

@@ -3,8 +3,14 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-11-01
+updated: 2026-11-02
 ---
+
+## 资产页面分区与规范图表（2026-11-02，待发布）
+
+按用户更正拆分资产数据、股票行情、个人设置；自定义股票和币安余额都在股票行情，个人设置从右上角迁入资产子菜单；旧profile兼容。独立站与Console同步侧栏顺序和SF GridCircle总览配对。业务归[个人组合](../.llm-wiki/modules/personal-portfolio.md)，图表、控件与许可归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
+本地320应用/4跳过、32Adapter、49Host测试通过，类型/定向lint/前端locator和Next/MFE/Host构建通过；360/390px合成三分区无文档横溢。编译MFE初次预览的字体路径指向旧测试目录，修正fixture后环图绘制成功，生产产物路径另验证。历史、现金、个人资料、币安凭据及数据源权限合同不变；不写真实金融数据或密钥。生产尚未切换，活动版仍见下方已发布快照。
 
 ## 现金、资产历史与管理员数据源（2026-11-01，已发布）
 

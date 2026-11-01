@@ -4,8 +4,8 @@
   "weight": "Regular",
   "mapping": {
     "LayoutDashboard": [
-      "ChartLineUptrendXyaxisCircle",
-      "ChartLineUptrendXyaxisCircleFill"
+      "GridCircle",
+      "GridCircleFill"
     ],
     "Star": [
       "Bookmark",

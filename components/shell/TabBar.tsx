@@ -16,6 +16,7 @@ import { openSearch } from '@/components/SearchCommand';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/components/LocaleProvider';
 import WorkspaceActions from './WorkspaceActions';
+import {PORTFOLIO_PAGES} from '@/lib/portfolio-navigation';
 import { signOut } from '@/lib/actions/auth.actions';
 import FollowingSurface from '@/components/motion/FollowingSurface';
 
@@ -27,7 +28,7 @@ const PAGE_LABELS: Record<string, string> = {
     '/watchlist': 'Watchlist',
     '/profile': 'Profile',
     '/admin/data-sources': 'Data sources',
-    '/portfolio': 'My assets',
+    ...Object.fromEntries(PORTFOLIO_PAGES.map(page=>[page.path,page.label])),
     '/help': 'Help',
     '/api-docs': 'API docs',
     '/about': 'About',
@@ -80,6 +81,7 @@ export default function TabBar({
                     withTab(
                         saved
                             .filter((p): p is string => typeof p === 'string')
+                            .map(p=>p==='/profile'?'/portfolio/settings':p)
                             .reduce(withTab, [...PINNED]),
                         pathname
                     ).reduce(withTab, current)

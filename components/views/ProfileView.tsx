@@ -28,12 +28,14 @@ export default function ProfileView({
     watchlist,
     alerts,
     encryptionConfigured,
+    embedded=false,
 }: {
     user: ProfileUser;
     connection: React.ComponentProps<typeof BinanceSettings>['connection'];
     watchlist: unknown[];
     alerts: { triggered?: boolean }[];
     encryptionConfigured: boolean;
+    embedded?:boolean;
 }) {
     const { locale, t } = useLocale();
     const activeAlerts = alerts.filter((a) => !a.triggered).length;
@@ -56,14 +58,14 @@ export default function ProfileView({
     ];
     return (
         <>
-            <header className="page-head">
+            {!embedded&&<header className="page-head">
                 <div>
                     <h1 className="page-title">{t('Personal settings')}</h1>
                     <p className="page-sub">
                         {t('Manage your account and investment preferences')}
                     </p>
                 </div>
-            </header>
+            </header>}
             {/* 展示信息模块 / 区分-身份牌：账户身份与真实权限分开呈现。 */}
             <section className="hatch">
                 <div className="card profile-identity">

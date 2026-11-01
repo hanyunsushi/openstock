@@ -20,6 +20,7 @@ export default defineConfig({
     build: embedded
         ? {
             lib: { entry: 'microfrontend/entry.tsx', formats: ['es'], fileName: () => 'openstock-microfrontend.js', cssFileName: 'openstock' },
+            rollupOptions: { output: { chunkFileNames: '[name]-[hash].js' } },
             outDir: process.env.CONSOLE_MFE_OUT_DIR || 'dist/microfrontend',
             emptyOutDir: true,
         }

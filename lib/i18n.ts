@@ -2,6 +2,15 @@ export type Locale = 'en' | 'zh-CN';
 export const LOCALE_COOKIE = 'openstock-locale';
 
 const ZH: Record<string, string> = {
+    "Administrator settings": "管理员设置",
+    "Manage shared data providers and API credentials": "管理全站数据源与 API 凭据",
+    "Filter chart series": "筛选图表系列",
+    "Account menu": "账户菜单",
+    "Asset data": "资产数据",
+    "Stock market": "股票行情",
+    "Expand assets": "展开我的资产",
+    "Collapse assets": "收起我的资产",
+    "Chart unavailable. View the recorded values below.": "图表暂时无法绘制，可查看下方记录明细。",
     "Hourly observations; recorded while the page is closed too. Comparisons use the first and last available observations. Gaps and adjustments break the line. No earlier account history is assumed.": "每小时观测，关闭页面后仍会记录；比较区间内首末可用记录，缺失或调整处断开曲线，不假定此前账户历史。",
     "Partial observations show priced assets only. Changes in the priced assets or account coverage break comparisons; missing assets are not assumed to be zero.": "部分估值记录仅展示已取得价格的资产；估值范围或账户读取范围变化时中断比较，未知资产不会按零处理。",
     "Save": "保存", "Edit": "编辑",
@@ -162,7 +171,7 @@ const ZH: Record<string, string> = {
     'Terms': '使用条款', 'Sign out': '退出登录', 'Profile': '个人设置', 'Administrator': '管理员', 'User': '用户',
     'Profile | OpenStock': '个人设置 | OpenStock', 'Active alerts': '启用的提醒', 'Paused alerts': '暂停的提醒',
     'Access role': '账户角色', 'Details': '个人资料', 'Your name and what your welcome email is tailored to': '管理账户资料与偏好',
-    'Binance account': 'Binance 账户', 'Connect your personal spot account with a read-only API key': '使用只读 API 密钥绑定个人现货账户',
+    'Binance account': '币安账户', 'Connect your personal spot account with a read-only API key': '使用只读 API 密钥绑定个人现货账户',
     'Name': '姓名', 'Your name': '你的姓名', 'Country': '国家或地区', 'Investment goal': '投资目标',
     'Risk tolerance': '风险承受能力', 'Preferred industry': '偏好行业', 'Save changes': '保存更改', 'Saving': '正在保存',
     'Up to date': '已是最新', 'Couldn’t save': '保存失败', 'Profile saved': '个人资料已保存',

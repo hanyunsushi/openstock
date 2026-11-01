@@ -21,7 +21,7 @@ function icon(name: SymbolName, filledName: SymbolName): IconComponent {
     Icon.displayName = name;
     return Icon;
 }
-export const LayoutDashboard = icon('ChartLineUptrendXyaxisCircle', 'ChartLineUptrendXyaxisCircleFill');
+export const LayoutDashboard = icon('GridCircle', 'GridCircleFill');
 export const Star = icon('Bookmark', 'BookmarkFill');
 export const WalletCards = icon('WalletBifold', 'WalletBifoldFill');
 export const LifeBuoy = icon('Lifepreserver', 'LifepreserverFill');

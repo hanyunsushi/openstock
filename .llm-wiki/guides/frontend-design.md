@@ -90,7 +90,7 @@ sources:
 
 ## 导航层级、单选与通知
 
-`workspaceNavigation` 发布总览、自选股（股票children）、我的资产；资源页仍在顶栏，sidebar:false不进入业务侧栏。独立站 `WatchlistBranch` 从其他页点击文字时进入自选列表并展开，已在自选页时整行点击切换子项；独立箭头始终只切换子项；侧栏折叠时箭头先展开壳层。子项沿原弹簧/错峰和inert关闭边界，显示16px圆形公司Logo与单行公司名，旧记录仅存代码时用已识别公司名；长名称省略，完整名称保留在链接title。总览使用真实SF ChartLineUptrendXyaxisCircle/Fill。
+`workspaceNavigation` 发布总览、自选股（股票children）、我的资产；资源页仍在顶栏，sidebar:false不进入业务侧栏。独立站 `WatchlistBranch` 从其他页点击文字时进入自选列表并展开，已在自选页时整行点击切换子项；独立箭头始终只切换子项；侧栏折叠时箭头先展开壳层。子项沿原弹簧/错峰和inert关闭边界，显示16px圆形公司Logo与单行公司名，旧记录仅存代码时用已识别公司名；长名称省略，完整名称保留在链接title。总览使用真实SF GridCircle/GridCircleFill，表示聚合总览；行情走势图标保留原ChartLine配对。
 
 `MarketColorSettings` 使用16px原生语义radio、6px白色内点、200ms内圆反馈和100ms按压，外层透明，方向色只在涨跌箭头表达；coarse命中44px，键盘focus-visible独立。顶栏语言下拉16px外角/12px内距、40px行/8px内角，选中与highlight均使用中性面；RadioItem不增加额外勾选槽。Radix菜单移除会覆盖component层的p-1/rounded-md/shadow-md工具类。
 
@@ -167,3 +167,13 @@ Console 只接共享正文和独立作用域的应用顶栏操作；不创建第
 TradingView同一dialog元素以showModal进入浏览器top layer，原槽位高度保留，工具栏44px/触摸56px与供应商内容分离。Escape恢复普通布局与焦点。圆角18px及1px边线在普通/全屏保留。
 
 circle-v2保留既有来源与同一内容适配规则；透明底且85%以上可见像素近白时，使用深灰承载保留原白色图案，修复Visa等白标消失，不按股票代码放大或换源。
+
+## 资产分区与规范图表
+
+资产/股票/个人设置路由和模块归属由[个人组合](../modules/personal-portfolio.md)维护。页内三个链接使用路由切换16/12/4几何、F0F0F0轨道/FAFAFA跟随面；独立站与Console侧栏将“我的资产”放在总览下，三子项沿普通32px行和2px间距。
+
+`components/charts/engine.ts` 按需注册ECharts5.6.0 Line/Pie、Grid/Legend/Tooltip/Aria、Canvas；`EChart` 在可见且Roboto就绪后初始化，原生入场/更新过渡，复用实例/series id，ResizeObserver跟随布局，系统低动态关闭绘制动画，卸载释放实例和监听。字体/绘制失败保留明确提示和完整文本数据。引擎采用Apache-2.0，原LICENSE/NOTICE在docs/licenses保留。
+
+环图使用52%/76%内外径、白色2px扇区分隔和原生强调/提示；分类原序沿AntV G2 category10，辅助文字/灰阶沿Apple图表合同，金额/时间/数值轴用Roboto和现有币种格式。白色二级绘图区与FAFAFA承载模块区分。历史线采用真实时间轴、非平滑、多线型，null与breakBefore插入的空点保持间断；原生图例及金额/百分比查询更新。总额图例提供同步键盘筛选，持仓通过圆形多选控件控制最多10条线。
+
+持仓复选框保留原生checkbox语义，16px圆形/6px白内点、200ms圆内过渡、键盘outline、44px触摸命中。观测提示区独立grid，12px项间距/16px上距；信息和警告采用15%语义浅底、SF真实Fill反馈图形、中性正文、18px圆角，无边框或阴影。控件/图表只改呈现，不改变收益与缺失数据定义。

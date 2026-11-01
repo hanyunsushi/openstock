@@ -8,13 +8,13 @@ import { usePathname } from 'next/navigation';
 import {
     LayoutDashboard,
     PanelLeftClose,
-    WalletCards,
     X,
 } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/components/LocaleProvider';
 import Brand from '@/components/Brand';
 import WatchlistBranch from './WatchlistBranch';
+import PortfolioBranch from './PortfolioBranch';
 
 type SidebarProps = {
     watchlist: { symbol: string; company: string; logo?:string }[];
@@ -73,8 +73,8 @@ export default function Sidebar({
                 >
                     <p className="side-label">{t('Workspace')}</p>
                     <SidebarList><Link data-testid="sidebar-dashboard" href="/dashboard" title={t('Overview')} aria-current={pathname==='/dashboard'?'page':undefined} className={cn('side-item',pathname==='/dashboard'&&'is-active')}><LayoutDashboard selected={pathname==='/dashboard'}/><SidebarLabel>{t('Overview')}</SidebarLabel></Link></SidebarList>
+                    <PortfolioBranch collapsed={collapsed} onExpand={onCollapse}/>
                     <WatchlistBranch watchlist={watchlist} collapsed={collapsed} onExpand={onCollapse}/>
-                    <SidebarList><Link data-testid="sidebar-portfolio" href="/portfolio" title={t('My assets')} aria-current={pathname==='/portfolio'?'page':undefined} className={cn('side-item',pathname==='/portfolio'&&'is-active')}><WalletCards selected={pathname==='/portfolio'}/><SidebarLabel>{t('My assets')}</SidebarLabel></Link></SidebarList>
                 </motion.nav>
                 <div className="sidebar-footer">
                     <div className="sidebar-footer-actions">
