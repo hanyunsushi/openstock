@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-02",
+  "sourceCommit": "f02da14fc89c83b3a518683ac7cc0c3315033213",
+  "hostCommit": "0367fa5229f7d6679ecd7285fe6383e8557749a7",
+  "console": "console-20261102-openstock-sidebar-a",
+  "previousConsole": "console-20261102-openstock-pages-a",
+  "webImage": "openstock-openstock:pages-f02da14",
+  "oci": {
+    "manifest": "sha256:749f86766cba40503bd954df9409494b24ca375fde68b72b4916ff61c592342a",
+    "config": "sha256:0222ea97adbcb7e4440254166ce50b3a762dfd5d19beabd7eadaba75b2bc8e08",
+    "layersVerified": 10,
+    "revision": "f02da14fc89c83b3a518683ac7cc0c3315033213",
+    "standaloneArchive": true,
+    "sha256": "cd57b07fcf85817c815012fce3bf3b0aa1887dfc4a149b1503a98681b3198ec2"
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:749f86766cba40503bd954df9409494b24ca375fde68b72b4916ff61c592342a",
+    "revision": "f02da14fc89c83b3a518683ac7cc0c3315033213",
+    "console": "console-20261102-openstock-sidebar-a",
+    "adapterUnchanged": true
+  },
+  "consoleFiles": 1221,
+  "retainedOtherAppsFiles": 1151,
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261101T185426Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261101T185433Z",
+      "validation": "no database in this project"
+    }
+  },
+  "privateCopy": "/Users/hinaw/.local/share/oci-recovery/20261102-openstock-sidebar",
+  "privateProof": {
+    "sourceFiles": 435,
+    "consoleFiles": 1221,
+    "imageLayers": 10,
+    "restoreArtifacts": 11,
+    "manifestChecks": 2,
+    "runtimeMatchesExportedImage": true,
+    "permissions": "0700/0600",
+    "encryptedSeparately": false,
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "kept": [
+      "console-20261102-openstock-sidebar-a",
+      "console-20261102-openstock-pages-a",
+      "console-20261101-openstock-assets-b",
+      "console-20261101-openstock-assets-a"
+    ],
+    "manifestFilesVerified": 4882,
+    "recursiveReferences": 579,
+    "aliasFilesVerified": 451,
+    "pathsRemoved": 2,
+    "imageTagsRemoved": 2,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261101T185508Z",
+      "openstock-openstock:rollback-20261101T171206Z",
+      "openstock-openstock:rollback-20261101T142320Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "validation": {
+    "applicationPassed": 320,
+    "applicationSkipped": 4,
+    "adapterPassed": 32,
+    "hostPassed": 49,
+    "typescript": true,
+    "scopedLint": true,
+    "nativeMfeHostCleanBuilds": true,
+    "frontendFiles": 112,
+    "locators": 138,
+    "locatorGaps": 0,
+    "publicFullChecks": 86,
+    "publicLargeFontFirst1024ByteChecks": 8,
+    "fullLargeFontsInServerManifest": true,
+    "threeOpenStockCiBranchesPassed": true,
+    "docsCheck": "24 pages / 151 internal links passed"
+  },
+  "browser": {
+    "nativeAndConsoleAuthenticatedReadOnly": true,
+    "nativeTabbarAbsent": true,
+    "portfolioRouteSwitchAbsentAllThreePages": true,
+    "threeChildSymbolsCorrect": true,
+    "selectionFillSwitchesCorrectly": true,
+    "sidebarRowHeightPx": 32,
+    "sidebarGlyphWidthPx": 16,
+    "nativeHeaderAndContentTopPx": 64,
+    "responsiveDocumentWidths": [
+      360,
+      390
+    ],
+    "mobileRouteClosesDrawer": true,
+    "productionFinancialWrites": false,
+    "productionProviderKeyWrites": false
+  },
+  "sourceCleanup": {
+    "removedObsoleteSource": "components/shell/TabBar.tsx",
+    "oldHashVerified": true,
+    "previousSourceArchivePreserved": true
+  },
+  "liveData": {
+    "market": [
+      {
+        "symbol": "SSE:600519",
+        "currency": "CNY",
+        "priced": true
+      },
+      {
+        "symbol": "HKEX:00700",
+        "currency": "HKD",
+        "priced": true
+      }
+    ],
+    "historyRecordsWithCoverage": 219,
+    "historyRetentionDays": 400,
+    "mongoConnected": true
+  },
+  "limits": [
+    "No new physical touch, OS reduced-motion or cross-engine acceptance.",
+    "No production financial, preference or API-key writes.",
+    "Full startup recovery was not rehearsed."
+  ]
+}

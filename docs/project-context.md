@@ -6,9 +6,15 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-02
 ---
 
-## 导航去重与资产子页图形（2026-11-02，待发布）
+## 导航去重与资产子页图形（2026-11-02，已发布）
 
-按用户批注移除独立站已打开页面标签栏和资产三页重复路由切换，仅由侧边栏导航；顶栏保留上下文、搜索与账户操作。资产三子页补齐SF语义默认/Fill，独立站和Console同步。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)和[个人组合](../.llm-wiki/modules/personal-portfolio.md)。本地320应用/4跳过、32Adapter、49Host、类型/定向lint/112TSX138locator零缺口通过；本批尚未切换生产，活动版本见下方。
+移除独立站已打开页面标签栏和资产三页重复路由切换，仅由侧边栏导航；64px顶栏保留上下文、搜索与账户操作，正文占剩余高度。资产数据/股票行情/个人设置分别补GaugeWithNeedle/ChartLineUptrendXyaxisCircle/Gearshape真实SF Regular默认/Fill，独立站与Console同一16px槽，选中才Fill。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)，模块仍归个人组合。
+
+Web/MFE源码 `f02da14fc89c83b3a518683ac7cc0c3315033213` 已推送main/openstock-kreeper/codex分支且三CI成功；Host `0367fa5229f7d6679ecd7285fe6383e8557749a7` 已推送main/codex分支。Web `openstock-openstock:pages-f02da14`，OCI manifest `sha256:749f86766cba40503bd954df9409494b24ca375fde68b72b4916ff61c592342a`、config `sha256:0222ea97adbcb7e4440254166ce50b3a762dfd5d19beabd7eadaba75b2bc8e08`；Console当前 `console-20261102-openstock-sidebar-a`，previous pages-a。1221manifest/1151其他应用文件原字节通过；12容器healthy，其余11容器、三服务、.env和正式挂载保持，Adapter未替换。
+
+文档24页/151内部链接、320应用/4跳过、32Adapter、49Host、类型/定向lint/112TSX138locator零缺口、干净Next/MFE/Host构建通过；86公网完整响应/资源、8大字体前1024字节range及全部服务端摘要通过。真实双入口确认导航移除和三子项选中图形，独立站正文top64px；360/390px本地无横溢，手机菜单路由关闭抽屉通过。A/HK报价、Mongo及400天TTL通过；不写真实金融/偏好/密钥，未新增物理触摸/OS低动态/其他引擎验收。
+
+恢复点OpenStock `20261101T185426Z`（Mongo dryRun）、Console `20261101T185433Z`；当前加pages-a/assets-b/assets-a三完整回滚，Web保留185508Z/171206Z/142320Z，Adapter原三份保持。4882manifest、579递归引用与451兼容文件核对，seal/apply精确清2路径/2旧tag，后重验运行/挂载/报价。435源码/完整Console/11恢复材料和2清单/独立Web镜像在私有异机 `~/.local/share/oci-recovery/20261102-openstock-sidebar/` 核对，0700/0600、未另加密、未完整启动恢复演练。废弃TabBar服务器源码核对旧摘要后定向移除，原源码归档保留。详见[本批回执](../.llm-wiki/guides/sidebar-navigation-release-20261102.json)。下方为历史快照。
 
 ## 资产页面分区与规范图表（2026-11-02，已发布）
 
