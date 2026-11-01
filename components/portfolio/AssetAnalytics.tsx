@@ -4,6 +4,8 @@ import {useApiPrefix} from '@/components/ApplicationRuntime';
 import {useLocale} from '@/components/LocaleProvider';
 import {useMoney} from '@/components/Money';
 import Panel from '@/components/Panel';
+import {assetIdentity} from '@/lib/asset-identity';
+import {BINANCE_ACCOUNT_LABELS,type BinanceAccountKind} from '@/lib/binance-accounts';
 import Notice from '@/components/Notice';
 import DataTableFrame from '@/components/DataTableFrame';
 import FollowingSurface from '@/components/motion/FollowingSurface';
@@ -49,7 +51,7 @@ function HistoryPanel({history,holdings,range,onRange,loading}:{history:Portfoli
     const {t}=useLocale(),{format}=useMoney();const [mode,setMode]=useState<'amount'|'percent'>('amount'),[selected,setSelected]=useState<string[]|null>(null),[slots,setSlots]=useState<string[]>([]);
     const points=history?.points??[],last=points.at(-1),first=points[0];
     const assets=new Map<string,{id:string;name:string}>();
-    points.forEach(p=>p.positions.forEach(a=>{if(a.category!=='cash')assets.set(a.id,{id:a.id,name:`${a.name} · ${a.symbol}${a.id.startsWith('binance:')?' · Binance':''}`});}));
+    points.forEach(p=>p.positions.forEach(a=>{if(a.category!=='cash'){const identity=assetIdentity(a.symbol,a.name,a.category==='stocks'?'stock':'crypto');const account=a.id.startsWith('binance:')?a.id.split(':')[1]:null;assets.set(a.id,{id:a.id,name:`${identity.name} · ${identity.symbol}${account?` · ${t(BINANCE_ACCOUNT_LABELS[account as BinanceAccountKind]??'Binance')}`:''}`});}}));
     const choices=[...assets.values()];const active=selected??choices.slice(0,5).map(a=>a.id);
     const visible=choices.filter(a=>active.includes(a.id));
     const colorSlots=slots.map(id=>visible.some(a=>a.id===id)?id:'');
