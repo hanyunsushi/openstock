@@ -35,14 +35,14 @@ export default function WorkspaceActions({ user, onSignOut }: {
         finally { setPending(false); }
     };
     return <div className="workspace-actions">
-        <DropdownMenu open={open === 'resources'} onOpenChange={value => setOpen(value ? 'resources' : '')}>
+        <DropdownMenu modal={false} open={open === 'resources'} onOpenChange={value => setOpen(value ? 'resources' : '')}>
             <DropdownMenuTrigger asChild><button data-testid="topbar-resources" className="chrome-btn" aria-label={t('Resources')} title={t('Resources')}><BookOpen selected={open === 'resources'} /></button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="workspace-menu">
                 <DropdownMenuLabel>{t('Resources')}</DropdownMenuLabel>
                 {resources.map(({ path: href, label, icon: Icon }) => <DropdownMenuItem data-testid={`topbar-resource-${href.slice(1)}`} key={href} onSelect={() => router.push(href)} aria-current={path === href ? 'page' : undefined}><Icon selected={path === href} />{t(label)}</DropdownMenuItem>)}
             </DropdownMenuContent>
         </DropdownMenu>
-        <DropdownMenu open={open === 'language'} onOpenChange={value => setOpen(value ? 'language' : '')}>
+        <DropdownMenu modal={false} open={open === 'language'} onOpenChange={value => setOpen(value ? 'language' : '')}>
             <DropdownMenuTrigger asChild><button data-testid="topbar-language" className="chrome-btn" aria-label={t('Language')} title={t('Language')}><Language selected={open === 'language'} /></button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="workspace-menu">
                 <DropdownMenuLabel>{t('Language')}</DropdownMenuLabel>
@@ -52,7 +52,7 @@ export default function WorkspaceActions({ user, onSignOut }: {
                 </DropdownMenuRadioGroup>
             </DropdownMenuContent>
         </DropdownMenu>
-        <DropdownMenu open={open === 'account'} onOpenChange={value => { if (!pending) setOpen(value ? 'account' : ''); }}>
+        <DropdownMenu modal={false} open={open === 'account'} onOpenChange={value => { if (!pending) setOpen(value ? 'account' : ''); }}>
             <DropdownMenuTrigger asChild><button data-testid="topbar-account" className="chrome-btn account-trigger" aria-label={t('Profile')} title={user.name || t('Profile')}><IdentityAvatar name={user.name ?? ''} /><UserRound selected={open === 'account'} /></button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="workspace-menu account-menu">
                 <DropdownMenuLabel className="account-summary"><strong>{user.name}</strong><span>{user.email}</span></DropdownMenuLabel>

@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 
-export const LOGO_NORMALIZATION_VERSION = 'circle-v1';
+export const LOGO_NORMALIZATION_VERSION = 'circle-v2';
 const SIZE = 64;
 type Color = {r:number;g:number;b:number};
 
@@ -45,7 +45,10 @@ export async function normalizeAssetLogo(input:Buffer) {
     }
     const hasBackground=flat||round;
     const mode = flat?'flat':round?'round':transparent?'alpha':'conservative';
-    const background:Color = hasBackground?candidate:{r:255,g:255,b:255};
+    let lightInk=0,visibleInk=0;
+    if(!hasBackground)for(let i=0;i<data.length;i+=4)if(data[i+3]>32){visibleInk++;if(Math.min(data[i],data[i+1],data[i+2])>210)lightInk++;}
+    // 透明白色品牌需要深色承载；保留原笔画颜色，不把白字合成到白底。
+    const background:Color = hasBackground?candidate:visibleInk>0&&lightInk/visibleInk>.85?{r:28,g:28,b:30}:{r:255,g:255,b:255};
     let left=width,top=height,right=-1,bottom=-1;
     const foreground:number[] = [];
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){

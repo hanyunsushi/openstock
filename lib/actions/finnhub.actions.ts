@@ -10,14 +10,12 @@ import { getAdapterQuote, searchAdapterStocks, type AdapterQuote } from '@/lib/m
 import { hasAdapterQuotes } from '@/lib/markets';
 import { getBinancePublicQuote } from '@/lib/binance';
 import { identifyInstrument, rankSearchCandidates } from '@/lib/instruments';
+import {getDataSourceRuntime} from '@/lib/data-source-settings.server';
 import { validateQuote, needsQuoteBackup, bestQuote } from '@/lib/quote-quality';
 
 const FINNHUB_BASE_URL = 'https://finnhub.io/api/v1';
 // Key pool: each free key has its own 60 req/min, so N keys = N x the quota. Rotated per request.
-const FINNHUB_KEYS = (process.env.FINNHUB_API_KEYS || '')
-    .split(',')
-    .map((k) => k.trim())
-    .filter(Boolean);
+const getFinnhubKeys=async()=>(await getDataSourceRuntime()).keys.finnhub.split(',').map(k=>k.trim()).filter(Boolean);
 let nextKeyIndex = 0;
 const FETCH_TIMEOUT_MS = 5000;
 // Finnhub stalls bursts of parallel requests from one key (measured: 4 at once -> most hang),
@@ -76,7 +74,7 @@ const inFlight = new Map<string, Promise<unknown>>();
 const responseCache = new Map<string, { value: unknown; freshUntil: number; fetchedAt: number; failed?: boolean; stale?: boolean }>();
 
 async function withSlot<T>(run: () => Promise<T>): Promise<T> {
-    if (activeRequests >= MAX_IN_FLIGHT_PER_KEY * Math.max(1, FINNHUB_KEYS.length)) await new Promise<void>((resolve) => waitingForSlot.push(resolve));
+    if (activeRequests >= MAX_IN_FLIGHT_PER_KEY * Math.max(1, (await getFinnhubKeys()).length)) await new Promise<void>((resolve) => waitingForSlot.push(resolve));
     activeRequests++;
     try {
         return await run();
@@ -89,10 +87,11 @@ async function withSlot<T>(run: () => Promise<T>): Promise<T> {
 // The token travels in a header, so cache keys are the same whichever key served them.
 // On 429 the next key in the pool gets a turn.
 async function fetchWithKeyPool(url: string, ttl: number) {
-    if (FINNHUB_KEYS.length === 0) throw new Error('No Finnhub API key configured (FINNHUB_API_KEYS)');
+    const keys = await getFinnhubKeys();
+    if (keys.length === 0) throw new Error('No Finnhub API key configured (FINNHUB_API_KEYS)');
     let res: Response | null = null;
-    for (let attempt = 0; attempt < FINNHUB_KEYS.length; attempt++) {
-        const key = FINNHUB_KEYS[nextKeyIndex++ % FINNHUB_KEYS.length];
+    for (let attempt = 0; attempt < keys.length; attempt++) {
+        const key = keys[nextKeyIndex++ % keys.length];
         res = await fetch(url, {
             headers: { 'X-Finnhub-Token': key },
             // Without a timeout a stalled Finnhub socket holds the page for Node's 300s default
@@ -122,11 +121,13 @@ function request<T>(url: string, ttl = 0): Promise<T> {
 
 // Bounded fallback: expired entries refresh before being served as explicitly stale.
 async function fetchJSON<T>(url: string, revalidateSeconds = 0): Promise<T> {
+    const revision=(await getDataSourceRuntime()).revision;
+    const cacheKey=`${revision}:${url}`;
     if (!revalidateSeconds) return request<T>(url);
 
     const store = (entry: { value: unknown; freshUntil: number; fetchedAt: number; failed?: boolean; stale?: boolean }) => {
         if (responseCache.size >= MAX_CACHE_ENTRIES) responseCache.delete(responseCache.keys().next().value!);
-        responseCache.set(url, entry);
+        responseCache.set(cacheKey, entry);
     };
     const refresh = () => request<T>(url, revalidateSeconds).then(
         (value) => {
@@ -136,7 +137,7 @@ async function fetchJSON<T>(url: string, revalidateSeconds = 0): Promise<T> {
         (error) => {
             // A stalling endpoint fails fast for a minute instead of costing every visitor the full timeout.
             // A stale value keeps being served, but its next refresh also waits out the cool-down.
-            const existing = responseCache.get(url);
+            const existing = responseCache.get(cacheKey);
             store(existing && !existing.failed
                 ? { value: existing.value, freshUntil: Date.now() + FAILURE_TTL_MS, fetchedAt:existing.fetchedAt, stale:true }
                 : { value: null, freshUntil: Date.now() + FAILURE_TTL_MS, fetchedAt:Date.now(), failed: true });
@@ -144,14 +145,14 @@ async function fetchJSON<T>(url: string, revalidateSeconds = 0): Promise<T> {
         },
     );
 
-    const hit = responseCache.get(url);
+    const hit = responseCache.get(cacheKey);
     const quoteRequest = url.includes('/quote?');
     if (!hit || hit.failed && hit.freshUntil < Date.now()) return refresh();
     if (hit.failed) throw new RecentFailure('Finnhub endpoint cooling down');
     if (hit.freshUntil < Date.now()) {
         try { return await refresh(); } catch { /* fallback retains the original fetch time */ }
     }
-    const current = responseCache.get(url)!;
+    const current = responseCache.get(cacheKey)!;
     const maxAge = quoteRequest ? 600_000 : 2*86400_000;
     if (current.stale && Date.now()-current.fetchedAt > maxAge) throw new RecentFailure('Cached source result expired');
     return (quoteRequest ? {...current.value as object, fetchedAt:Math.floor(current.fetchedAt/1000), stale:current.stale === true} : current.value) as T;
@@ -177,17 +178,19 @@ export async function getQuote(symbol: string, revalidateSeconds = 0) {
     if (!item) return null;
     if (item.market === 'crypto') return getBinancePublicQuote(item.canonical, revalidateSeconds);
     if (item.market !== 'US') return getAdapterQuote(symbol);
+    const policy=await getDataSourceRuntime();
+    if(policy.usQuotes==='adapter')return getAdapterQuote(symbol);
     const listing = item.exchange !== 'US' ? await getAdapterQuote(symbol) : undefined;
     if (listing === null) return null;
-    if (FINNHUB_KEYS.length === 0) return listing || getAdapterQuote(symbol);
+    if ((await getFinnhubKeys()).length === 0) return policy.usQuotes==='finnhub'?null:listing || getAdapterQuote(symbol);
     try {
         const url = `${FINNHUB_BASE_URL}/quote?symbol=${encodeURIComponent(item.code)}`;
         const quote = validateQuote(await fetchJSON<FinnhubQuote>(url, revalidateSeconds), symbol, 'finnhub');
-        if (quote) return needsQuoteBackup(quote) ? bestQuote(quote, listing || await getAdapterQuote(symbol)) : quote;
+        if (quote) return policy.usQuotes!=='finnhub'&&needsQuoteBackup(quote) ? bestQuote(quote, listing || await getAdapterQuote(symbol)) : quote;
     } catch (e) {
         logFailure('quote', symbol, e);
     }
-    return getAdapterQuote(symbol);
+    return policy.usQuotes==='finnhub'?null:getAdapterQuote(symbol);
 }
 
 // Shared, short-lived quotes for anything shown live on screen (pages and /api/quotes)
@@ -215,7 +218,7 @@ export async function getCompanyProfile(symbol: string) {
     }
     // Profiles exist for stocks Finnhub free covers; crypto pairs and non-US listings have none
     if (item.market !== 'US') return null;
-    if (FINNHUB_KEYS.length > 0) {
+    if ((await getFinnhubKeys()).length > 0) {
         try {
             const url = `${FINNHUB_BASE_URL}/stock/profile2?symbol=${encodeURIComponent(item.code)}`;
             // Cache profile for 24 hours
@@ -261,7 +264,7 @@ export async function getWatchlistData(symbols: string[]) {
 export async function getNews(symbols?: string[]): Promise<MarketNewsArticle[]> {
     try {
         const range = getDateRange(5);
-        if (FINNHUB_KEYS.length === 0) {
+        if ((await getFinnhubKeys()).length === 0) {
             throw new Error('FINNHUB API key is not configured');
         }
         const cleanSymbols = (symbols || [])
@@ -352,12 +355,12 @@ export const searchStocks = cache(async (query?: string): Promise<StockWithWatch
             // A public server action: only signed-in users may spend provider quota on searches.
             if (!(await getSession())?.user) return [];
             const [finnhub, adapter] = await Promise.allSettled([
-                FINNHUB_KEYS.length > 0
+                (await getFinnhubKeys()).length > 0
                     ? fetchJSON<FinnhubSearchResponse>(`${FINNHUB_BASE_URL}/search?q=${encodeURIComponent(identifyInstrument(trimmed)?.code || trimmed)}`, 1800)
                     : Promise.resolve({ result: [] }),
                 searchAdapterStocks(trimmed),
             ]);
-            if (adapter.status === 'rejected' && (FINNHUB_KEYS.length === 0 || finnhub.status === 'rejected')) throw new Error('Search sources unavailable');
+            if (adapter.status === 'rejected' && ((await getFinnhubKeys()).length === 0 || finnhub.status === 'rejected')) throw new Error('Search sources unavailable');
             results = [
                 ...(adapter.status === 'fulfilled' ? adapter.value : []),
                 ...(finnhub.status === 'fulfilled' && Array.isArray(finnhub.value.result) ? finnhub.value.result : []),

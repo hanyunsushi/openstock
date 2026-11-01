@@ -10,6 +10,8 @@ import {
     type StockSentimentInsights,
 } from './adanos.helpers';
 
+import {getDataSourceRuntime} from '@/lib/data-source-settings.server';
+
 const DEFAULT_LOOKBACK_DAYS = 7;
 const FETCH_TIMEOUT_MS = 5000;
 
@@ -17,9 +19,7 @@ function getAdanosBaseUrl(): string {
     return (process.env.ADANOS_API_BASE_URL || 'https://api.adanos.org').replace(/\/$/, '');
 }
 
-function getAdanosApiKey(): string {
-    return process.env.ADANOS_API_KEY ?? '';
-}
+async function getAdanosApiKey(){const config=await getDataSourceRuntime();return config.sentiment?config.keys.adanos:'';}
 
 async function fetchCompareSource(
     source: SentimentSourceKey,
@@ -37,7 +37,7 @@ async function fetchCompareSource(
         try {
             response = await fetch(url.toString(), {
                 headers: {
-                    'X-API-Key': getAdanosApiKey(),
+                    'X-API-Key': await getAdanosApiKey(),
                 },
                 signal: abortController.signal,
                 next: { revalidate: 300 },
@@ -69,7 +69,7 @@ export async function getStockSentimentInsights(
     symbol: string,
     days: number = DEFAULT_LOOKBACK_DAYS,
 ): Promise<StockSentimentInsights | null> {
-    if (!getAdanosApiKey() || !symbol?.trim()) {
+    if (!(await getAdanosApiKey()) || !symbol?.trim()) {
         return null;
     }
 

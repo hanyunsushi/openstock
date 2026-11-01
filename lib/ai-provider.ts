@@ -1,3 +1,4 @@
+import {getDataSourceRuntime} from '@/lib/data-source-settings.server';
 /**
  * AI Provider abstraction for OpenStock.
  *
@@ -154,7 +155,8 @@ export async function callAIProvider(
   prompt: string,
   provider?: AIProviderName
 ): Promise<string> {
-  const config = getProviderConfig(provider);
+  const settings=await getDataSourceRuntime();
+  const config = {...getProviderConfig(provider??settings.aiProvider),apiKey:settings.keys[provider??settings.aiProvider]};
 
   if (config.name === "gemini") {
     return callGemini(prompt, config);
@@ -170,16 +172,16 @@ export async function callAIProvider(
 export async function callAIProviderWithFallback(
   prompt: string
 ): Promise<string> {
-  const primaryName =
-    (process.env.AI_PROVIDER as AIProviderName) || "gemini";
-  const fallbackName = getFallbackProviderName(primaryName);
+  const settings = await getDataSourceRuntime();
+  const primaryName = settings.aiProvider;
+  const fallbackName = (["gemini", "minimax", "siray"] as const).find(name => name !== primaryName && settings.keys[name]) ?? getFallbackProviderName(primaryName);
 
   try {
     return await callAIProvider(prompt, primaryName);
   } catch (primaryError) {
     console.error(
       `⚠️ ${primaryName} failed, switching to ${fallbackName} fallback`,
-      primaryError
+      primaryError instanceof Error ? primaryError.name : 'Unavailable'
     );
     return await callAIProvider(prompt, fallbackName);
   }

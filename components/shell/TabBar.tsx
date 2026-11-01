@@ -26,6 +26,7 @@ const PAGE_LABELS: Record<string, string> = {
     '/dashboard': 'Overview',
     '/watchlist': 'Watchlist',
     '/profile': 'Profile',
+    '/admin/data-sources': 'Data sources',
     '/portfolio': 'My assets',
     '/help': 'Help',
     '/api-docs': 'API docs',

@@ -6,6 +6,12 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-01
 ---
 
+## 现金、资产历史与管理员数据源（2026-11-01，待发布）
+
+新增按用户隔离的手动现金、总资产环形占比、两套独立时间范围的实际资产历史，以及受信管理员的数据源与加密凭据管理。具体数据、权限、采样和单实例记录边界归[个人资产](../.llm-wiki/modules/personal-portfolio.md)与[数据源配置](../.llm-wiki/modules/data-source-settings.md)。修复菜单滚动轨道、市场路由颜色、侧栏间距、Visa白标与TradingView全屏/边缘，设计系统同步相关CSS及规范。
+
+当前代码与本地验证不代表生产已更新。待候选、恢复点、实际发布及上线验收后填写最终版本与验证边界。
+
 ## 通用Logo内容适配（2026-11-01，已发布）
 
 按用户确认保留来源，建立circle-v1共享规则和离线可重建输入；内嵌、动态及Console导航统一PNG，移除三张ETF的44/48px缩放特例。37张内嵌中32张原字节保持，含全部既有美股与币种；复杂底保守处理。算法、来源和命令归[前端设计](../.llm-wiki/guides/frontend-design.md)。

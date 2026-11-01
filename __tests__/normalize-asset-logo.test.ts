@@ -18,6 +18,11 @@ async function expectSafe(png:Buffer,background=[255,255,255]){
     expect(outside).toBe(0);
 }
 describe('content-based circular logo normalization',()=>{
+    it('preserves transparent white glyphs on a contrasting dark background',async()=>{
+        const {png,metadata}=await normalizeAssetLogo(svg('<path fill="white" d="M0 20h64v24H0z"/>'));
+        expect(metadata.background).toEqual({r:28,g:28,b:30});await expectSafe(png,[28,28,30]);
+        const {data}=await pixels(png);expect(data.some((v,i)=>i%4===0&&v===255&&data[i+1]===255&&data[i+2]===255)).toBe(true);
+    });
     it('rejects an empty transparent image so the caller can show its fallback',async()=>{
         await expect(normalizeAssetLogo(svg(''))).rejects.toThrow('Empty logo');
     });

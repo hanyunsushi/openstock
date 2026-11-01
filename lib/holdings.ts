@@ -4,7 +4,7 @@ import type {BinanceAccountKind,BinanceAccountStatus,BinanceFuturesPosition} fro
 
 export type ManualHolding = { symbol: string; company: string; shares: number };
 export type HoldingPosition = {
-    id: string; source: 'manual' | 'binance'; symbol: string; company: string; quantity: number;
+    id: string; source: 'manual' | 'binance' | 'cash'; symbol: string; company: string; quantity: number;
     currency: string; price: number | null; value: number | null; valueUsd: number | null;
     changePercent: number | null; quoteTime: number | null; stale: boolean; delayed: boolean;
     changeSource?: 'underlying-stock';
@@ -14,6 +14,7 @@ export type PortfolioSnapshot = {
     holdings: ManualHolding[]; positions: HoldingPosition[]; totalUsd: number;
     binanceConnected: boolean; warnings: string[]; asOf: string; fxDate: string | null;
     binanceAccounts?:BinanceAccountStatus[];futuresPositions?:BinanceFuturesPosition[];
+    cashAssets?:import('@/lib/portfolio-history').CashAsset[];historyRecordingError?:boolean;valuationComplete?:boolean;
 };
 export function normalizeHoldingSymbol(input: string) {
     const item = identifyInstrument(input);

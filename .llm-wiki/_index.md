@@ -12,6 +12,7 @@ updated: 2026-10-30
 
 # 模块
 
+- [管理员数据源配置](modules/data-source-settings.md)
 - [行情与搜索](modules/market-data.md)
 - [认证和数据库](modules/auth-database.md)
 - [个人组合账户与国际化](modules/personal-portfolio.md)

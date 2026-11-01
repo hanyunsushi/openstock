@@ -11,6 +11,7 @@ import { singleQuoteConfig } from '@/lib/constants';
 import DashboardView from '@/components/views/DashboardView';
 import WatchlistView from '@/components/views/WatchlistView';
 import ProfileView, { type ProfileUser } from '@/components/views/ProfileView';
+import DataSourcesView from '@/components/views/DataSourcesView';
 import StockDetailsView from '@/components/views/StockDetailsView';
 import StockHeaderView from '@/components/views/StockHeaderView';
 import WatchlistTable from '@/components/watchlist/WatchlistTable';
@@ -94,6 +95,7 @@ function Page({path,session}:{path:string;session:Session}) {
     }
     if(url.pathname==='/watchlist') return <Data<WatchData> query="/page?page=watchlist">{data=><WatchlistView symbols={data.items.map(item=>item.symbol)} alerts={data.alerts} symbolsContent={<WatchlistTable initialRows={data.rows}/>} newsContent={<NewsList news={data.news} locale={locale}/>}/>}</Data>;
     if(url.pathname==='/profile') return <Data<ProfileData> query="/page?page=profile">{data=><ProfileView user={session.user!} {...data}/>}</Data>;
+    if(url.pathname==='/admin/data-sources')return session.isAdmin?<DataSourcesView/>:<div className="empty-state">{t('Administrator access required.')}</div>;
     if(url.pathname==='/portfolio') return <Data<ProfileData> query="/page?page=portfolio">{data=><PortfolioView connection={data.connection}/>}</Data>;
     if(url.pathname.startsWith('/stocks/')) return <Data<StockData> query={`/page?page=stock&symbol=${encodeURIComponent(decodeURIComponent(url.pathname.slice(8)))}`}>{data=><StockDetailsView symbol={data.symbol} header={<StockHeaderView {...data}/>} sentiment={data.sentiment?<Panel title={t('Sentiment')} sub={t('Reddit, X.com, news and Polymarket')}><StockSentimentCard insight={data.sentiment}/></Panel>:null}/>}</Data>;
     return <p role="alert">{t('Page not found')}</p>;
@@ -101,7 +103,7 @@ function Page({path,session}:{path:string;session:Session}) {
 function App({session,context,path,register}:{session:Session;context:Context;path:string;register:(handler:(key:string)=>void)=>void}) {
     const {locale,t,setLocale}=useLocale();
     const apiPrefix=useApiPrefix();
-    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
+    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/admin/data-sources':'Data sources','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
     useEffect(()=>{
         context.onSession?.({authenticated:session.authenticated,isAdmin:session.isAdmin,username:session.username});
         context.onHeader?.({mounted:true,title,ready:true});

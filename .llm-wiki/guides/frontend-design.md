@@ -78,7 +78,7 @@ sources:
 
 自有行情使用 `MarketPreferencesProvider` 的涨跌变量，默认红涨绿跌，个人设置按账户保存反向习惯；错误/成功/在线状态独立于市场色。TradingView仅传支持的方向色配置，不对跨域固定调色板作统一保证。表格按实际币种显示金额，热力图面积使用USD估值，不将不同币种直接相加。
 
-`Brand` 使用 `public/brand/kreeper-logo.png`，40px contain与8px圆角；`app/icon.svg` 为Console同源圆形标签页标志，ICO由该SVG生成。侧栏、认证、公开页面共用主标志。`CompanyLogo` 和 Console 导航共用64px PNG，容器50%正圆、零padding、object-fit:contain；自选36px、行情28px、详情44px、Pulse32px、侧栏16px、热图32/20px保持。所有内嵌与动态图片通过 `lib/normalize-asset-logo.ts` 的 `circle-v1` 同一规则：用边缘采样确认纯色底，透明圆底另校验圆周与角落；仅用前景像素测量范围，不抠图、不重绘。前景按实际最远像素连同像素半径计算圆形安全区（目标半径28/64px），只等比缩小；已处于29.5px安全范围的64px不透明纯色底PNG原字节保留，不自动放大或强制居中。复杂背景无法可靠分离时保留整个矩形并保守缩小，白色圆底铺满；不能保证所有复杂品牌图有相同视觉重量。背景与前景分别适配，不把方形图案拉到圆边，不按证券代码指定44/48px。
+`Brand` 使用 `public/brand/kreeper-logo.png`，40px contain与8px圆角；`app/icon.svg` 为Console同源圆形标签页标志，ICO由该SVG生成。侧栏、认证、公开页面共用主标志。`CompanyLogo` 和 Console 导航共用64px PNG，容器50%正圆、零padding、object-fit:contain；自选36px、行情28px、详情44px、Pulse32px、侧栏16px、热图32/20px保持。所有内嵌与动态图片通过 `lib/normalize-asset-logo.ts` 的 `circle-v2` 同一规则：用边缘采样确认纯色底，透明圆底另校验圆周与角落；仅用前景像素测量范围，不抠图、不重绘。前景按实际最远像素连同像素半径计算圆形安全区（目标半径28/64px），只等比缩小；已处于29.5px安全范围的64px不透明纯色底PNG原字节保留，不自动放大或强制居中。复杂背景无法可靠分离时保留整个矩形并保守缩小，白色圆底铺满；不能保证所有复杂品牌图有相同视觉重量。背景与前景分别适配，不把方形图案拉到圆边，不按证券代码指定44/48px。
 
 输入在 `docs/licenses/asset-logo-inputs/` 按SHA命名，来源、原图摘要、必要的官网横标图形裁取与解码记录归 `docs/licenses/asset-logos-sources.json`；其他既有资源使用现有64px衍生图作为基准，没有声称重新下载核验原图。三张ETF从原始图形重建，裁取位置只是来源选择，不参与缩放规则。Node >=22.18 下运行 `npm run logos:normalize` 重建；`npm run logos:check` 离线校验全部输入、输出与处理记录，禁止把生成物重新当输入。37张内嵌中32张保留原字节，包括全部现有美股及币种；华安/博时/华泰柏瑞与茅台/宁德时代由内容规则计算。
 
@@ -159,3 +159,11 @@ Console 只接共享正文和独立作用域的应用顶栏操作；不创建第
 - [项目权威文档](../../docs/project-context.md)
 
 多账户本地合成验证见 `work/binance-accounts-review/`：1280/390px无文档横溢，手机299px表框内滚动，表头F2F2F7、正文白色，8项状态及负债/合约计算有独立单测。该证据不代表真实私人账户读取成功。
+
+## 原生图表顶层与宿主滚动锁
+
+功能菜单为Radix非modal菜单，保留键盘、外点关闭。现金等真正模态弹窗仍锁滚动；宿主body[data-scroll-locked]保留16px轨道，移动端继续零留白。市场路由轨道#F0F0F0、跟随面#FAFAFA、中性文字沿设计系统路由切换合同。
+
+TradingView同一dialog元素以showModal进入浏览器top layer，原槽位高度保留，工具栏44px/触摸56px与供应商内容分离。Escape恢复普通布局与焦点。圆角18px及1px边线在普通/全屏保留。
+
+circle-v2保留既有来源与同一内容适配规则；透明底且85%以上可见像素近白时，使用深灰承载保留原白色图案，修复Visa等白标消失，不按股票代码放大或换源。

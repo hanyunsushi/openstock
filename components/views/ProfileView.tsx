@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useLocale } from '@/components/LocaleProvider';
 import { Bell, ShieldCheck, Star } from '@/components/icons';
 import Panel from '@/components/Panel';
@@ -104,6 +105,7 @@ export default function ProfileView({
                 </div>
             </section>
             <Panel title={t('Display preferences')} sub={t('Choose currencies and price colors across OpenStock')}><CurrencySettings/><MarketColorSettings/></Panel>
+            {user.role==='admin'&&<Panel title={t('Administrator settings')} sub={t('Manage shared data providers and API credentials')}><Link data-testid="profile-data-sources" href="/admin/data-sources" className="btn btn-primary"><ShieldCheck/>{t('Data sources')}</Link></Panel>}
             <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,1fr)]">
                 <Panel
                     title={t('Details')}

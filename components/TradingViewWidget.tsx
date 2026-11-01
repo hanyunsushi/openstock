@@ -38,7 +38,7 @@ const TradingViewWidget = ({
     const {scheme}=useMarketPreferences();
     const palette=marketPalette(scheme);
     const [isExpanded, setIsExpanded] = useState(false);
-    const frameRef = useRef<HTMLDivElement>(null);
+    const frameRef = useRef<HTMLDialogElement>(null);
     const expandRef = useRef<HTMLButtonElement>(null);
     const previousRect = useRef<DOMRect | null>(null);
     const animation = useRef<Animation | null>(null);
@@ -47,6 +47,8 @@ const TradingViewWidget = ({
         animation.current?.cancel();
         previousRect.current =
             frameRef.current?.getBoundingClientRect() ?? null;
+        const element=frameRef.current;
+        if(element){element.close();if(next)element.showModal();else element.show();}
         setIsExpanded(next);
     };
     useLayoutEffect(() => {
@@ -126,39 +128,27 @@ const TradingViewWidget = ({
 
     return (
         <div className="tv-widget-slot" style={{ height }}>
-            <AnimatePresence>
-                {isExpanded && (
-                    <motion.div
-                        data-testid="tradingview-backdrop"
-                        className="fixed inset-0 z-50 bg-black/20 backdrop-blur-[3px]"
-                        onClick={() => expand(false)}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: reduce ? 0 : 0.2 }}
-                    />
-                )}
-            </AnimatePresence>
             {/* Height lives on the frame: TradingView's autosize overwrites the container's own height with 100% */}
-            <div
+            <dialog
+                open
                 ref={frameRef}
                 className={cn('tv-frame group', isExpanded && 'is-expanded')}
                 style={isExpanded ? undefined : { height }}
                 aria-busy={status === 'loading'}
-                role={isExpanded ? 'dialog' : undefined}
+                role={isExpanded ? 'dialog' : 'group'}
                 aria-modal={isExpanded || undefined}
                 aria-label={isExpanded ? 'TradingView' : undefined}
+                onCancel={event=>{event.preventDefault();expand(false);}}
             >
                 {allowExpand && (
+                    <div className="tv-toolbar"><span>{t('Chart')}</span>
                     <button
                         data-testid="tradingview-fullscreen"
                         ref={expandRef}
                         type="button"
                         onClick={() => expand(!isExpanded)}
                         className={cn(
-                            'icon-btn absolute top-2 right-2 z-10 bg-card/80',
-                            !isExpanded &&
-                                'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
+                            'icon-btn tv-expand-button'
                         )}
                         aria-label={t(
                             isExpanded ? 'Exit full screen' : 'Full screen'
@@ -172,6 +162,7 @@ const TradingViewWidget = ({
                     >
                         {isExpanded ? <Minimize2 selected /> : <Maximize2 />}
                     </button>
+                    </div>
                 )}
 
                 <div
@@ -213,7 +204,7 @@ const TradingViewWidget = ({
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </div>
+            </dialog>
         </div>
     );
 };
