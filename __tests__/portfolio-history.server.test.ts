@@ -20,6 +20,10 @@ describe('private hourly portfolio records',()=>{
   expect(mocks.updateOne).toHaveBeenCalledWith({userId:'owner',bucket:`event:${snapshot.asOf}`},expect.objectContaining({$setOnInsert:expect.objectContaining({point:expect.objectContaining({complete:false})})}),{upsert:true});
   expect(mocks.updateOne).toHaveBeenCalledWith({userId:'owner',bucket:`event:${point.at}`},{$setOnInsert:{capturedAt:new Date(point.at),point}},{upsert:true});
  });
+ it('deduplicates an event and hourly observation captured at the same instant',async()=>{
+  const point={at:snapshot.asOf,totalUsd:100,positions:[],categories:{cash:100,stocks:0,crypto:0,derivatives:0},complete:true,composition:'same',coverage:'same'};mocks.find.mockReturnValue(query([{point},{point}]));
+  const result=await getPortfolioHistory('owner','day',new Date('2026-11-01T13:00:00Z'));expect(result.points).toHaveLength(1);
+ });
  it('bounds the selected range and reads only the current owner history',async()=>{
   mocks.find.mockReturnValue(query([]));mocks.findOne.mockReturnValue(query({capturedAt:new Date('2026-10-01Z')}));
   const now=new Date('2026-11-01T12:00:00Z');const result=await getPortfolioHistory('owner','week',now);

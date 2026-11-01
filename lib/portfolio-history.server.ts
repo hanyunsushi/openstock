@@ -21,5 +21,5 @@ export async function getPortfolioHistory(userId:string,range:HistoryRange,now=n
         PortfolioHistoryModel.find({userId,capturedAt:{$gte:rangeStart(range,now),$lte:now}}).select('point -_id').sort({capturedAt:-1}).limit(12000).lean(),
         PortfolioHistoryModel.findOne({userId}).select('capturedAt -_id').sort({capturedAt:1}).lean(),
     ]);
-    return {range,points:sampleHistory(rows.reverse().map(r=>r.point)),startedAt:first?.capturedAt?.toISOString()??null,asOf:now.toISOString()};
+    return {range,points:sampleHistory([...new Map(rows.reverse().map(r=>[r.point.at,r.point] as const)).values()]),startedAt:first?.capturedAt?.toISOString()??null,asOf:now.toISOString()};
 }
