@@ -6,11 +6,19 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-01
 ---
 
-## 现金、资产历史与管理员数据源（2026-11-01，待发布）
+## 现金、资产历史与管理员数据源（2026-11-01，已发布）
 
-新增按用户隔离的手动现金、总资产环形占比、两套独立时间范围的实际资产历史，以及受信管理员的数据源与加密凭据管理。具体数据、权限、采样和单实例记录边界归[个人资产](../.llm-wiki/modules/personal-portfolio.md)与[数据源配置](../.llm-wiki/modules/data-source-settings.md)。修复菜单滚动轨道、市场路由颜色、侧栏间距、Visa白标与TradingView全屏/边缘，设计系统同步相关CSS及规范。
+新增按用户隔离的手动现金、资产占比、总额/分类与持仓的独立日周月季年历史，以及受信管理员的来源选择和加密凭据管理；现金流、数量或汇率变化不冒充投资收益，缺价按估值覆盖边界比较，历史从启用后实际记录。代码与权限合同归[个人资产](../.llm-wiki/modules/personal-portfolio.md)和[数据源配置](../.llm-wiki/modules/data-source-settings.md)。修复菜单滚动轨道、市场路由色、侧栏2px间距、Visa白标、TradingView按钮/顶层全屏与边缘，canonical设计系统同步相关样式及规范。
 
-当前代码与本地验证不代表生产已更新。待候选、恢复点、实际发布及上线验收后填写最终版本与验证边界。
+Web/MFE最终干净源码 `ff0a81faa17b103a096656dc5e29ec2d1a49dec6` 已推送main/openstock-kreeper且双CI成功；Host `9777b82aab5572f5ad0d61375c496fe7f1206781` 已推送main/codex分支。Web `openstock-openstock:assets-ff0a81f`，OCI manifest `sha256:8fd405e1e6aa580711bad95c035c139f1cdf6880a3de60e391644ad3cde8e00e`、config `sha256:6b7302da54d8315e79c8b9141e697749539fb6d2b2b38d6c435013283d8daf62`；Console当前 `console-20261101-openstock-assets-b`，previous assets-a。1220项manifest通过，Host与OpenStock之外1151文件原字节保留。12容器healthy，其余11容器/三服务/.env/Mongo正式挂载保持，Adapter未替换。
+
+文档24页/143内部链接通过。320应用/4跳过、32Adapter、49Host、类型/定向lint/108TSX138locator零缺口、37Logo重建门禁、干净Next/MFE/Host构建通过；82公网完整响应/资源及8大字体前1024字节range、全部服务端文件摘要和双OIDC验证通过。360/390px本地无文档横溢，实际Shell子项32px高/2px间隔、弹窗顶栏1264px边界和16px轨道、生产Visa44px加载及1248×688原生顶层全屏/Esc焦点恢复通过。真实双入口只读确认资产模块、股票代币名称与后台记录，A/HK生产报价及400天TTL核对；未写真实现金/持仓/偏好/API密钥。真实管理员声明已过期，权限拒绝正确；续期尝试停在Authentik凭据页，待用户重新登录做正向验收。本地管理员保存、加密、脱敏、权限测试通过。
+
+初次assets-a发布后实际缺价账户暴露总额曲线不可用和标签未适配，最终assets-b按相同估值/账户覆盖展示部分估值曲线并补齐名称；两次原始回执分开保留。最终导出脚本曾按归档mode误筛出空源码，候选构建拒绝后改用Git清单核对424文件重导，未激活空包。首次公网大字体整包读取超时，最终完整小资源/页面/API与大字体range分别验证，不宣称所有公网大字体完整下载。设计系统可复用组件类型/合同/构建与审阅后CSS顺序通过；完整来源审计有既有青舟源码/模板漂移，未用刷新hash掩盖。
+
+恢复点OpenStock `20261101T142155Z`（Mongo dryRun）、Console `20261101T142201Z`。当前加assets-a/logo-system-a/logo-fit-a三完整回滚，Web保留142320Z/135132Z/20261031T195704Z三tag，Adapter三原历史保持；4880manifest、561递归引用及464兼容文件核对，seal/apply精确清4路径与2旧tag，后重验运行/挂载/Mongo。普通代码回滚保留数据，新collections由旧版忽略。
+
+私有异机 `/Users/hinaw/.local/share/oci-recovery/20261101-openstock-assets-final/` 保存424文件源码、完整1220文件Console包、11份恢复材料/2清单与独立Web镜像；manifest/config/10层及文件摘要核对，0700/0600、未另加密、未完整启动恢复演练。无分布式调度、多引擎/物理触摸/OS低动态新增验收。详情归[本批回执](../.llm-wiki/guides/assets-release-20261101.json)。下方为历史快照。
 
 ## 通用Logo内容适配（2026-11-01，已发布）
 

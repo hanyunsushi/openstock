@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-01",
+  "sourceCommit": "ff0a81faa17b103a096656dc5e29ec2d1a49dec6",
+  "hostCommit": "9777b82aab5572f5ad0d61375c496fe7f1206781",
+  "console": "console-20261101-openstock-assets-b",
+  "previousConsole": "console-20261101-openstock-assets-a",
+  "webImage": "openstock-openstock:assets-ff0a81f",
+  "oci": {
+    "manifest": "sha256:8fd405e1e6aa580711bad95c035c139f1cdf6880a3de60e391644ad3cde8e00e",
+    "config": "sha256:6b7302da54d8315e79c8b9141e697749539fb6d2b2b38d6c435013283d8daf62",
+    "layersVerified": 10,
+    "revision": "ff0a81faa17b103a096656dc5e29ec2d1a49dec6",
+    "standaloneArchive": true,
+    "sha256": "95698d7c72d5e4c30a49cc843f0f0818e96fefb3676ef16ff012cccd84f93c64"
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:8fd405e1e6aa580711bad95c035c139f1cdf6880a3de60e391644ad3cde8e00e",
+    "revision": "ff0a81faa17b103a096656dc5e29ec2d1a49dec6",
+    "console": "console-20261101-openstock-assets-b",
+    "adapterUnchanged": true
+  },
+  "consoleFiles": 1220,
+  "retainedOtherAppsFiles": 1151,
+  "firstActivation": {
+    "sourceCommit": "c3172c14fe400e992ae34660e84e77a610aecaf0",
+    "console": "console-20261101-openstock-assets-a",
+    "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-assets-20261101"
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261101T142155Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261101T142201Z",
+      "validation": "no database in this project"
+    }
+  },
+  "privateCopy": "/Users/hinaw/.local/share/oci-recovery/20261101-openstock-assets-final",
+  "privateProof": {
+    "sourceFiles": 424,
+    "consoleFiles": 1220,
+    "imageLayers": 10,
+    "restoreArtifacts": 11,
+    "manifestChecks": 2,
+    "encryptedSeparately": false,
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "kept": [
+      "console-20261101-openstock-assets-b",
+      "console-20261101-openstock-assets-a",
+      "console-20261101-openstock-logo-system-a",
+      "console-20261101-openstock-logo-fit-a"
+    ],
+    "manifestFilesVerified": 4880,
+    "recursiveReferences": 561,
+    "aliasFilesVerified": 464,
+    "pathsRemoved": 4,
+    "imageTagsRemoved": 2,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261101T142320Z",
+      "openstock-openstock:rollback-20261101T135132Z",
+      "openstock-openstock:rollback-20261031T195704Z"
+    ],
+    "adapterRollbackUnchanged": true
+  },
+  "validation": {
+    "applicationPassed": 320,
+    "applicationSkipped": 4,
+    "adapterPassed": 32,
+    "hostPassed": 49,
+    "typescript": true,
+    "scopedLint": true,
+    "frontendFiles": 108,
+    "locators": 138,
+    "locatorGaps": 0,
+    "embeddedLogos": 37,
+    "logosBytePreserved": 32,
+    "publicFullChecks": 82,
+    "publicLargeFontFirst1024ByteChecks": 8,
+    "fullLargeFontsInServerManifest": true,
+    "bothOidcEntryChecks": true,
+    "bothOpenStockCiBranchesPassed": true,
+    "hostCi": "No configured workflow run; local tests, typecheck and clean build passed.",
+    "docsCheck": "24 pages / 143 internal links passed"
+  },
+  "browser": {
+    "syntheticCashCreateAndInclusion": true,
+    "independentTimeRanges": true,
+    "percentageModeAndTable": true,
+    "partialValuationChart": true,
+    "nativeAndConsoleActualAuthenticatedReadOnly": true,
+    "responsiveDocumentWidths": [
+      360,
+      390
+    ],
+    "sidebarRowHeight": 32,
+    "sidebarGap": 2,
+    "hostModalHeaderRight": 1264,
+    "viewportWidth": 1280,
+    "hostModalBodyPadding": 16,
+    "nativeTopLayerFullscreen": [
+      1248,
+      688
+    ],
+    "fullscreenEscapeFocusRestored": true,
+    "visaLogoLoaded44px": true,
+    "actualAdminPositive": "Not completed: only administrator claim expired; SSO renewal reached credentials page. Backend rejection confirmed, local admin save/encryption/redaction tested.",
+    "productionFinancialWrites": false,
+    "productionProviderKeyWrites": false
+  },
+  "limits": [
+    "Hourly observations begin after feature activation; no prior account history is reconstructed.",
+    "Value changes include deposits, holding edits and FX, and are not investment returns.",
+    "Partial valuations compare only matching valued asset/account coverage; missing values are not zero.",
+    "Single Node runtime recorder; no distributed scheduler lease.",
+    "No new physical touch, OS reduced-motion or cross-engine acceptance.",
+    "Two public full large-font reads timed out; all server artifact digests and public first-1024-byte ranges verified.",
+    "Full design source audit reports existing QingZhou source/template drift; reusable skill contract/type/build and reviewed CSS order check passed."
+  ]
+}

@@ -27,6 +27,8 @@ updated: 2026-10-30
 
 # 开发指南
 
+- [现金、历史、数据源与界面修复验收](guides/assets-release-20261101.json)
+
 - [QDII-ETF搜索与备用验收](guides/qdii-release-20261030.json)
 
 - [独立站自选股紧凑菜单验收](guides/native-menu-release-20261030.json)
