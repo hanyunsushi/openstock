@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Sidebar from '@/components/shell/Sidebar';
-import TabBar from '@/components/shell/TabBar';
+import WorkspaceHeader from '@/components/shell/WorkspaceHeader';
 import SearchCommand from '@/components/SearchCommand';
 import { useLocale } from '@/components/LocaleProvider';
 import { cn } from '@/lib/utils';
@@ -129,7 +129,7 @@ export default function AppShell({
             </AnimatePresence>
             <div className="shell-container" inert={navOpen || undefined}>
                 <div className="app">
-                    <TabBar
+                    <WorkspaceHeader
                         user={user}
                         onMenu={() => setNavOpen(true)}
                         menuOpen={navOpen}

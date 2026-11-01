@@ -6,6 +6,10 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-02
 ---
 
+## 导航去重与资产子页图形（2026-11-02，待发布）
+
+按用户批注移除独立站已打开页面标签栏和资产三页重复路由切换，仅由侧边栏导航；顶栏保留上下文、搜索与账户操作。资产三子页补齐SF语义默认/Fill，独立站和Console同步。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)和[个人组合](../.llm-wiki/modules/personal-portfolio.md)。本地320应用/4跳过、32Adapter、49Host、类型/定向lint/112TSX138locator零缺口通过；本批尚未切换生产，活动版本见下方。
+
 ## 资产页面分区与规范图表（2026-11-02，已发布）
 
 按用户更正拆分三个真实路由：资产数据保留总额、占比、总额/分类历史和现金；股票行情包含涨跌面板、持仓价值变化、自定义股票及币安余额；个人设置迁入资产子菜单，右上角仅保留身份和退出。独立站旧profile跳转新地址，Console保留兼容；我的资产紧随总览，SF GridCircle配对替换总览图形。业务归[个人组合](../.llm-wiki/modules/personal-portfolio.md)，ECharts、Roboto、AntV配色、复选框与提示间距归[前端设计](../.llm-wiki/guides/frontend-design.md)。

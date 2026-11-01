@@ -5,7 +5,7 @@ sources:
   - app/globals.css
   - app/fonts.css
   - components/shell/AppShell.tsx
-  - components/shell/TabBar.tsx
+  - components/shell/WorkspaceHeader.tsx
   - components/shell/SidebarMotion.tsx
   - components/motion/PageTransition.tsx
   - components/motion/FollowingSurface.tsx
@@ -52,13 +52,13 @@ sources:
 
 ## 导航、表单与反馈
 
-独立站 `AppShell` 保留 264/72px 桌面侧栏、64px 顶栏以及会话标签；1024px 以下使用独立抽屉，菜单支持 Escape、焦点约束与回到触发器，导航关闭抽屉并复位正文滚动。`openstock-tabs` 存储键与固定总览/自选入口保留；股票、设置、资产标签可关闭。
+独立站 `AppShell` 保留264/72px桌面侧栏、64px顶栏；1024px以下使用独立抽屉，菜单支持Escape、焦点约束与回到触发器，导航关闭抽屉并复位正文滚动。页面导航统一由侧边栏提供，不渲染或维护已打开页面标签。
 
 侧栏壳层使用白色 `--side`，独立于FAFAFA内容卡片；右边界为1px oklch92%。局部sidebar变量限定前景：常态/归类/footer为oklch55.6%，选中文字为oklch21%/600，功能SVG在悬浮、键盘聚焦或选中时为交互蓝；hover和selected移动面均为F0F0F0，整行文字不染蓝。品牌区与主顶栏共用 `--topbar-surface` 玻璃渐变、22px模糊/1.5饱和度和rgba黑12%底线；品牌标题在侧栏单独使用16/20、500，公开页字号不受影响。收起时40px品牌、16px菜单图形、18pxfooter槽共用扣除边界后的x=35.5px中线，菜单移动面宽40px。
 
 侧栏配色复核证据在 `work/design-review/sidebar-colors-20261029/`：1167px桌面实测白底、正文/辅助/图标状态色、中性共享面和品牌/顶栏同材质；264/72px展开与收起、35.5px中线通过。390px手机300px抽屉使用同一白底/品牌合同，选股后关闭，无文档横向溢出。合成fixture不代表生产或真实行情验收。
 
-`WorkspaceActions` 将资源、语言、身份与退出统一放到顶栏，侧栏 footer 只留折叠按钮。独立站由 TabBar 承载；Console 挂入宿主 topbarTarget，不创建额外壳层。Radix 下拉支持键盘、Escape/外部关闭和焦点回归，浮层使用 ApplicationRuntime.portal；退出请求防重入，独立站失败保留重试反馈。账户展示字段不参与授权。
+`WorkspaceActions` 将资源、语言、身份与退出统一放到顶栏，侧栏 footer 只留折叠按钮。独立站由 WorkspaceHeader 承载；Console 挂入宿主 topbarTarget，不创建额外壳层。Radix 下拉支持键盘、Escape/外部关闭和焦点回归，浮层使用 ApplicationRuntime.portal；退出请求防重入，独立站失败保留重试反馈。账户展示字段不参与授权。
 
 `.btn` / `.icon-btn` 为 32px 桌面、44px coarse pointer 命中；普通按钮白面中性1px边界，悬浮使用灰色高亮、固定边界；强调按钮蓝面白字，悬浮以84%品牌蓝混合16%白色提亮，外圈从1px过渡到2px。底色与外圈均300ms ease进出，移开恢复，无整体位移/缩放，普通鼠标焦点不锁住悬浮态。填写框白面18px角、焦点蓝色内边线；国家选择使用 Radix/cmdk 原有弹层，投资偏好是原生互斥 radio，保留方向键、name/value 和表单验证。
 
@@ -90,7 +90,7 @@ sources:
 
 ## 导航层级、单选与通知
 
-`workspaceNavigation` 发布总览、自选股（股票children）、我的资产；资源页仍在顶栏，sidebar:false不进入业务侧栏。独立站 `WatchlistBranch` 从其他页点击文字时进入自选列表并展开，已在自选页时整行点击切换子项；独立箭头始终只切换子项；侧栏折叠时箭头先展开壳层。子项沿原弹簧/错峰和inert关闭边界，显示16px圆形公司Logo与单行公司名，旧记录仅存代码时用已识别公司名；长名称省略，完整名称保留在链接title。总览使用真实SF GridCircle/GridCircleFill，表示聚合总览；行情走势图标保留原ChartLine配对。
+`workspaceNavigation` 发布总览、我的资产（三子页）、自选股（股票children）；资源页仍在顶栏，sidebar:false不进入业务侧栏。独立站 `WatchlistBranch` 从其他页点击文字时进入自选列表并展开，已在自选页时整行点击切换子项；独立箭头始终只切换子项；侧栏折叠时箭头先展开壳层。子项沿原弹簧/错峰和inert关闭边界，显示16px圆形公司Logo与单行公司名，旧记录仅存代码时用已识别公司名；长名称省略，完整名称保留在链接title。总览使用真实SF GridCircle/GridCircleFill，表示聚合总览；行情走势图标保留原ChartLine配对。
 
 `MarketColorSettings` 使用16px原生语义radio、6px白色内点、200ms内圆反馈和100ms按压，外层透明，方向色只在涨跌箭头表达；coarse命中44px，键盘focus-visible独立。顶栏语言下拉16px外角/12px内距、40px行/8px内角，选中与highlight均使用中性面；RadioItem不增加额外勾选槽。Radix菜单移除会覆盖component层的p-1/rounded-md/shadow-md工具类。
 
@@ -106,7 +106,7 @@ sources:
 
 footer桌面高64px、顶部1px分界，19px/16px/12px内距；使用完整宽度32px高的折叠按钮，18×20px图标槽与16px真实SF ChevronLeftCircle/Fill，图形旋转300ms。折叠横向内距8px并仅显示图形；触摸footer高76px、按钮44px。移动抽屉显示“关闭菜单”，执行关闭与焦点回归。来源及修改声明在 `docs/licenses/sidebar-motion-notice.txt` 和 `QINGZHOU-LICENSE.txt`，不改变上游项目整体许可证。
 
-`FollowingSurface` 为市场、语言和会话标签提供单一指示面，按实际 option 几何、字体、ResizeObserver 与滚动重新测量。市场/语言跟随鼠标和键盘焦点，离开回归当前选择；标签仅跟随实际路由。位置/宽度 240ms，首次测量不从零宽度播放。移动抽屉退出保留 240ms 可见过渡，关闭时 inert 防止隐藏链接获得焦点；手机使用完整展开的标签，不继承桌面折叠文字状态。
+`FollowingSurface` 为市场、语言等选项提供单一指示面，按实际 option 几何、字体、ResizeObserver 与滚动重新测量。市场/语言跟随鼠标和键盘焦点，离开回归当前选择。位置/宽度 240ms，首次测量不从零宽度播放。移动抽屉退出保留 240ms 可见过渡，关闭时 inert 防止隐藏链接获得焦点；手机使用完整展开的标签，不继承桌面折叠文字状态。
 
 `PageTransition` 按当前路由准备内容，嵌套首次揭示交给外层，市场切换只重建市场正文并保留选择条。准备态首帧隐藏/inert，等待显式 `data-page-preparing` 请求标记连续两个渲染帧安静，再等字体（上限1800ms）/非lazy图片（最多8个、上限1600ms），复查请求。点阵加载器移除两帧后，189ms 遮罩淡出，内容块1008ms裁切揭示（50+i×38ms），标题/说明1008ms上移（176+i×16ms）；结束取消动画并发出 `openstock-page-ready`。服务器 Suspense fallback、嵌入 Data 和资产首次请求提供准备标记；背景刷新不重播整页。加载器按内容与可见滚动区域交集定位。清理取消帧、计时器和旧动画；资产请求与嵌入 Data 在离开时 abort，不允许旧响应覆盖新页。
 
@@ -170,7 +170,7 @@ circle-v2保留既有来源与同一内容适配规则；透明底且85%以上�
 
 ## 资产分区与规范图表
 
-资产/股票/个人设置路由和模块归属由[个人组合](../modules/personal-portfolio.md)维护。页内三个链接使用路由切换16/12/4几何、F0F0F0轨道/FAFAFA跟随面；独立站与Console侧栏将“我的资产”放在总览下，三子项沿普通32px行和2px间距。
+资产/股票/个人设置路由和模块归属由[个人组合](../modules/personal-portfolio.md)维护。独立站与Console只由侧边栏提供页面导航；独立站不渲染“已打开页面”会话标签栏，资产三页不重复渲染页内路由切换，顶栏、搜索与账户动作保留。壳层为64px顶栏与剩余可滚动正文两行布局。“我的资产”在总览下，三子项沿普通32px行和2px间距，16px SF Regular图形分别为GaugeWithNeedle（资产数据）、ChartLineUptrendXyaxisCircle（股票行情）、Gearshape（个人设置），真实选中切对应Fill，hover只变色。
 
 `components/charts/engine.ts` 按需注册ECharts5.6.0 Line/Pie、Grid/Legend/Tooltip/Aria、Canvas；`EChart` 在可见且Roboto就绪后初始化，原生入场/更新过渡，复用实例/series id，ResizeObserver跟随布局，系统低动态关闭绘制动画，卸载释放实例和监听。字体/绘制失败保留明确提示和完整文本数据。引擎采用Apache-2.0，原LICENSE/NOTICE在docs/licenses保留。
 

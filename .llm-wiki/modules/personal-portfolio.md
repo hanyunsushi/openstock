@@ -37,7 +37,7 @@ sources:
 
 `lib/portfolio-navigation.ts` 统一三个独立路由：`/portfolio` 资产数据（总额、占比、总资产/分类历史、现金）；`/portfolio/stocks` 股票行情（涨跌面板、持仓价值历史、自定义持仓、币安账户余额与合约明细）；`/portfolio/settings` 个人设置（身份、显示货币/涨跌配色、个人资料、币安凭据及受信管理员数据源入口）。币安余额与绑定凭据属于不同模块，凭据继续由个人设置管理。
 
-独立站路由先核验真实session；旧 `/profile` 重定向到个人设置新地址。Console在同一应用路径解析相同页面，旧profile地址保留兼容显示。`PortfolioView` 页内路由切换使用真实链接；`PortfolioBranch` 和 `workspaceNavigation` 发布同一子菜单，顺序为总览、我的资产、自选股。账户菜单移除个人设置入口，原头像、身份和退出保留。独立站已打开页签迁移旧profile路径并识别三个新标题。
+独立站路由先核验真实session；旧 `/profile` 重定向到个人设置新地址。Console在同一应用路径解析相同页面，旧profile地址保留兼容显示。`PortfolioView` 不渲染重复的页内导航，三个页面只通过侧边栏真实链接切换；`PortfolioBranch` 和 `workspaceNavigation` 发布同一子菜单，顺序为总览、我的资产、自选股。账户菜单移除个人设置入口，原头像、身份和退出保留。独立站不保留“已打开页面”标签栏；上下文标题仍识别三个页面。
 
 发布验证见[三页面回执](../guides/portfolio-pages-release-20261102.json)。
 
