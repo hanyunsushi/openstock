@@ -12,7 +12,7 @@ export async function recordPortfolioSnapshot(userId:string,snapshot:PortfolioSn
     }
     // A partial provider response never replaces a complete observation in the same hour.
     if(point.complete)await PortfolioHistoryModel.updateOne({userId,bucket},{$set:{capturedAt:new Date(snapshot.asOf),point}},{upsert:true});
-    else await PortfolioHistoryModel.updateOne({userId,bucket},{$setOnInsert:{capturedAt:new Date(snapshot.asOf),point}},{upsert:true});
+    else {await PortfolioHistoryModel.updateOne({userId,bucket,'point.complete':{$ne:true}},{$set:{capturedAt:new Date(snapshot.asOf),point}});await PortfolioHistoryModel.updateOne({userId,bucket},{$setOnInsert:{capturedAt:new Date(snapshot.asOf),point}},{upsert:true});}
 }
 export async function getPortfolioHistory(userId:string,range:HistoryRange,now=new Date()):Promise<PortfolioHistory>{
     await connectToDatabase();

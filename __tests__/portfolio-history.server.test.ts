@@ -12,7 +12,7 @@ describe('private hourly portfolio records',()=>{
   await recordPortfolioSnapshot('owner',snapshot);
   expect(mocks.updateOne).toHaveBeenLastCalledWith({userId:'owner',bucket:'2026-11-01T12'},expect.objectContaining({$set:expect.objectContaining({point:expect.objectContaining({totalUsd:100,complete:true})})}),{upsert:true});
   await recordPortfolioSnapshot('owner',{...snapshot,totalUsd:0,valuationComplete:false});
-  expect(mocks.updateOne.mock.lastCall?.[1]).toHaveProperty('$setOnInsert');expect(mocks.updateOne.mock.lastCall?.[1]).not.toHaveProperty('$set');
+  expect(mocks.updateOne).toHaveBeenCalledWith({userId:'owner',bucket:'2026-11-01T12','point.complete':{$ne:true}},expect.objectContaining({$set:expect.objectContaining({point:expect.objectContaining({complete:false})})}));expect(mocks.updateOne.mock.lastCall?.[1]).toHaveProperty('$setOnInsert');expect(mocks.updateOne.mock.lastCall?.[1]).not.toHaveProperty('$set');
  });
  it('retains the previous observation when composition changes in the same hour',async()=>{
   const point={at:'2026-11-01T12:00:00.000Z',composition:'old',totalUsd:50};mocks.findOne.mockReturnValue(query({point}));

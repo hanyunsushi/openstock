@@ -2,6 +2,8 @@ export type Locale = 'en' | 'zh-CN';
 export const LOCALE_COOKIE = 'openstock-locale';
 
 const ZH: Record<string, string> = {
+    "Hourly observations; recorded while the page is closed too. Comparisons use the first and last available observations. Gaps and adjustments break the line. No earlier account history is assumed.": "每小时观测，关闭页面后仍会记录；比较区间内首末可用记录，缺失或调整处断开曲线，不假定此前账户历史。",
+    "Partial observations show priced assets only. Changes in the priced assets or account coverage break comparisons; missing assets are not assumed to be zero.": "部分估值记录仅展示已取得价格的资产；估值范围或账户读取范围变化时中断比较，未知资产不会按零处理。",
     "Save": "保存", "Edit": "编辑",
     "Cash, custom stocks and Binance accounts": "现金、自定义持仓与币安账户",
     "Cash assets": "现金资产",

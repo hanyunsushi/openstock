@@ -25,6 +25,10 @@ describe('cash and history contracts',()=>{
     it('never divides by zero or reports a negative starting balance as an investment return',()=>{
         expect(valueChange(100,110)).toEqual({amount:10,percent:10});expect(valueChange(0,10)).toEqual({amount:10,percent:null});expect(valueChange(-10,5).percent).toBeNull();expect(valueChange(null,5)).toEqual({amount:null,percent:null});
     });
+    it('allows comparable priced portions while breaking changes in coverage',()=>{
+        const points=Array.from({length:4},(_,i)=>({at:new Date(i*3600000).toISOString(),totalUsd:100+i,complete:false,composition:'same',coverage:i<2?'priced-A':'priced-B'} as HistoryPoint));
+        const sampled=sampleHistory(points);expect(sampled[1].breakBefore).toBe(false);expect(sampled[2].breakBefore).toBe(true);expect(sampled[3].breakBefore).toBe(false);
+    });
     it('preserves outage and adjustment boundaries after downsampling',()=>{
         const points=Array.from({length:1000},(_,i)=>({at:new Date(i*3600000).toISOString(),totalUsd:1000+i,complete:i!==500,composition:i<700?'before':'after'} as HistoryPoint));
         const result=sampleHistory(points);
