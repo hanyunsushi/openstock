@@ -9,6 +9,7 @@ export async function recordPortfolioSnapshot(userId:string,snapshot:PortfolioSn
     const previous=await PortfolioHistoryModel.findOne({userId,bucket}).select('point -_id').lean();
     if(previous?.point.composition!==undefined&&previous.point.composition!==point.composition){
         await PortfolioHistoryModel.updateOne({userId,bucket:`event:${previous.point.at}`},{$setOnInsert:{capturedAt:new Date(previous.point.at),point:previous.point}},{upsert:true});
+        await PortfolioHistoryModel.updateOne({userId,bucket:`event:${point.at}`},{$setOnInsert:{capturedAt:new Date(point.at),point}},{upsert:true});
     }
     // A partial provider response never replaces a complete observation in the same hour.
     if(point.complete)await PortfolioHistoryModel.updateOne({userId,bucket},{$set:{capturedAt:new Date(snapshot.asOf),point}},{upsert:true});

@@ -16,7 +16,8 @@ describe('private hourly portfolio records',()=>{
  });
  it('retains the previous observation when composition changes in the same hour',async()=>{
   const point={at:'2026-11-01T12:00:00.000Z',composition:'old',totalUsd:50};mocks.findOne.mockReturnValue(query({point}));
-  await recordPortfolioSnapshot('owner',snapshot);
+  await recordPortfolioSnapshot('owner',{...snapshot,valuationComplete:false});
+  expect(mocks.updateOne).toHaveBeenCalledWith({userId:'owner',bucket:`event:${snapshot.asOf}`},expect.objectContaining({$setOnInsert:expect.objectContaining({point:expect.objectContaining({complete:false})})}),{upsert:true});
   expect(mocks.updateOne).toHaveBeenCalledWith({userId:'owner',bucket:`event:${point.at}`},{$setOnInsert:{capturedAt:new Date(point.at),point}},{upsert:true});
  });
  it('bounds the selected range and reads only the current owner history',async()=>{
