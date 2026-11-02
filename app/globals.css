@@ -1840,7 +1840,8 @@
     .page-loader {
         position: absolute;
         left: 50%;
-        top: min(38dvh, 300px);
+        top: 50%;
+        visibility: hidden;
         transform: translate(-50%, -50%);
         display: grid;
         place-items: center;
@@ -2144,9 +2145,9 @@
     /* 展示信息模块 / 数字展示：统一计价的资产占比和涨跌矩形树图。 */
     .portfolio-dashboard { display:flex; flex-direction:column; gap:20px; min-width:0; }
     .portfolio-summary { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; padding:24px; border-radius:18px; background:var(--surface-group); }
-    .portfolio-total { display:flex; flex-direction:column; gap:6px; }
-    .portfolio-total > strong { font-size:32px; line-height:1.25; font-weight:650; }
-    .portfolio-summary-meta { display:flex; align-items:center; flex-wrap:wrap; gap:24px; }
+    .portfolio-total { display:flex; flex:0 1 360px; min-width:0; flex-direction:column; gap:12px; }
+    .portfolio-total-caption { font-size:11px; line-height:1.65; color:var(--faint); }
+    .portfolio-summary-meta { display:flex; flex:1 1 280px; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:24px; }
     .portfolio-summary-meta > span { display:flex; flex-direction:column; gap:3px; color:var(--faint); font-size:12px; }
     .portfolio-summary-meta strong { color:var(--text); font-size:22px; font-weight:600; }
     .holdings-heatmap-module { display:flex; flex-direction:column; gap:16px; padding:16px; min-width:0; }
@@ -2189,8 +2190,8 @@
     .holding-picker-command .holding-picker-item { min-height:48px; cursor:pointer; padding:8px 12px; }
     @media(max-width:768px) {
         .portfolio-summary { padding:20px; gap:16px; }
-        .portfolio-total > strong { font-size:28px; }
-        .portfolio-summary-meta { gap:20px; }
+        .portfolio-total { flex-basis:360px; }
+        .portfolio-summary-meta { gap:20px; justify-content:space-between; }
         .holdings-heatmap-module { padding:12px; }
         .holdings-heatmap { height:320px; }
         .heatmap-unknown { margin-left:4px; }

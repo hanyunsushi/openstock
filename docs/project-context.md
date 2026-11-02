@@ -6,6 +6,16 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-02
 ---
 
+## 金毛黑卡接入与点阵定位（2026-11-02，本地完成，未发布）
+
+资产数据摘要接入用户确认的 Kreeper & Co 墨黑钛金毛卡面，桌面宽360px、手机等比缩小，绑定原总资产、当前会话姓名与显示货币设置。点阵改按稳定正文滚动视口定位，首帧完成布局，不再随异步内容高度向下移动。实现/材质及许可归[前端设计](../.llm-wiki/guides/frontend-design.md)，资产数据绑定归[个人组合](../.llm-wiki/modules/personal-portfolio.md)。
+
+323应用测试通过、4跳过；类型、定向lint、113TSX/140locator零缺口、Next 49路由及MFE构建通过。系统Python3.14缺FastAPI，使用 uv 临时 Python3.11 + fastapi0.117.1 完成32项Adapter测试，未修改适配器。合成独立站与编译MFE均核对桌面及390/360px无文档横溢，卡面姓名/美元与人民币换算一致；独立站162帧、编译MFE180帧慢响应点阵中心恒定392px，360px独立站133帧中心432px，均匹配可见正文。MFE宿主样式哨兵与html市场属性保持，刷新后保留单一卡片与余额且不出现整页点阵，卸载后卡片/portal/loader均为零。文档导出与检查25页/154内部链接通过。截图及逐帧证据在本机忽略目录 `work/golden-portfolio-20261102/`；不代表真实资产或生产验收。当前改动未提交、未部署，线上仍以下方发布回执为准。
+
+设计系统同步已完成：canonical `kreeper-first-design-system` 收录独立原生工厂、Vue/React适配器、金毛/雕刻/纹理、许可及黑卡专页；点阵收录稳定视口定位工具、React hook和内容变高示范。入口与接入边界归[前端设计](../.llm-wiki/guides/frontend-design.md)。本地5191预览已更新，未迁移其他消费应用或发布生产。隔离类型、82项测试、未改动的公共CSS保序基线及构建通过；360/390px卡面完整且无文档横溢。Vue212帧、React217帧内容高度变化采样中心误差为0。全量青舟来源审计仍存在既有源码/模板及两份规范hash漂移，未用刷新摘要掩盖。registry官方与本地安装审计均零失败，共享链接状态正常；Hermes宿主未安装。
+
+黑卡余额可读性已同步项目与canonical：常规字号从3cqw提高至4.2cqw，360px卡面实测10.8→15.12px，字重450→550并提亮；右侧余额区扩至24%、右距6.5%。共享Vue/React桌面及360px合成金额、亿级与负值完整显示无横溢；项目与共享类型、定向lint通过。此为本地样式更新，未发布。
+
 ## 导航去重与资产子页图形（2026-11-02，已发布）
 
 移除独立站已打开页面标签栏和资产三页重复路由切换，仅由侧边栏导航；64px顶栏保留上下文、搜索与账户操作，正文占剩余高度。资产数据/股票行情/个人设置分别补GaugeWithNeedle/ChartLineUptrendXyaxisCircle/Gearshape真实SF Regular默认/Fill，独立站与Console同一16px槽，选中才Fill。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)，模块仍归个人组合。

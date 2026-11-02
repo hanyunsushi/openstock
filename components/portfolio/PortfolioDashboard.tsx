@@ -10,7 +10,6 @@ import AssetAnalytics from './AssetAnalytics';
 import DataTableFrame from '@/components/DataTableFrame';
 import RefreshButton from '@/components/RefreshButton';
 import LoadingIndicator from '@/components/LoadingIndicator';
-import AnimatedNumber from '@/components/motion/AnimatedNumber';
 import ChangePill from '@/components/ChangePill';
 import Notice from '@/components/Notice';
 import {assetIdentity} from '@/lib/asset-identity';
@@ -22,8 +21,9 @@ import {BinanceAccountCoverage,BinanceBalancesTable,BinanceFuturesTable} from '.
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import Money,{useMoney} from '@/components/Money';
 import type {PortfolioPage} from '@/lib/portfolio-navigation';
+import PortfolioAssetCard from './PortfolioAssetCard';
 
-export default function PortfolioDashboard({page='assets'}:{page?:PortfolioPage}){
+export default function PortfolioDashboard({page='assets',name=''}:{page?:PortfolioPage;name?:string}){
     const api=useApiPrefix();const {locale,t}=useLocale();const numberLocale=locale==='zh-CN'?'zh-CN':'en-US';
     const [data,setData]=useState<PortfolioSnapshot|null>(null);const [loading,setLoading]=useState(true);const [error,setError]=useState('');
     const [editor,setEditor]=useState<{holding:ManualHolding|null}|null>(null);const [remove,setRemove]=useState<ManualHolding|null>(null);const [deleting,setDeleting]=useState(false);
@@ -39,7 +39,7 @@ export default function PortfolioDashboard({page='assets'}:{page?:PortfolioPage}
     const {format:money,displayCurrency,fxDate}=useMoney();
     const positions=data?.positions??[];const manual=positions.filter(p=>p.source==='manual');const crypto=positions.filter(p=>p.source==='binance');const unpriced=positions.filter(p=>p.valueUsd==null);
     return <div className="portfolio-dashboard" aria-busy={loading} data-page-preparing={loading&&!data?'true':undefined}>
-        {page==='assets'&&<div className="portfolio-summary"><div className="portfolio-total"><span className="kicker text-faint">{t('Total assets')}</span><strong className="num">{data?<><AnimatedNumber value={data.totalUsd} format={value=>money(value)}/></>:'—'}</strong><span className="text-xs text-faint">{t('Cash, custom stocks and Binance accounts')} · {data?new Date(data.asOf).toLocaleTimeString(numberLocale):t('Loading')}</span></div><div className="portfolio-summary-meta"><span><strong className="num">{manual.length}</strong>{t('Custom stocks')}</span><span><strong className="num">{new Set(crypto.filter(p=>assetIdentity(p.symbol,p.company,'crypto').kind==='crypto').map(p=>p.symbol)).size}</strong>{t('Crypto assets')}</span>{crypto.some(p=>assetIdentity(p.symbol,p.company,'crypto').kind==='stock')&&<span><strong className="num">{new Set(crypto.filter(p=>assetIdentity(p.symbol,p.company,'crypto').kind==='stock').map(p=>p.symbol)).size}</strong>{t('Binance stocks')}</span>}{unpriced.length>0&&<span><strong className="num">{unpriced.length}</strong>{t('Not priced')}</span>}<RefreshButton testId="portfolio-refresh" label="Refresh holdings" loading={loading} onRefresh={()=>void refresh()}/></div></div>}
+        {page==='assets'&&<div className="portfolio-summary"><div className="portfolio-total"><PortfolioAssetCard name={name} value={data?.totalUsd??null} format={money}/><span className="portfolio-total-caption">{t('Cash, custom stocks and Binance accounts')} · {data?new Date(data.asOf).toLocaleTimeString(numberLocale):t('Loading')}</span></div><div className="portfolio-summary-meta"><span><strong className="num">{manual.length}</strong>{t('Custom stocks')}</span><span><strong className="num">{new Set(crypto.filter(p=>assetIdentity(p.symbol,p.company,'crypto').kind==='crypto').map(p=>p.symbol)).size}</strong>{t('Crypto assets')}</span>{crypto.some(p=>assetIdentity(p.symbol,p.company,'crypto').kind==='stock')&&<span><strong className="num">{new Set(crypto.filter(p=>assetIdentity(p.symbol,p.company,'crypto').kind==='stock').map(p=>p.symbol)).size}</strong>{t('Binance stocks')}</span>}{unpriced.length>0&&<span><strong className="num">{unpriced.length}</strong>{t('Not priced')}</span>}<RefreshButton testId="portfolio-refresh" label="Refresh holdings" loading={loading} onRefresh={()=>void refresh()}/></div></div>}
         {page!=='assets'&&<div className="portfolio-page-toolbar"><RefreshButton testId="portfolio-refresh" label="Refresh holdings" loading={loading} onRefresh={()=>void refresh()}/></div>}
         {error&&<Notice kind="error">{error}{data&&` · ${t('Showing the last successful snapshot.')}`}</Notice>}
         {data?.warnings.map(warning=><Notice key={warning} kind={warning.includes('BTC valuation')?'info':'warning'}>{t(warning)}</Notice>)}

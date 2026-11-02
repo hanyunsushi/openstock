@@ -24,6 +24,8 @@ sources:
   - database/models/market-preference.model.ts
   - database/models/binance-connection.model.ts
   - components/portfolio/PortfolioDashboard.tsx
+  - components/portfolio/PortfolioAssetCard.tsx
+  - components/views/PortfolioView.tsx
   - components/portfolio/HoldingEditor.tsx
   - components/portfolio/HoldingsHeatmap.tsx
   - components/MarketPreferencesProvider.tsx
@@ -42,6 +44,8 @@ sources:
 发布验证见[三页面回执](../guides/portfolio-pages-release-20261102.json)。
 
 三个分区按需挂载自己的模块：个人设置不请求资产/历史；资产数据不挂载股票热力图、持仓编辑或币安余额表；股票行情不重复资产总额、环图或现金编辑。资产及历史API、所有权、估值与后台观测合同保持下文规则。
+
+资产数据摘要通过 `PortfolioAssetCard` 展示同一 `PortfolioSnapshot.totalUsd`，与占比中心和原有统计使用相同 `useMoney` 格式及个人显示货币；首次未取得快照时显示—，背景刷新保留已有余额。姓名由独立站的服务端 session 或 Console bootstrap 传入，不从卡面字段授权，不新增账户或支付功能。卡面只替换原摘要总额文字，刷新频率、合计算法和数据来源不变；图形与材质合同见[前端设计](../guides/frontend-design.md)。
 
 ## 现金、占比与资产历史
 

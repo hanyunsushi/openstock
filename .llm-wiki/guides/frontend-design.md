@@ -1,6 +1,6 @@
 ---
 title: 前端设计与组件合同
-updated: 2026-11-01
+updated: 2026-11-02
 sources:
   - app/globals.css
   - app/fonts.css
@@ -8,6 +8,7 @@ sources:
   - components/shell/WorkspaceHeader.tsx
   - components/shell/SidebarMotion.tsx
   - components/motion/PageTransition.tsx
+  - lib/loading-region.ts
   - components/motion/FollowingSurface.tsx
   - components/motion/AnimatedNumber.tsx
   - components/RefreshButton.tsx
@@ -17,6 +18,9 @@ sources:
   - components/SearchCommand.tsx
   - components/forms/ChoiceChips.tsx
   - components/views/PortfolioView.tsx
+  - components/portfolio/PortfolioAssetCard.tsx
+  - components/portfolio/golden-card.css
+  - docs/licenses/golden-card-notice.md
   - components/views/AuthLayoutView.tsx
   - components/views/MarketingLayoutView.tsx
   - components/views/LandingView.tsx
@@ -43,6 +47,10 @@ sources:
 ## 表面与排版
 
 `app/globals.css` 管理语义变量和共享类。页面为白底；`.hatch` 是浅灰一级展示模块，内部 `.card` / `.bento-tile` 为白色二级内容；三级独立内容使用 `--surface-depth-3`。透明布局容器不计模块深度。普通卡片常态无边框/阴影，可跳转行情卡悬浮仅增加中性阴影。
+
+资产数据页的 `PortfolioAssetCard` 为用户指定的实体卡材质例外，替换摘要左侧旧总额文字。桌面宽360px，窄屏等比缩小，统计与刷新可换至下一行；不改变其他展示卡片的表面。`crd-ui@0.13.2` display 模式提供光标倾斜与低强度反光，React portal 管理正面图形，卸载销毁实例。墨黑钛金属、三边雕刻、金毛浮雕、Kreeper & Co 字样及 #0088FF 姓名保留已确认构图；姓名来自当前会话，余额绑定原总资产与货币格式。品牌用 Fraunces，数字用 Roboto；金额与设计系统同用4.2cqw常规字号（360px卡面15.12px）、550字重与提亮金属字色，右侧24%区域保留长金额缩放，未知显示—。雕刻/纹理为可重建 SVG，浮雕为 WebP，由 Next/Vite 打包且在 MFE 中保持样式作用域。触屏保留纵向滚动，减少动态停止过渡；来源与 MIT 声明见 `docs/licenses/golden-card-notice.md`。
+
+设计系统共享入口为 `kreeper-first-design-system/references/golden-asset-card.md`：`assets/utils/golden-asset-card.ts`提供框架无关工厂，`GoldenAssetCard.vue`与`GoldenAssetCardReact.tsx`共用材质/资源，业务只传姓名和已格式化余额。OpenStock当前仍使用上述业务集成，未因规范收录替换账户绑定。共享加载位置由`assets/utils/loading-region.ts`和`use-loading-position-react.ts`提供；Vue的`page-loading.ts`也以稳定滚动视口而非异步内容高度计算中心。完整示范的`#golden-card`和`#motion`分别展示卡面状态及内容变高时的定位；这些共享实现不读取真实资产或身份。
 
 `app/fonts.css` 和 `public/fonts/` 自托管 Fraunces / Source Han Serif SC 标题、Inter / Resource Han Rounded CN 正文、Roboto 数字和 Courier Prime 代码；Courier Prime 保留光学度量校准，字体许可原文随文件保留。数字使用 `.num`，代码/符号使用 `.mono`；说明文字和角色保持正文角色。`IdentityAvatar` 根据用户名稳定分配六种身份色，身份与权限/在线状态分离。
 
@@ -108,7 +116,7 @@ footer桌面高64px、顶部1px分界，19px/16px/12px内距；使用完整宽�
 
 `FollowingSurface` 为市场、语言等选项提供单一指示面，按实际 option 几何、字体、ResizeObserver 与滚动重新测量。市场/语言跟随鼠标和键盘焦点，离开回归当前选择。位置/宽度 240ms，首次测量不从零宽度播放。移动抽屉退出保留 240ms 可见过渡，关闭时 inert 防止隐藏链接获得焦点；手机使用完整展开的标签，不继承桌面折叠文字状态。
 
-`PageTransition` 按当前路由准备内容，嵌套首次揭示交给外层，市场切换只重建市场正文并保留选择条。准备态首帧隐藏/inert，等待显式 `data-page-preparing` 请求标记连续两个渲染帧安静，再等字体（上限1800ms）/非lazy图片（最多8个、上限1600ms），复查请求。点阵加载器移除两帧后，189ms 遮罩淡出，内容块1008ms裁切揭示（50+i×38ms），标题/说明1008ms上移（176+i×16ms）；结束取消动画并发出 `openstock-page-ready`。服务器 Suspense fallback、嵌入 Data 和资产首次请求提供准备标记；背景刷新不重播整页。加载器按内容与可见滚动区域交集定位。清理取消帧、计时器和旧动画；资产请求与嵌入 Data 在离开时 abort，不允许旧响应覆盖新页。
+`PageTransition` 按当前路由准备内容，嵌套首次揭示交给外层，市场切换只重建市场正文并保留选择条。准备态首帧隐藏/inert，等待显式 `data-page-preparing` 请求标记连续两个渲染帧安静，再等字体（上限1800ms）/非lazy图片（最多8个、上限1600ms），复查请求。点阵加载器移除两帧后，189ms 遮罩淡出，内容块1008ms裁切揭示（50+i×38ms），标题/说明1008ms上移（176+i×16ms）；结束取消动画并发出 `openstock-page-ready`。服务器 Suspense fallback、嵌入 Data 和资产首次请求提供准备标记；背景刷新不重播整页。加载反馈通过 `loadingScrollport` 找最近稳定滚动容器，`loadingCenter` 计算其与 visualViewport 的交集；页面内容只限定横向范围，异步页面高度不参与纵向中心。无滚动容器时使用可见视口，嵌入则排除正文以上区域；不可见时隐藏。首个 layout effect 在显示点阵前完成定位，ResizeObserver、滚动与可见视口事件响应壳层变化，卸载清理观察器/监听。清理取消帧、计时器和旧动画；资产请求与嵌入 Data 在离开时 abort，不允许旧响应覆盖新页。
 
 `AnimatedNumber` 等待外层准备/揭示完成，再执行650ms ease-out cubic；更新从当前显示值继续，后台770ms兜底，卸载释放帧和计时器。屏幕阅读器读取真实终值，缺失行情不进入数字动画。`useReducedMotion` 订阅系统偏好变化；减少动态仍等待请求，页面直接终态、组件取消位移，数字直接真实值；CSS点阵只做温和透明度循环。
 

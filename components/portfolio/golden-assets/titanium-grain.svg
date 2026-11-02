@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1712" height="1080" viewBox="0 0 1712 1080">
+<filter id="titanium"><feTurbulence type="fractalNoise" baseFrequency=".009 .68" numOctaves="3" stitchTiles="stitch" seed="17"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch" seed="29"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".045"/></feComponentTransfer></filter>
+<path fill="#fff" filter="url(#titanium)" d="M0 0H1712V1080H0Z"/><path fill="#fff" filter="url(#grain)" d="M0 0H1712V1080H0Z"/>
+</svg>

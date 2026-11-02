@@ -98,7 +98,7 @@ function Page({path,session}:{path:string;session:Session}) {
     if(url.pathname==='/profile'||portfolioPage(url.pathname)==='settings') return <Data<ProfileData> query="/page?page=profile">{data=><PortfolioView page="settings" connection={data.connection} settings={<ProfileView embedded user={session.user!} {...data}/>}/>}</Data>;
     if(url.pathname==='/admin/data-sources')return session.isAdmin?<DataSourcesView/>:<div className="empty-state">{t('Administrator access required.')}</div>;
     const assetPage=portfolioPage(url.pathname);
-    if(assetPage) return <PortfolioView page={assetPage} connection={null}/>;
+    if(assetPage) return <PortfolioView page={assetPage} connection={null} name={session.user?.name||session.username}/>;
     if(url.pathname.startsWith('/stocks/')) return <Data<StockData> query={`/page?page=stock&symbol=${encodeURIComponent(decodeURIComponent(url.pathname.slice(8)))}`}>{data=><StockDetailsView symbol={data.symbol} header={<StockHeaderView {...data}/>} sentiment={data.sentiment?<Panel title={t('Sentiment')} sub={t('Reddit, X.com, news and Polymarket')}><StockSentimentCard insight={data.sentiment}/></Panel>:null}/>}</Data>;
     return <p role="alert">{t('Page not found')}</p>;
 }

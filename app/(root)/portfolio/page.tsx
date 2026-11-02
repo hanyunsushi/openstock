@@ -5,5 +5,5 @@ export const metadata = { title: 'My assets | OpenStock' };
 export default async function PortfolioPage() {
     const session = await getSession();
     if (!session?.user) redirect('/sign-in');
-    return <PortfolioView connection={null} />;
+    return <PortfolioView connection={null} name={session.user.name} />;
 }

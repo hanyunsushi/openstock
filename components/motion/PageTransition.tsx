@@ -13,6 +13,7 @@ import LoadingIndicator from '@/components/LoadingIndicator';
 import { useLocale } from '@/components/LocaleProvider';
 import { useReducedMotion } from './useReducedMotion';
 import { cn } from '@/lib/utils';
+import { loadingCenter, loadingScrollport } from '@/lib/loading-region';
 
 const PreparingContext = createContext(false);
 export const usePageReady = () => !useContext(PreparingContext);
@@ -57,29 +58,39 @@ function PreparedPage({
     useLayoutEffect(() => {
         if (phase !== 'preparing') return;
         const element = root.current!;
+        const scrollport = loadingScrollport(element);
+        const embedded = element.closest('.openstock-content');
         const position = () => {
             if (!loader.current) return;
             const rect = element.getBoundingClientRect();
-            const workspace = element
-                .closest('.workspace')
-                ?.getBoundingClientRect();
-            const top = Math.max(rect.top, workspace?.top ?? 0, 0);
-            const bottom = Math.min(
-                rect.bottom,
-                workspace?.bottom ?? innerHeight,
-                innerHeight
-            );
-            loader.current.style.top = `${Math.max(0, (top + bottom) / 2 - rect.top)}px`;
+            const visual = window.visualViewport;
+            const viewport = {left:visual?.offsetLeft??0,top:visual?.offsetTop??0,
+                right:(visual?.offsetLeft??0)+(visual?.width??innerWidth),
+                bottom:(visual?.offsetTop??0)+(visual?.height??innerHeight)};
+            const region = scrollport?.getBoundingClientRect() ?? {
+                ...viewport,top:Math.max(viewport.top,embedded?.getBoundingClientRect().top??viewport.top),
+            };
+            const center=loadingCenter(region,viewport,rect);
+            loader.current.style.visibility=center?'visible':'hidden';
+            if(!center)return;
+            loader.current.style.left = `${center.x-rect.left}px`;
+            loader.current.style.top = `${center.y-rect.top}px`;
         };
+        // 首次布局阶段完成定位，隐藏的内容从短占位长成整页也不改变可见中心。
         position();
         const resize = new ResizeObserver(position);
         resize.observe(element);
+        if(scrollport)resize.observe(scrollport);
         window.addEventListener('resize', position);
         document.addEventListener('scroll', position, true);
+        window.visualViewport?.addEventListener('resize',position);
+        window.visualViewport?.addEventListener('scroll',position);
         return () => {
             resize.disconnect();
             window.removeEventListener('resize', position);
             document.removeEventListener('scroll', position, true);
+            window.visualViewport?.removeEventListener('resize',position);
+            window.visualViewport?.removeEventListener('scroll',position);
         };
     }, [phase]);
     useEffect(() => {

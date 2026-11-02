@@ -1,0 +1,83 @@
+/* 展示卡片：黑钛实体材质专项；蓝色姓名固定采用设计系统 accent。 */
+.golden-card-mount {
+  --crd-width: 100%;
+  --crd-radius: 3.1cqw;
+  --crd-font: 'Inter', sans-serif;
+  --crd-color: #b7b8b9;
+  --crd-shadow: 0 38px 48px -21px #0005, 0 11px 18px -10px #0006, 0 0 0 1px #222;
+  width: 100%;
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+}
+.golden-card {
+  width: 100%; --crd-flip-duration: .9s;
+  --crd-bg:
+    url('./golden-assets/titanium-grain.svg'),
+    repeating-linear-gradient(0deg, #ffffff04 0 .4px, transparent .4px 1.9px, #0000000a 1.9px 2.4px, transparent 2.4px 4.2px),
+    radial-gradient(ellipse 110% 130% at -12% -18%, #b1b7b914, transparent 68%),
+    linear-gradient(114deg, #16191b 0%, #0a0c0d 23%, #060809 43%, #101214 67%, #07090b 100%);
+}
+.golden-card .crd__front, .golden-card .crd__back {
+  border: 1px solid #939b9f99;
+  background-size: 100% 100%;
+  /* 展示卡片：微纹以柔光混合，避免灰色噪点把墨黑钛金属整体洗成炭灰。 */
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow: var(--crd-shadow), inset 0 1px 1px #e0e8ed66, inset 1px 0 1px #c7d2d92b, inset 0 -2px 2px #000b;
+}
+.golden-card .crd__front::before, .golden-card .crd__back::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(109deg, transparent 25%, #d7e3ed04 37%, #d7e3ed08 43%, transparent 55%);
+  mix-blend-mode: screen;
+}
+.golden-card .crd__front::after, .golden-card .crd__back::after { z-index: 6; opacity: .45; }
+.golden-art { position: absolute; inset: 0; pointer-events: none; }
+.golden-engraving {
+  background: url('./golden-assets/guilloche-frame.svg') center / 100% 100% no-repeat;
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: fill; opacity: .8; user-select: none;
+  filter: drop-shadow(0 1px .35px #000b);
+}
+.golden-wordmark {
+  position: absolute; top: 12.5%; left: 0; width: 100%; text-align: center;
+  font-family: 'Fraunces', Georgia, serif; font-size: 4.9cqw; font-weight: 600;
+  letter-spacing: .055em; line-height: 1;
+  color: #bec6ca; -webkit-text-stroke: .25px #dae0e2;
+  text-shadow: 0 1px 1px #000, 0 -1px 0 #ffffff25;
+}
+.golden-medallion {
+  background: url('./golden-assets/golden-relief.webp') center / contain no-repeat;
+  position: absolute; width: 39%; aspect-ratio: 1; left: 30.5%; top: 23%;
+  object-fit: contain; border-radius: 50%; mix-blend-mode: screen;
+  filter: brightness(.73) contrast(1.09); user-select: none;
+}
+.golden-chip {
+  position: absolute; width: 12.7%; left: 9%; top: 41%;
+  filter: drop-shadow(0 1px 1px #000b); z-index: 2;
+}
+.golden-card .crd__chip { display: none; }
+.golden-card .crd__logo, .golden-card .crd__number,
+.golden-card .crd__expiry, .golden-card .crd__ring, .golden-card .crd__meta { display: none; }
+.golden-card .crd__footer { position: absolute; left: 8.8%; bottom: 10.3%; right: 8%; margin: 0; z-index: 3; }
+.golden-card .crd__name {
+  font-size: 3.25cqw; font-weight: 550; line-height: 1.2; letter-spacing: .09em;
+  max-width: 80%; color: #0088FF;
+  text-shadow: 0 1px 0 #000, 0 -1px 0 #0088ff26;
+  white-space: nowrap; text-overflow: ellipsis;
+}
+.golden-contactless {
+  position: absolute; left: 24.7%; top: 44.3%; width: 3.1%; height: 6%;
+  color: #a1a3a2; opacity: .65;
+}
+/* 数字展示：扩大右侧余额区域，常规金额4.2cqw；长金额按字符数缩放，保留完整数值。 */
+.golden-balance { position: absolute; right: 6.5%; top: 40%; width: 24%; display: grid; justify-items: center; gap: 1.5cqw; text-align: center; }
+.golden-balance > span { font-family: 'Inter', 'Resource Han Rounded CN', sans-serif; font-size: 2.4cqw; font-weight: 500; letter-spacing: .12em; color: #9b9fa1; }
+.golden-balance strong { display: block; max-width: 100%; font-family: 'Roboto', sans-serif; font-variant-numeric: tabular-nums; font-weight: 550; line-height: 1.25; letter-spacing: -.015em; white-space: nowrap; color: #dde1e3; text-shadow: 0 1px 1px #000; }
+.golden-edition { position: absolute; right: 9%; bottom: 11%; font-size: 1.25cqw; font-weight: 650; letter-spacing: .22em; color: #8d9092; }
+/* 组件绘制动画：保留 crd-ui 光标跟随，低强度反光避免洗白浮雕。 */
+.golden-card .crd__glare {
+  background: radial-gradient(ellipse 85% 130% at var(--crd-tilt-gx, 50%) var(--crd-tilt-gy, 50%), #d8e3ea6b, #d8e3ea12 43%, transparent 76%);
+}
+.golden-card.crd--tilt-hover .crd__glare { opacity: .22; }
+@media (hover: none) { .golden-card.crd--tilt { touch-action: pan-y; } }
+@media (prefers-reduced-motion: reduce) { .golden-card, .golden-card * { animation: none !important; transition: none !important; } }

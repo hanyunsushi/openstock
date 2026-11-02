@@ -19,6 +19,7 @@ const ZH: Record<string, string> = {
     "Stocks": "股票",
     "Futures equity": "合约净权益",
     "Total assets": "资产总额",
+    "Balance": "余额",
     "Day": "日",
     "Week": "周",
     "Month": "月",

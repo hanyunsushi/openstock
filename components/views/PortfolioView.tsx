@@ -9,10 +9,12 @@ export default function PortfolioView({
     connection: _connection,
     page = 'assets',
     settings,
+    name = '',
 }: {
     connection: { maskedApiKey: string } | null;
     page?:PortfolioPage;
     settings?:React.ReactNode;
+    name?:string;
 }) {
     const { t } = useLocale();
     void _connection;
@@ -26,7 +28,7 @@ export default function PortfolioView({
                     </p>
                 </div>
             </header>
-            {page==='settings'?settings:<PortfolioDashboard key={page} page={page}/>}
+            {page==='settings'?settings:<PortfolioDashboard key={page} page={page} name={name}/>}
         </>
     );
 }
