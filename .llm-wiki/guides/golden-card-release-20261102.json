@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-02",
+  "sourceCommit": "556a75c10df76b80fa6ff80570ed5221bfa57bca",
+  "hostCommit": "0367fa5229f7d6679ecd7285fe6383e8557749a7",
+  "designSystemCommit": "6af6fee",
+  "console": "console-20261102-openstock-golden-a",
+  "previousConsole": "console-20261102-marketing-week-dates-a",
+  "webImage": "openstock-openstock:golden-556a75c",
+  "oci": {
+    "manifest": "sha256:eb72cd196b78803c9681bee06eaca2536956a0a7d9aebe72d8e4008310c5a146",
+    "config": "sha256:0dc7fa1b9476954c3f8be1735743ad1d2cd894c88496e60fc24fa84ca9540a37",
+    "layersVerified": 10,
+    "revision": "556a75c10df76b80fa6ff80570ed5221bfa57bca",
+    "standaloneArchive": true,
+    "sha256": "2612fc9cc510bac3b97ae571300efee92cc1d695d41d7c4ab72c522b214ac4d6"
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:eb72cd196b78803c9681bee06eaca2536956a0a7d9aebe72d8e4008310c5a146",
+    "revision": "556a75c10df76b80fa6ff80570ed5221bfa57bca",
+    "console": "console-20261102-openstock-golden-a",
+    "adapterUnchanged": true
+  },
+  "consoleFiles": 1224,
+  "retainedHostAndOtherAppsFiles": 1191,
+  "hostBootstrapOnlyRelocated": true,
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261102T091345Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261102T091351Z",
+      "validation": "no database in this project"
+    }
+  },
+  "privateCopy": "/Users/hinaw/.local/share/oci-recovery/20261102-openstock-golden",
+  "privateProof": {
+    "sourceFiles": 445,
+    "consoleFiles": 1224,
+    "imageLayers": 10,
+    "restoreArtifacts": 11,
+    "manifestChecks": 2,
+    "runtimeMatchesExportedImage": true,
+    "permissions": "0700/0600",
+    "encryptedSeparately": false,
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "kept": [
+      "console-20261102-openstock-golden-a",
+      "console-20261102-marketing-week-dates-a",
+      "console-20261102-sub2api-v0219-a",
+      "console-20261102-marketing-stock-transfer-a"
+    ],
+    "manifestFilesVerified": 4893,
+    "recursiveReferences": 583,
+    "aliasFilesVerified": 466,
+    "pathsRemoved": 2,
+    "imageTagsRemoved": 2,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261102T091424Z",
+      "openstock-openstock:rollback-20261101T185508Z",
+      "openstock-openstock:rollback-20261101T171206Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "validation": {
+    "applicationPassed": 323,
+    "applicationSkipped": 4,
+    "adapterPassed": 32,
+    "typescript": true,
+    "scopedLint": true,
+    "frontendFiles": 113,
+    "locators": 140,
+    "locatorGaps": 0,
+    "cleanNextBuild": true,
+    "cleanMfeBuild": true,
+    "cleanSourceFiles": 445,
+    "cleanSourceDrift": false,
+    "allThreeOpenStockCIBranches": "success",
+    "designSystemCommit": "6af6fee",
+    "designSystemTests": 82,
+    "publicFullChecks": 86,
+    "publicLargeFontFirst1024ByteChecks": 8,
+    "fullLargeFontsInServerManifest": true,
+    "docsCheck": "25 pages / 156 internal links passed"
+  },
+  "browser": {
+    "nativeAndConsoleAuthenticatedReadOnly": true,
+    "singleCardPerPage": true,
+    "desktopViewportPx": 1280,
+    "desktopCardWidthPx": 360,
+    "productionBalanceFontPx": 14.4,
+    "productionBalanceWeight": 550,
+    "productionBalanceColor": "#DDE1E3",
+    "documentOverflowPx": 0,
+    "productionScreenshots": "work/golden-release-20261102/production-{native,console}.png",
+    "localResponsiveWidths": [
+      360,
+      390
+    ],
+    "localStableLoaderVueFrames": 212,
+    "localStableLoaderReactFrames": 217,
+    "localStableLoaderMaxCenterErrorPx": 0,
+    "productionFinancialWrites": false,
+    "productionPreferenceOrProviderKeyWrites": false
+  },
+  "liveData": {
+    "market": [
+      {
+        "symbol": "SSE:600519",
+        "currency": "CNY",
+        "priced": true
+      },
+      {
+        "symbol": "HKEX:00700",
+        "currency": "HKD",
+        "priced": true
+      }
+    ],
+    "historyRecordsWithCoverage": 395,
+    "historyRetentionDays": 400,
+    "mongoConnected": true
+  },
+  "limits": [
+    "No new physical touch, OS reduced-motion or cross-engine acceptance.",
+    "Production responsive override did not take effect; 360/390px evidence is local synthetic evidence, not production mobile acceptance.",
+    "Production loader frame sampling was not added; local synthetic native/MFE and shared-framework frame evidence remains separate.",
+    "Full startup recovery was not rehearsed.",
+    "Full QingZhou source/template and preexisting sidebar/scrollbar hashes remain drifted; scoped design-system checks passed without rewriting unrelated baselines."
+  ]
+}

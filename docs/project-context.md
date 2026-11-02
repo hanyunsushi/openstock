@@ -6,15 +6,15 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-02
 ---
 
-## 金毛黑卡接入与点阵定位（2026-11-02，本地完成，未发布）
+## 金毛黑卡、稳定点阵与余额放大（2026-11-02，已发布）
 
-资产数据摘要接入用户确认的 Kreeper & Co 墨黑钛金毛卡面，桌面宽360px、手机等比缩小，绑定原总资产、当前会话姓名与显示货币设置。点阵改按稳定正文滚动视口定位，首帧完成布局，不再随异步内容高度向下移动。实现/材质及许可归[前端设计](../.llm-wiki/guides/frontend-design.md)，资产数据绑定归[个人组合](../.llm-wiki/modules/personal-portfolio.md)。
+资产摘要替换为用户确认的 Kreeper & Co 墨黑钛金毛卡面、三边雕刻及蓝色姓名；绑定原总资产、会话姓名和显示货币。桌面宽360px，窄屏等比缩小；常规余额字号3→4.2cqw、字重550、金属字色#DDE1E3，长金额按长度适配，线上当前金额实测14.4px。点阵按稳定正文滚动视口首帧定位，不随异步内容高度移动。实现、资源/许可及canonical复用入口归[前端设计](../.llm-wiki/guides/frontend-design.md)，数据绑定归[个人组合](../.llm-wiki/modules/personal-portfolio.md)。
 
-323应用测试通过、4跳过；类型、定向lint、113TSX/140locator零缺口、Next 49路由及MFE构建通过。系统Python3.14缺FastAPI，使用 uv 临时 Python3.11 + fastapi0.117.1 完成32项Adapter测试，未修改适配器。合成独立站与编译MFE均核对桌面及390/360px无文档横溢，卡面姓名/美元与人民币换算一致；独立站162帧、编译MFE180帧慢响应点阵中心恒定392px，360px独立站133帧中心432px，均匹配可见正文。MFE宿主样式哨兵与html市场属性保持，刷新后保留单一卡片与余额且不出现整页点阵，卸载后卡片/portal/loader均为零。文档导出与检查25页/154内部链接通过。截图及逐帧证据在本机忽略目录 `work/golden-portfolio-20261102/`；不代表真实资产或生产验收。当前改动未提交、未部署，线上仍以下方发布回执为准。
+Web/MFE源码`556a75c10df76b80fa6ff80570ed5221bfa57bca`已推送main/openstock-kreeper/codex分支且三个CI成功；canonical设计系统`6af6fee`已推送，含黑卡原生工厂、Vue/React适配器及稳定点阵工具。Web `openstock-openstock:golden-556a75c`，OCI manifest `sha256:eb72cd196b78803c9681bee06eaca2536956a0a7d9aebe72d8e4008310c5a146`、config `sha256:0dc7fa1b9476954c3f8be1735743ad1d2cd894c88496e60fc24fa84ca9540a37`。Console当前`console-20261102-openstock-golden-a`，从实际marketing-week-dates-a派生；1224manifest、1191项Host/其他应用原字节保留，Host0367fa5仅重定位bootstrap，保留并行AI及营销更新。仅替换OpenStock Web，12容器healthy，其余11容器/三服务/.env/Mongo正式挂载保持，Adapter未替换。
 
-设计系统同步已完成：canonical `kreeper-first-design-system` 收录独立原生工厂、Vue/React适配器、金毛/雕刻/纹理、许可及黑卡专页；点阵收录稳定视口定位工具、React hook和内容变高示范。入口与接入边界归[前端设计](../.llm-wiki/guides/frontend-design.md)。本地5191预览已更新，未迁移其他消费应用或发布生产。隔离类型、82项测试、未改动的公共CSS保序基线及构建通过；360/390px卡面完整且无文档横溢。Vue212帧、React217帧内容高度变化采样中心误差为0。全量青舟来源审计仍存在既有源码/模板及两份规范hash漂移，未用刷新摘要掩盖。registry官方与本地安装审计均零失败，共享链接状态正常；Hermes宿主未安装。
+323应用测试/4跳过、32Adapter、类型/定向lint、113TSX140locator零缺口、445文件干净源码及Next49路由/MFE构建通过。86公网完整响应/资源、8大字体前1024字节range与服务端完整摘要通过。双入口真实登录只读确认单卡、余额放大/提亮及1280px无横溢；截图在本机忽略目录`work/golden-release-20261102/`。本地360/390px合成完整，Vue212帧/React217帧内容变高的点阵中心误差0；线上手机视口覆盖未生效，未把桌面截图当手机验收，未新增生产点阵逐帧采样。共享82项测试/类型/构建与公共CSS保序基线通过；全量青舟来源/模板及既有规范hash漂移保持，不刷新无关摘要冒充全量成功。
 
-黑卡余额可读性已同步项目与canonical：常规字号从3cqw提高至4.2cqw，360px卡面实测10.8→15.12px，字重450→550并提亮；右侧余额区扩至24%、右距6.5%。共享Vue/React桌面及360px合成金额、亿级与负值完整显示无横溢；项目与共享类型、定向lint通过。此为本地样式更新，未发布。
+恢复点OpenStock20261102T091345Z（Mongo dryRun）、Console20261102T091351Z；当前加marketing-week-dates-a/sub2api-v0219-a/marketing-stock-transfer-a三完整回滚。4893manifest/583递归引用/466兼容文件核对后seal/apply精确清2路径及2旧Web tag；Web保留091424Z/185508Z/171206Z，Adapter原集合保持。清理后重验健康、挂载、Mongo、400天TTL及A/HK报价。445文件源码/完整Console/11恢复材料和2清单/独立Web镜像10层已在私有异机`~/.local/share/oci-recovery/20261102-openstock-golden/`验证，0700/0600、未另加密、未完整启动恢复演练。无真实金融、偏好或密钥写入；未新增物理触摸/OS低动态/其他引擎验收。证据见[本批回执](../.llm-wiki/guides/golden-card-release-20261102.json)。下方为历史批次事实。
 
 ## 导航去重与资产子页图形（2026-11-02，已发布）
 
