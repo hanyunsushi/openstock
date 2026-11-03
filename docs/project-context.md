@@ -6,11 +6,17 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-03
 ---
 
-## 来源选择器样式修正（2026-11-03，本地，未发布）
+## 来源选择器双入口发布（2026-11-03）
 
 线上只读复现Radix菜单viewport最小宽度叠加内距导致右侧裁切，Tailwind utilities覆盖专项选项内距/圆角及菜单阴影。修正仅作用于来源选择两项：触发器按规范使用#d1cfc5中性边线，键盘焦点留在控件内；菜单专项置于utilities之后，viewport按面板内部宽度，恢复12px菜单内距、8px选项角及指定阴影。原40px桌面与44px触摸下限、长选项换行和业务保存语义保持。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)。
 
-MFE构建、TypeScript和113文件/145locator零缺口通过；本地实际编译Host+MFE与独立站组件核对两项菜单，40px选项、16/8px角、对称13px含边线净空、无内部横溢，键盘待选/Enter/焦点恢复通过；360px编译Console菜单仍完整且页面无横溢。证据在忽略目录work/source-select-20261103/；本次仅本地修正，未写真实配置或发布生产，390px独立站iframe操作受浏览器工具限制，未宣称该项验收。
+MFE构建、TypeScript和113文件/145locator零缺口通过；本地实际编译Host+MFE与独立站组件核对两项菜单，40px选项、16/8px角、对称13px含边线净空、无内部横溢，键盘待选/Enter/焦点恢复通过；360px编译Console菜单仍完整且页面无横溢。证据在忽略目录work/source-select-20261103/；390px独立站iframe操作受浏览器工具限制，未宣称该项验收；线上管理员声明已过期，Console拒绝访问、独立站回个人设置均正确，本批没有绕过权限或写真实配置。
+
+源码`a4ecce8da8cd5b06921cb7af08ee10b2fe272e82`已推送main/openstock-kreeper/codex分支且三个CI成功。328应用测试/4跳过、32Adapter、类型、113文件/145locator零缺口与449文件干净源码Next/MFE构建通过。Web `openstock-openstock:select-a4ecce8`，OCI manifest `sha256:9ad286be125ee5c873fcb2af4a6ad3a40fef442d5b3c40a16432bb93aff81dc0`、config `sha256:45edede6e19df156e50f37b78a785b157f392bd93ee0a25a2f1bcce3bd084059`。Console批次`console-20261103-openstock-select-a`从实时ai-sidebar-a派生，1226manifest/1193项Host及其他应用保持；收尾current已由并行AI推进至`console-20261103-ai-sidebar-style-a`，previous为本批，30个OpenStock文件和a4ecce8源码逐字保持，保留AI9fecae91f。Host8c840bd未重新构建。
+
+激活与并行更新后各86公网、8字体range及双入口OIDC通过；清理后12容器healthy、其他11容器/三服务/.env/Mongo挂载与Adapter保持，A/HK报价、Mongo和400天TTL通过。恢复点OpenStock20261103T045342Z（Mongo dryRun）、Console20261103T045349Z；私有异机`~/.local/share/oci-recovery/20261103-openstock-select/`核验449源码、1226完整Console、11恢复材料/2清单和独立Web镜像10层，0700/0600、未另加密、未完整启动恢复。Console和基线压缩归档通过已知payload精确重构，压缩SHA与服务器原包一致；服务器源码从旧包加差量重建，449内容摘要匹配，不把压缩元数据等同于本地原Git归档。
+
+本批seal/apply仅清1暂存路径和2旧Web标签，Web保留045431Z/030051Z/091424Z三回滚，Adapter原集合保持；并行Console批已核验4904manifest/582递归引用/451兼容文件并保留current加openstock-select-a/ai-sidebar-a/openstock-admin-a三完整回滚，本批不操作其共享清单。验收边界和[脱敏回执](../.llm-wiki/guides/source-selector-release-20261103.json)保持一致；没有新增生产菜单正向、物理触摸/低动态/其他引擎验收。下方为历史批次证据。
 
 ## 后台工作区双入口发布（2026-11-03）
 

@@ -52,3 +52,5 @@ updated: 2026-10-30
 [Schema](_schema.md)
 
 - [发布、备份与保留合同](guides/operations-retention.md)
+
+- [来源选择器发布验收](guides/source-selector-release-20261103.json)

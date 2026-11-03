@@ -3,17 +3,10 @@ title: 当前文档同步证据
 updated: 2026-11-03
 ---
 
-基准：b592edc；后台工作区、匿名居中、侧栏坐标隔离和黑卡拟合已双入口发布。
+基准a4ecce8。Doc Impact Map：来源两项触发器/菜单/CSS优先级与Radix viewport归前端设计；双入口发布、并行指针、备份与保留归权威及[本批回执](guides/source-selector-release-20261103.json)。仅CSS改动，接口和权限保持。
 
-- 行为所有权：后台静态分组/权限归数据源配置与Console接入；来源控件、账户边框/身份及layoutRoot/fitCardBalance归前端设计。
-- 运行/恢复所有权：权威文档与[本批脱敏回执](guides/admin-workspace-release-20261103.json)，不将本地合成保存当真实配置写入或正向生产管理员验收。
-- 328应用/4跳过、32Adapter、49Host、类型/定向lint/113文件145locator零缺口及449/178干净源码构建通过；三个源码CI成功。
-- 86公网/8字体range、两入口OIDC、运行与清理后健康/数据报价通过；完整私有恢复包和10层镜像摘要已核验。
-- 生产管理员声明过期后应降为用户，需重新Authentik登录；不改角色/期限，不宣称后台正向生产验收。
-- 原侧栏偶发回弹未稳定复现，不从局部坐标修正和零位移采样推断已根除。
-- guides/setup.md并行修改保持，不纳入本批提交；canonical来源摘要与Host审计/示范不全量改写。
+328应用/4跳过、32Adapter、类型/locator/干净Next与MFE、449源码和三个CI通过。激活与并行Console后各86公网、8字体range及双OIDC通过；清理后健康、挂载、Mongo/A/HK行情通过。并行AI current保留30个股票文件；本批只清Web暂存及旧标签，共享Console四版保留由并行批完成。私有异机完整压缩归档、恢复清单与10层镜像核验，不等同完整启动演练。
 
-agent.md有效；文档只记录可复核事实。docs:sync/docs:check通过（25页/164内部链接），Host链接核对通过，完整恢复启动、物理触摸、OS低动态与其他引擎未新增验收。
+本地编译独立站/Console桌面及Console360px菜单核对通过，390px独立站iframe受工具限制；生产管理员声明过期，拒绝/回设置正确，不宣称正向生产菜单验收，不绕过期限或写真实配置。原侧栏偶发回弹未稳定复现，无新增根除结论。
 
-
-来源选择器增量：基准c08510d，app/globals.css中仅来源两项触发器与菜单专项修正，行为和权限不变。源码literal CSS/线上computed style证明utilities覆盖及viewport宽度问题；本地编译Console/独立站桌面与Console360px已核对。MFE/类型/locator通过；权威明确本次未发布和390px独立站iframe工具限制，保留前批生产证据与guides/setup.md并行修改。规范本身未改变，不修改canonical资产或其他选择器。
+guides/setup.md并行修改保持，不纳入本批提交；canonical规范未更改，Host审计/示范与其他发布文档保持。agent.md软链接有效，权威只读导出与Wiki按实际文档检查同步。

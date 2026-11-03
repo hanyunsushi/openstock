@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "a4ecce8da8cd5b06921cb7af08ee10b2fe272e82",
+  "hostCommit": "8c840bd9489280fbddf2cc2d1663340f4cdfcbd5",
+  "webImage": "openstock-openstock:select-a4ecce8",
+  "consoleRelease": "console-20261103-openstock-select-a",
+  "derivedFrom": "console-20261103-ai-sidebar-a",
+  "activeConsole": "console-20261103-ai-sidebar-style-a",
+  "oci": {
+    "manifest": "sha256:9ad286be125ee5c873fcb2af4a6ad3a40fef442d5b3c40a16432bb93aff81dc0",
+    "config": "sha256:45edede6e19df156e50f37b78a785b157f392bd93ee0a25a2f1bcce3bd084059",
+    "layersVerified": 10,
+    "revision": "a4ecce8da8cd5b06921cb7af08ee10b2fe272e82",
+    "standaloneArchive": true,
+    "sha256": "f5a7381e356f7e65237903e86f17f6868cbb6a6106b64cb16a2b2882f1e1df68"
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:9ad286be125ee5c873fcb2af4a6ad3a40fef442d5b3c40a16432bb93aff81dc0",
+    "revision": "a4ecce8da8cd5b06921cb7af08ee10b2fe272e82",
+    "console": "console-20261103-ai-sidebar-style-a",
+    "releaseConsole": "console-20261103-openstock-select-a",
+    "adapterUnchanged": true
+  },
+  "scope": "CSS-only data-source triggers, menus and Radix viewport; existing business APIs and permissions preserved.",
+  "consoleFiles": 1226,
+  "retainedHostAndOtherAppsFiles": 1193,
+  "sourceFiles": 449,
+  "concurrentRelease": {
+    "activeConsole": "console-20261103-ai-sidebar-style-a",
+    "openstockSource": "a4ecce8da8cd5b06921cb7af08ee10b2fe272e82",
+    "openstockFilesUnchanged": 30,
+    "kreepaiSource": "9fecae91f4c87d9f48a521aab85ba46ec6cd024e",
+    "hostSource": "8c840bd9489280fbddf2cc2d1663340f4cdfcbd5",
+    "preservedOriginalAICommit": "62868f46438fb48a9233fe02cbb1a830b3e5f396",
+    "openstockFilesMatched": 30
+  },
+  "validation": {
+    "applicationPassed": 328,
+    "applicationSkipped": 4,
+    "adapterPassed": 32,
+    "typescript": true,
+    "frontendFiles": 113,
+    "locators": 145,
+    "locatorGaps": 0,
+    "cleanNextBuild": true,
+    "cleanMfeBuild": true,
+    "cleanSourceHashVerification": 449,
+    "sourceCIBranches": 3,
+    "sourceCI": "success",
+    "publicChecksAtActivation": 86,
+    "publicChecksAfterConcurrentRelease": 86,
+    "largeFontRangeChecks": 8,
+    "oidcEntries": 2,
+    "oidcPkceNonceHostOnlyCookieAndInvalidCode": true,
+    "docsCheck": "25 pages / 167 internal links passed",
+    "hostScopedDocsCheck": "14 tracked wiki pages / 180 local links passed"
+  },
+  "browser": {
+    "localCompiledNativeAndConsoleDesktop": true,
+    "localCompiledConsoleWidth360": true,
+    "nativeWidth390IframeAcceptance": false,
+    "productionAdminMenuAcceptance": false,
+    "productionExpiredClaimCorrectlyDenied": true,
+    "productionProviderConfigurationWrites": false,
+    "screenshot": "work/source-select-20261103/console-menu.png (local compiled fixture, not production)"
+  },
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261103T045342Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261103T045349Z",
+      "validation": "no database in this project"
+    }
+  },
+  "privateCopy": "/Users/hinaw/.local/share/oci-recovery/20261103-openstock-select",
+  "privateProof": {
+    "sourceFilesVerified": 449,
+    "consoleFilesVerified": 1226,
+    "runtimeMatchesExportedImage": true,
+    "baselines": {
+      "openstock": {
+        "filesVerified": 6,
+        "databaseValidation": "mongorestore dryRun",
+        "complete": true
+      },
+      "console": {
+        "filesVerified": 5,
+        "databaseValidation": "no database in this project",
+        "complete": true
+      }
+    },
+    "directoriesMode": "0700",
+    "filesMode": "0600",
+    "additionalEncryption": false,
+    "fullStartupRestoreDrill": false
+  },
+  "exactReconstructedArchives": {
+    "console-full.tar.gz": {
+      "bytes": 184367378,
+      "sha256": "a54c9f16e9666321f4d2df9b4b6b22d4c63b29cc93f19323fe923ae2d7ead28f",
+      "exactArchive": true
+    },
+    "baselines/console/20261103T045349Z/files.tar.gz": {
+      "bytes": 184381945,
+      "sha256": "43b2e0bbdf0de9bc9c33fc116e08fd3b2009d773f629759e2f4917ee61a626ea",
+      "exactArchive": true
+    }
+  },
+  "sourceArchive": {
+    "localCleanGitArchiveSha256": "01adb21df4be0d4efc4a71b95eb071ce1c05da4e13c3f829ebfad2fa8b3f9b65",
+    "serverSourceReconstructedFromPriorArchiveAndDelta": true,
+    "serverContentHashesMatched": 449,
+    "compressedServerArchiveNotClaimedIdentical": true
+  },
+  "retention": {
+    "ownPathsRemoved": 1,
+    "ownImageTagsRemoved": 2,
+    "runtimeUnchangedDuringCleanup": true,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261103T045431Z",
+      "openstock-openstock:rollback-20261103T030051Z",
+      "openstock-openstock:rollback-20261102T091424Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "consoleManagedByConcurrentRelease": true,
+    "consoleReceipt": "/home/ubuntu/oci-recovery/receipts/console-ai-sidebar-style-20261103",
+    "consoleKept": [
+      "console-20261103-ai-sidebar-style-a",
+      "console-20261103-openstock-select-a",
+      "console-20261103-ai-sidebar-a",
+      "console-20261103-openstock-admin-a"
+    ],
+    "consoleManifestFilesVerified": 4904,
+    "consoleRecursiveReferences": 582,
+    "consoleAliasFilesCompared": 451,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "liveData": {
+    "market": [
+      {
+        "symbol": "SSE:600519",
+        "currency": "CNY",
+        "priced": true
+      },
+      {
+        "symbol": "HKEX:00700",
+        "currency": "HKD",
+        "priced": true
+      }
+    ],
+    "historyRecordsWithCoverage": 608,
+    "historyRetentionDays": 400,
+    "mongoConnected": true
+  },
+  "limits": [
+    "Production administrator claims expired; no role/expiry bypass and no positive production menu acceptance.",
+    "Local native 390px iframe interaction was not validated.",
+    "No new physical touch, OS reduced-motion or cross-engine acceptance.",
+    "No full startup recovery rehearsal and no additional archive encryption.",
+    "No real financial, preference or provider-key writes.",
+    "Unrelated local changes were excluded."
+  ]
+}
