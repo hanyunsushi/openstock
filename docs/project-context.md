@@ -6,25 +6,33 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-03
 ---
 
-## 后台系统设置与账户菜单（2026-11-03，本地修正，未发布）
+## 后台工作区双入口发布（2026-11-03）
+
+OpenStock源码`b592edc2380cb32ac8a67c5c3c46525b0062fe88`、Host`8c840bd9489280fbddf2cc2d1663340f4cdfcbd5`与canonical设计系统`187e9e3`已提交推送；OpenStock三个源码CI成功。独立站与Console发布后台静态标题/系统设置、来源控件和账户身份/常态外框，同时包含匿名登录提示居中、侧栏投影根隔离和黑卡绘制宽度拟合。Web `openstock-openstock:admin-b592edc`，OCI manifest `sha256:eab0219d60012a720c8234ca1ee31277375e11ee6cd905165d2f5baa5f3fa88a`、config `sha256:715c4ee6b2d9c120ad7b24ac6228007d532118b87ebc76df996b536db19c3cea`。Console当前`console-20261103-openstock-admin-a`、previous`console-20261103-sub2api-sf-a`；检测并行AI切换后重新以实时基线派生，1226manifest和其他应用1156文件原字节保持。只替换OpenStock Web，12容器healthy，其余11容器/三服务/.env/Mongo正式挂载保持，Adapter不变。
+
+328应用/4跳过、32Adapter、49Host、类型/定向lint/113文件145locator零缺口及干净449/178源码Next/MFE/Host构建通过；共享类型/合同/隔离构建通过。86公网、8大字体range及两个OIDC入口PKCE/nonce/host-only Cookie与无效code拒绝通过。双入口真实登录只读确认资产页、黑卡拟合及桌面无横溢，账户按钮32px高/12px圆角/1px常态边框。当前管理员声明在2026-11-03T02:14:33Z（北京时间10:14:33）过期，账户正确显示用户、后台API/页面拒绝；管理员正向生产页面验收需重新经Authentik登录，未修改角色或绕过期限。360/390px后台交互属于本地编译合成验收，不冒充生产手机验收；原偶发侧栏回弹仍未稳定复现，不宣称根因已根除。
+
+恢复点OpenStock`20261103T025758Z`（Mongo dryRun）、Console`20261103T025805Z`；私有异机`~/.local/share/oci-recovery/20261103-openstock-admin/`核对449/178源码、1226完整Console、11恢复材料/2清单及独立Web镜像10层，0700/0600、未另加密、未完整启动恢复演练。当前加sub2api-sf-a/openstock-golden-a/marketing-week-dates-a三完整回滚；4900manifest/595递归引用/466兼容资源核对后seal/apply精确清3路径和2旧Web标签。Web保留030051Z/091424Z/185508Z，Adapter原三份保持；清理后健康、挂载、Mongo/400天TTL和A/HK报价重验通过。无真实金融/偏好/密钥写入，未新增物理触摸、OS低动态或其他引擎验收。脱敏证据见[本批回执](../.llm-wiki/guides/admin-workspace-release-20261103.json)。下方细节证据与历史批次仅对应各自范围。
+
+## 后台系统设置与账户菜单（2026-11-03，已发布）
 
 按用户要求将数据源管理入口移到独立“后台 → 系统设置”，后台为无展开动作的一级标题，个人设置移除旧入口；独立站和Console保持原后台路径。两项来源下拉与情绪复选框采用现有设计合同，账户按钮常态具有完整外框，账户菜单显示服务端有效声明确认的管理员/用户身份。业务合同归[数据源配置](../.llm-wiki/modules/data-source-settings.md)，视觉归[前端设计](../.llm-wiki/guides/frontend-design.md)。
 
-328应用测试/4跳过、TypeScript、定向lint、前端索引零缺口、Next/MFE及Host类型/测试/构建通过；新增bootstrap身份/菜单回归覆盖过期声明。实际本地编译Host+MFE与独立站组件核对静态标题、个人/系统路由、两种身份标签、键盘下拉和合成保存；360px嵌入与390px独立站无横溢，手机键盘抽屉导航正常。截图/构建材料在本机忽略目录`work/admin-ui-20261103/`；没有真实配置/凭据写入或生产发布，未新增物理触摸/其他引擎验收。此前未提交修正保留。
+328应用测试/4跳过、TypeScript、定向lint、前端索引零缺口、Next/MFE及Host类型/测试/构建通过；新增bootstrap身份/菜单回归覆盖过期声明。实际本地编译Host+MFE与独立站组件核对静态标题、个人/系统路由、两种身份标签、键盘下拉和合成保存；360px嵌入与390px独立站无横溢，手机键盘抽屉导航正常。截图/构建材料在本机忽略目录`work/admin-ui-20261103/`；没有真实配置/凭据写入，未新增物理触摸/其他引擎验收；生产激活与权限限制见本页发布合同。
 
-## Console匿名登录提示居中（2026-11-03，本地修正，未发布）
+## Console匿名登录提示居中（2026-11-03，已发布）
 
-匿名受保护页面的登录提示在顶栏下正文区域居中，公开资源和已登录页面不变；实现合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。MFE构建、类型、定向lint和前端索引通过；编译MFE本地合成宿主1280×720与360×800提示中心误差0、无横溢，390×300短屏自然滚动；合成登录失败提示可见、按钮可重试，帮助页排除居中。证据位于本机忽略目录`work/sign-in-center-20261103/`，未改认证权限、未写真实账户或部署生产。
+匿名受保护页面的登录提示在顶栏下正文区域居中，公开资源和已登录页面不变；实现合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。MFE构建、类型、定向lint和前端索引通过；编译MFE本地合成宿主1280×720与360×800提示中心误差0、无横溢，390×300短屏自然滚动；合成登录失败提示可见、按钮可重试，帮助页排除居中。证据位于本机忽略目录`work/sign-in-center-20261103/`，未改认证权限或写真实账户；本批已随页首版本发布。
 
 ## 管理员身份诊断（2026-11-03，只读核对）
 
-生产Authentik的`authentik Admins`组当前成员为登录名akadmin、显示名Hinaw，激活且is_superuser为true；OpenStock同名用户仍存role=admin，但roleClaimExpiresAt为2026-11-01T16:25:04Z（北京时间11月2日00:25:04），核对时已过期。配置group=authentik Admins、claim=groups匹配，未更改组、权限或会话。当前应用只在OIDC回调写入role/ID-token exp，没有后台续验；有效登录状态与管理员声明期限不同，过期会由bootstrap/个人设置/requireAdmin一致降为非管理员。退出OpenStock后重新经Authentik登录可重新取得声明，单纯刷新不续期；自动续验未实现，不可通过移除期限校验来绕过。代码合同归[认证与数据库](../.llm-wiki/modules/auth-database.md)。
+生产Authentik的`authentik Admins`组当前成员为登录名akadmin、显示名Hinaw，激活且is_superuser为true；OpenStock同名用户仍存role=admin，但roleClaimExpiresAt为2026-11-03T02:14:33Z（北京时间11月3日10:14:33），核对时已过期。配置group=authentik Admins、claim=groups匹配，未更改组、权限或会话。当前应用只在OIDC回调写入role/ID-token exp，没有后台续验；有效登录状态与管理员声明期限不同，过期会由bootstrap/个人设置/requireAdmin一致降为非管理员。退出OpenStock后重新经Authentik登录可重新取得声明，单纯刷新不续期；自动续验未实现，不可通过移除期限校验来绕过。代码合同归[认证与数据库](../.llm-wiki/modules/auth-database.md)。
 
-## 侧栏坐标隔离与黑卡金额拟合（2026-11-02，本地修正，未发布）
+## 侧栏坐标隔离与黑卡金额拟合（2026-11-02修正，11月3日发布）
 
-独立站发现layoutScroll误绑aside而非真实nav，已移到nav并给aside增加layoutRoot；Console sticky MotionRail同步独立投影根，保留原宽度、共享悬浮、子菜单与错峰。普通/长菜单滚动切页尚未稳定复现用户原始偶发回弹，不能断言已定位唯一根因；修正后本地独立站444帧、Console277帧侧栏纵向坐标变化0。浏览器合成正文滚动与菜单滚动、资产/设置/股票切换和收起均检查，生产仅只读查看，未改线上代码。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+独立站发现layoutScroll误绑aside而非真实nav，已移到nav并给aside增加layoutRoot；Console sticky MotionRail同步独立投影根，保留原宽度、共享悬浮、子菜单与错峰。普通/长菜单滚动切页尚未稳定复现用户原始偶发回弹，不能断言已定位唯一根因；修正后本地独立站444帧、Console277帧侧栏纵向坐标变化0。浏览器合成正文滚动与菜单滚动、资产/设置/股票切换和收起均检查，该阶段生产仅只读查看；本批激活见页首，生产未新增逐帧采样。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)。
 
-金额确有可复现缺陷：目标变短即放大字号，旧值动画尚在，合成6币种/360及280px卡宽最大越界117.64px；静态三位小数币种也有约0.26px误差。改按当前绘制宽度拟合并留1px余量，数字动画、字体加载与容器变化均重新测量，卸载清理监听；长数、负数和长→短过渡逐帧均零越界，不截币种或小数。扩展8币种（含阿拉伯数字/RTL）、16组卡面、零与未知也通过。canonical工厂、React/Vue共享样式和5191示范同步；326应用测试/4跳过、49Host、3项新增宽度/字体/卸载回归、项目/Host/共享类型及MFE/Host/示范构建通过。验证材料在本机忽略目录`work/sidebar-stability-20261102/`；原生产仍以下方556a75c发布回执为准。
+金额确有可复现缺陷：目标变短即放大字号，旧值动画尚在，合成6币种/360及280px卡宽最大越界117.64px；静态三位小数币种也有约0.26px误差。改按当前绘制宽度拟合并留1px余量，数字动画、字体加载与容器变化均重新测量，卸载清理监听；长数、负数和长→短过渡逐帧均零越界，不截币种或小数。扩展8币种（含阿拉伯数字/RTL）、16组卡面、零与未知也通过。canonical工厂、React/Vue共享样式和5191示范同步；326应用测试/4跳过、49Host、3项新增宽度/字体/卸载回归、项目/Host/共享类型及MFE/Host/示范构建通过。验证材料在本机忽略目录`work/sidebar-stability-20261102/`；本批已随b592edc发布，原始合成证据不视作偶发问题的生产根除证明。
 
 ## 金毛黑卡、稳定点阵与余额放大（2026-11-02，已发布）
 

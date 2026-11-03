@@ -1,7 +1,7 @@
 ---
 title: OpenStock Wiki Schema
 updated: 2026-11-03
-last_synced_commit: 4522c3b8f59136a91793ab6b4d58f8c1932ddadf
+last_synced_commit: b592edc2380cb32ac8a67c5c3c46525b0062fe88
 commit_policy: committed
 authority_entry: ../docs/project-context.md
 ---

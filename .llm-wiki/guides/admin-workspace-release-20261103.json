@@ -1,0 +1,161 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "b592edc2380cb32ac8a67c5c3c46525b0062fe88",
+  "hostCommit": "8c840bd9489280fbddf2cc2d1663340f4cdfcbd5",
+  "designSystemCommit": "187e9e3",
+  "console": "console-20261103-openstock-admin-a",
+  "previousConsole": "console-20261103-sub2api-sf-a",
+  "webImage": "openstock-openstock:admin-b592edc",
+  "oci": {
+    "manifest": "sha256:eab0219d60012a720c8234ca1ee31277375e11ee6cd905165d2f5baa5f3fa88a",
+    "config": "sha256:715c4ee6b2d9c120ad7b24ac6228007d532118b87ebc76df996b536db19c3cea",
+    "layersVerified": 10,
+    "revision": "b592edc2380cb32ac8a67c5c3c46525b0062fe88",
+    "standaloneArchive": true,
+    "sha256": "d798646c248496154caa7c4d3dc370fd0690c3558caf1956c974ca253ffdfbf2"
+  },
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:eab0219d60012a720c8234ca1ee31277375e11ee6cd905165d2f5baa5f3fa88a",
+    "revision": "b592edc2380cb32ac8a67c5c3c46525b0062fe88",
+    "console": "console-20261103-openstock-admin-a",
+    "adapterUnchanged": true
+  },
+  "consoleFiles": 1226,
+  "retainedOtherAppsFiles": 1156,
+  "concurrentBaseRevalidated": true,
+  "preservedAICommit": "528cffcedf9b442c999941915e4f83eeef2a758a",
+  "recovery": {
+    "openstock": {
+      "path": "/home/ubuntu/oci-recovery/openstock/20261103T025758Z",
+      "validation": "mongorestore dryRun"
+    },
+    "console": {
+      "path": "/home/ubuntu/oci-recovery/console/20261103T025805Z",
+      "validation": "no database in this project"
+    }
+  },
+  "privateCopy": "/Users/hinaw/.local/share/oci-recovery/20261103-openstock-admin",
+  "privateProof": {
+    "sourceFilesVerified": 449,
+    "hostSourceFilesVerified": 178,
+    "consoleFilesVerified": 1226,
+    "runtimeMatchesExportedImage": true,
+    "baselines": {
+      "openstock": {
+        "filesVerified": 6,
+        "databaseValidation": "mongorestore dryRun",
+        "complete": true
+      },
+      "console": {
+        "filesVerified": 5,
+        "databaseValidation": "no database in this project",
+        "complete": true
+      }
+    },
+    "directoriesMode": "0700",
+    "filesMode": "0600",
+    "additionalEncryption": false,
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "kept": [
+      "console-20261103-openstock-admin-a",
+      "console-20261103-sub2api-sf-a",
+      "console-20261102-openstock-golden-a",
+      "console-20261102-marketing-week-dates-a"
+    ],
+    "manifestFilesVerified": 4900,
+    "recursiveReferences": 595,
+    "aliasFilesVerified": 466,
+    "pathsRemoved": 3,
+    "imageTagsRemoved": 2,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261103T030051Z",
+      "openstock-openstock:rollback-20261102T091424Z",
+      "openstock-openstock:rollback-20261101T185508Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "validation": {
+    "applicationPassed": 328,
+    "applicationSkipped": 4,
+    "adapterPassed": 32,
+    "adapterTestsInExistingDependencyImage": true,
+    "hostPassed": 49,
+    "typescript": true,
+    "scopedLint": true,
+    "frontendFiles": 113,
+    "locators": 145,
+    "locatorGaps": 0,
+    "cleanNextBuild": true,
+    "cleanMfeBuild": true,
+    "cleanHostBuild": true,
+    "cleanSourceFiles": 449,
+    "cleanHostSourceFiles": 178,
+    "cleanSourceDrift": false,
+    "allThreeOpenStockSourceCIBranches": "success",
+    "designSystemScopedChecks": true,
+    "publicFullChecks": 86,
+    "publicLargeFontFirst1024ByteChecks": 8,
+    "oidcEntries": 2,
+    "oidcPkceNonceAndHostOnlyCookies": true,
+    "invalidCodeRejected": true,
+    "docsCheck": "25 pages / 164 internal links passed",
+    "hostDocsCheck": "22 pages / 351 local links passed"
+  },
+  "browser": {
+    "nativeAndConsoleAuthenticatedReadOnly": true,
+    "nativeAndConsoleNoDocumentOverflow": true,
+    "productionAccountTrigger": {
+      "heightPx": 32,
+      "widthPx": 67,
+      "radiusPx": 12,
+      "borderPx": 1
+    },
+    "productionBalanceFitsPaintedWidth": true,
+    "productionFinancialWrites": false,
+    "productionPreferenceOrProviderKeyWrites": false,
+    "localResponsiveWidths": [
+      360,
+      390
+    ],
+    "localAdminRouteKeyboardAndSyntheticSave": true,
+    "localMobileDrawerClosesOnNavigation": true,
+    "productionPositiveAdministratorAcceptance": false,
+    "claimExpiredAt": "2026-11-03T02:14:33.000Z",
+    "expiredClaimShowsUserAndDeniesAdmin": true,
+    "claimRenewalRequiresAuthentikRelogin": true
+  },
+  "liveData": {
+    "market": [
+      {
+        "symbol": "SSE:600519",
+        "currency": "CNY",
+        "priced": true
+      },
+      {
+        "symbol": "HKEX:00700",
+        "currency": "HKD",
+        "priced": true
+      }
+    ],
+    "historyRecordsWithCoverage": 589,
+    "historyRetentionDays": 400,
+    "mongoConnected": true
+  },
+  "limits": [
+    "Original intermittent sidebar bounce was not consistently reproduced; layoutRoot/layoutScroll mitigation is not a proven root-cause resolution.",
+    "Positive production administrator UI acceptance remains pending a fresh trusted Authentik login; role expiry was not bypassed.",
+    "Responsive admin acceptance used local compiled fixtures, not production physical mobile devices.",
+    "No new physical touch, OS reduced-motion or cross-engine acceptance.",
+    "Full startup recovery was not rehearsed.",
+    "No real financial, preference or provider-key writes were performed.",
+    "Existing unrelated design-source hashes and worktree edits were preserved."
+  ]
+}
