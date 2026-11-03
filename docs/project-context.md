@@ -6,6 +6,12 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-03
 ---
 
+## 来源选择器样式修正（2026-11-03，本地，未发布）
+
+线上只读复现Radix菜单viewport最小宽度叠加内距导致右侧裁切，Tailwind utilities覆盖专项选项内距/圆角及菜单阴影。修正仅作用于来源选择两项：触发器按规范使用#d1cfc5中性边线，键盘焦点留在控件内；菜单专项置于utilities之后，viewport按面板内部宽度，恢复12px菜单内距、8px选项角及指定阴影。原40px桌面与44px触摸下限、长选项换行和业务保存语义保持。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
+MFE构建、TypeScript和113文件/145locator零缺口通过；本地实际编译Host+MFE与独立站组件核对两项菜单，40px选项、16/8px角、对称13px含边线净空、无内部横溢，键盘待选/Enter/焦点恢复通过；360px编译Console菜单仍完整且页面无横溢。证据在忽略目录work/source-select-20261103/；本次仅本地修正，未写真实配置或发布生产，390px独立站iframe操作受浏览器工具限制，未宣称该项验收。
+
 ## 后台工作区双入口发布（2026-11-03）
 
 OpenStock源码`b592edc2380cb32ac8a67c5c3c46525b0062fe88`、Host`8c840bd9489280fbddf2cc2d1663340f4cdfcbd5`与canonical设计系统`187e9e3`已提交推送；OpenStock三个源码CI成功。独立站与Console发布后台静态标题/系统设置、来源控件和账户身份/常态外框，同时包含匿名登录提示居中、侧栏投影根隔离和黑卡绘制宽度拟合。Web `openstock-openstock:admin-b592edc`，OCI manifest `sha256:eab0219d60012a720c8234ca1ee31277375e11ee6cd905165d2f5baa5f3fa88a`、config `sha256:715c4ee6b2d9c120ad7b24ac6228007d532118b87ebc76df996b536db19c3cea`。Console当前`console-20261103-openstock-admin-a`、previous`console-20261103-sub2api-sf-a`；检测并行AI切换后重新以实时基线派生，1226manifest和其他应用1156文件原字节保持。只替换OpenStock Web，12容器healthy，其余11容器/三服务/.env/Mongo正式挂载保持，Adapter不变。

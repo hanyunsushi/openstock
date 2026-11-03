@@ -14,3 +14,6 @@ updated: 2026-11-03
 - guides/setup.md并行修改保持，不纳入本批提交；canonical来源摘要与Host审计/示范不全量改写。
 
 agent.md有效；文档只记录可复核事实。docs:sync/docs:check通过（25页/164内部链接），Host链接核对通过，完整恢复启动、物理触摸、OS低动态与其他引擎未新增验收。
+
+
+来源选择器增量：基准c08510d，app/globals.css中仅来源两项触发器与菜单专项修正，行为和权限不变。源码literal CSS/线上computed style证明utilities覆盖及viewport宽度问题；本地编译Console/独立站桌面与Console360px已核对。MFE/类型/locator通过；权威明确本次未发布和390px独立站iframe工具限制，保留前批生产证据与guides/setup.md并行修改。规范本身未改变，不修改canonical资产或其他选择器。
