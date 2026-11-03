@@ -2,3 +2,10 @@
 .openstock-content { display:flex; flex-direction:column; gap:20px; padding:28px 32px 48px; min-width:0; max-width:1600px; margin-inline:auto; }
 .openstock-portals { position:relative; z-index:1000; }
 @media(max-width:768px) { .openstock-content { gap:16px; padding:20px 12px 32px; } }
+
+/* 提示信息 / 嵌入认证：使用宿主顶栏下的正文视口居中，长文案与短屏仍可自然滚动。 */
+.openstock-content.openstock-sign-in {
+  min-height: var(--console-page-height, calc(100dvh - 64px));
+  justify-content: center;
+  padding-block: 24px;
+}

@@ -2,7 +2,7 @@ import {assetIdentity} from '@/lib/asset-identity';
 import glyphs from '@/components/icons/sf-glyphs.json';
 import type {NavigationItem} from '@/lib/navigation';
 import {isLogoPng,type ResolvedAssetLogo} from '@/lib/asset-logo';
-const icons={dashboard:'GridCircle',watchlist:'Bookmark',portfolio:'WalletBifold','portfolio-assets':'GaugeWithNeedle','portfolio-stocks':'ChartLineUptrendXyaxisCircle','portfolio-settings':'Gearshape'} as const;
+const icons={dashboard:'GridCircle',watchlist:'Bookmark',portfolio:'WalletBifold','portfolio-assets':'GaugeWithNeedle','portfolio-stocks':'ChartLineUptrendXyaxisCircle','portfolio-settings':'Gearshape','admin-system-settings':'Gearshape'} as const;
 const svg=Object.fromEntries(Object.entries(icons).map(([key,name])=>{
     const glyph=glyphs[name];
     return [key,`<svg viewBox="${glyph.viewBox}" fill="currentColor">${glyph.paths.map(path=>`<path d="${path.d}" fill="currentColor"/>`).join('')}</svg>`];

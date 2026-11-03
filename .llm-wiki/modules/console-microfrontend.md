@@ -1,6 +1,6 @@
 ---
 title: Console 原生 ESM 接入
-updated: 2026-10-30
+updated: 2026-11-03
 sources:
   - microfrontend/entry.tsx
   - microfrontend/actions.ts
@@ -29,6 +29,8 @@ sources:
 ## 菜单发布
 
 `workspaceNavigation` 在bootstrap与独立站共享递归菜单；`navigation-presentation.tsx` 本地化每层文字，主要功能及资产三子页图形发布SF SVG，已内嵌股票Logo以iconImage发布。股票子项只发布单行公司名；旧记录仅存代码时优先解析已知公司名称，不另加代码或第二行。Console只接受至多32768字符、严格PNG base64的数据URL，拒绝外部URL/SVG数据；图形进入导航快照且不改变授权。Host仅对OpenStock保留已发布的总览名称，并对自选股保留独立展开箭头：从其他页点击父项进入列表并展开，已在列表时再次点击父项收起/展开；其他项目的首页/分类行为不变。
+
+导航描述支持`group:true`静态分组；管理员分组仅由服务端有效声明发布，Host沿已有group合同呈现无展开动作的标题，并为系统设置叶子接入Gearshape真实默认/Fill配对。页面归属及权限见[数据源配置](data-source-settings.md)，触发器与账户身份显示合同见[前端设计](../guides/frontend-design.md)。
 
 ## HTTP 与认证边界
 

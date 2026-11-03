@@ -25,13 +25,14 @@ export async function GET() {
     }
 
     const [watchlist, initialStocks] = await Promise.all([getUserWatchlist(),searchStocks()]);
+    const isAdmin = hasActiveAuthentikAdminClaim(session.user.role, session.user.roleClaimExpiresAt);
     return NextResponse.json({
         authenticated: true,
-        isAdmin: hasActiveAuthentikAdminClaim(session.user.role, session.user.roleClaimExpiresAt),
+        isAdmin,
         username: session.user.name || session.user.email,
         locale,
-        user: { ...session.user, role: hasActiveAuthentikAdminClaim(session.user.role,session.user.roleClaimExpiresAt) ? 'admin' : 'user' },
+        user: { ...session.user, role: isAdmin ? 'admin' : 'user' },
         initialStocks,
-        navigation: workspaceNavigation(watchlist),
+        navigation: workspaceNavigation(watchlist,isAdmin),
     }, { headers: { 'Cache-Control': 'private, no-store' } });
 }

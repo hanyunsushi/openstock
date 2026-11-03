@@ -7,6 +7,7 @@ import { useReducedMotion } from '@/components/motion/useReducedMotion';
 import { usePathname } from 'next/navigation';
 import {
     LayoutDashboard,
+    Settings2 as Settings,
     PanelLeftClose,
     X,
 } from '@/components/icons';
@@ -17,6 +18,7 @@ import WatchlistBranch from './WatchlistBranch';
 import PortfolioBranch from './PortfolioBranch';
 
 type SidebarProps = {
+    isAdmin?: boolean;
     watchlist: { symbol: string; company: string; logo?:string }[];
     collapsed: boolean;
     mobile: boolean;
@@ -24,6 +26,7 @@ type SidebarProps = {
     onDismiss: () => void;
 };
 export default function Sidebar({
+    isAdmin=false,
     watchlist,
     collapsed,
     mobile,
@@ -36,7 +39,7 @@ export default function Sidebar({
     const collapseLabel = t(mobile ? 'Close menu' : collapsed ? 'Expand sidebar' : 'Collapse sidebar');
     return (
         <motion.aside
-            layoutScroll
+            layoutRoot
             className="sidebar"
             aria-label={t('Main navigation')}
             initial={false}
@@ -67,7 +70,9 @@ export default function Sidebar({
                         <X />
                     </button>
                 </div>
+                {/* 侧边栏 / 组件绘制动画：固定壳层隔离正文坐标，滚动补偿只绑定真实导航滚动区。 */}
                 <motion.nav
+                    layoutScroll
                     className="sidebar-navigation"
                     variants={reduce ? undefined : staggerVariants}
                 >
@@ -75,6 +80,7 @@ export default function Sidebar({
                     <SidebarList><Link data-testid="sidebar-dashboard" href="/dashboard" title={t('Overview')} aria-current={pathname==='/dashboard'?'page':undefined} className={cn('side-item',pathname==='/dashboard'&&'is-active')}><LayoutDashboard selected={pathname==='/dashboard'}/><SidebarLabel>{t('Overview')}</SidebarLabel></Link></SidebarList>
                     <PortfolioBranch collapsed={collapsed} onExpand={onCollapse}/>
                     <WatchlistBranch watchlist={watchlist} collapsed={collapsed} onExpand={onCollapse}/>
+                    {isAdmin&&<section aria-label={t('Administration')}><p className="side-label">{t('Administration')}</p><SidebarList><Link data-testid="sidebar-system-settings" href="/admin/data-sources" title={t('System settings')} aria-current={pathname==='/admin/data-sources'?'page':undefined} className={cn('side-item',pathname==='/admin/data-sources'&&'is-active')}><Settings selected={pathname==='/admin/data-sources'}/><SidebarLabel>{t('System settings')}</SidebarLabel></Link></SidebarList></section>}
                 </motion.nav>
                 <div className="sidebar-footer">
                     <div className="sidebar-footer-actions">

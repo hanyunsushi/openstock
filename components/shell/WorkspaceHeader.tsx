@@ -12,7 +12,7 @@ const PAGE_LABELS: Record<string, string> = {
     '/dashboard': 'Overview',
     '/watchlist': 'Watchlist',
     '/profile': 'Profile',
-    '/admin/data-sources': 'Data sources',
+    '/admin/data-sources': 'System settings',
     ...Object.fromEntries(PORTFOLIO_PAGES.map(page=>[page.path,page.label])),
     '/help': 'Help',
     '/api-docs': 'API docs',
@@ -77,7 +77,7 @@ export default function WorkspaceHeader({
                 </span>
                 <kbd className="kbd ml-auto">⌘ K</kbd>
             </button>
-            <WorkspaceActions user={user} onSignOut={async () => { await signOut(); router.push('/sign-in'); }} />
+            <WorkspaceActions user={user} isAdmin={user.role==='admin'} onSignOut={async () => { await signOut(); router.push('/sign-in'); }} />
         </header>
     );
 }

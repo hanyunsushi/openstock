@@ -69,10 +69,11 @@
   position: absolute; left: 24.7%; top: 44.3%; width: 3.1%; height: 6%;
   color: #a1a3a2; opacity: .65;
 }
-/* 数字展示：扩大右侧余额区域，常规金额4.2cqw；长金额按字符数缩放，保留完整数值。 */
+/* 数字展示：扩大右侧余额区域，常规金额4.2cqw；当前绘制金额按实测宽度缩放，数字过渡和多币种均保留完整数值。 */
 .golden-balance { position: absolute; right: 6.5%; top: 40%; width: 24%; display: grid; justify-items: center; gap: 1.5cqw; text-align: center; }
 .golden-balance > span { font-family: 'Inter', 'Resource Han Rounded CN', sans-serif; font-size: 2.4cqw; font-weight: 500; letter-spacing: .12em; color: #9b9fa1; }
-.golden-balance strong { display: block; max-width: 100%; font-family: 'Roboto', sans-serif; font-variant-numeric: tabular-nums; font-weight: 550; line-height: 1.25; letter-spacing: -.015em; white-space: nowrap; color: #dde1e3; text-shadow: 0 1px 1px #000; }
+.golden-balance strong { display: flex; justify-content: center; min-width: 0; width: 100%; max-width: 100%; overflow: hidden; font-size: 4.2cqw; font-family: 'Roboto', sans-serif; font-variant-numeric: tabular-nums; font-weight: 550; line-height: 1.25; letter-spacing: -.015em; white-space: nowrap; color: #dde1e3; text-shadow: 0 1px 1px #000; }
+.golden-balance-amount { display: block; flex: none; width: max-content; transform: scale(var(--golden-balance-scale, 1)); transform-origin: center; }
 .golden-edition { position: absolute; right: 9%; bottom: 11%; font-size: 1.25cqw; font-weight: 650; letter-spacing: .22em; color: #8d9092; }
 /* 组件绘制动画：保留 crd-ui 光标跟随，低强度反光避免洗白浮雕。 */
 .golden-card .crd__glare {

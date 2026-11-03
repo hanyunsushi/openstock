@@ -1,17 +1,20 @@
 ---
 title: 管理员数据源配置
-updated: 2026-11-01
+updated: 2026-11-03
 sources:
   - lib/data-source-settings.ts
   - lib/data-source-settings.server.ts
   - database/models/data-source-setting.model.ts
   - app/api/admin/data-sources/route.ts
   - components/views/DataSourcesView.tsx
+  - lib/navigation.ts
+  - app/api/microfrontend/bootstrap/route.ts
+  - __tests__/admin-navigation.test.ts
   - lib/ai-provider.ts
 ---
 # 管理员数据源配置
 
-个人设置提供数据源管理入口，独立站 `/admin/data-sources` 与 Console 共用页面。服务端每次读取与写入均检查有效期内的受信 Authentik 管理员 claim；客户端 role、菜单可见性不能授权。`GET/PUT /api/admin/data-sources` 和对应 microfrontend 入口均 private/no-store，PUT 还校验精确同源、输入大小与 revision 乐观锁。
+管理员从侧栏独立的“后台 → 系统设置”进入，个人设置不再提供该入口；后台是静态一级标题，没有路径、图标或展开动作。页面继续使用独立站 `/admin/data-sources` 与 Console 对应路由，共用数据源视图与业务接口。bootstrap及独立站壳层仅在受信Authentik管理员声明有效时发布入口和管理员显示身份。服务端每次读取与写入均检查有效期内的受信 Authentik 管理员 claim；客户端 role、菜单可见性不能授权。`GET/PUT /api/admin/data-sources` 和对应 microfrontend 入口均 private/no-store，PUT 还校验精确同源、输入大小与 revision 乐观锁。
 
 固定目录列出 Finnhub、行情适配器、Binance、Frankfurter/ECB、TradingView、Adanos、Gemini、MiniMax、Siray。美股报价可选自动、仅适配器或仅 Finnhub；自动保留已有备用校验，指定单一来源不会悄悄回退。A/HK 的检索、身份校验与自动来源合同保持。社交情绪可关闭，AI 主来源可选择，失败时从已配置的其他 AI 来源选择备用。模型及固定服务地址继续由既有服务端合同控制，不接受任意代理地址。
 

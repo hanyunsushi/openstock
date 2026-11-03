@@ -16,8 +16,9 @@ const resources = [
 ];
 
 // 顶栏 / 账户菜单：独立站和 Console 共用，菜单浮层归应用 portal 所有。
-export default function WorkspaceActions({ user, onSignOut }: {
+export default function WorkspaceActions({ user, isAdmin=false, onSignOut }: {
     user: { name?: string; email?: string };
+    isAdmin?: boolean;
     onSignOut: () => void | Promise<void>;
 }) {
     const { locale, setLocale, t } = useLocale();
@@ -55,7 +56,7 @@ export default function WorkspaceActions({ user, onSignOut }: {
         <DropdownMenu modal={false} open={open === 'account'} onOpenChange={value => { if (!pending) setOpen(value ? 'account' : ''); }}>
             <DropdownMenuTrigger asChild><button data-testid="topbar-account" className="chrome-btn account-trigger" aria-label={t('Account menu')} title={user.name || t('Profile')}><IdentityAvatar name={user.name ?? ''} /><UserRound selected={open === 'account'} /></button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="workspace-menu account-menu">
-                <DropdownMenuLabel className="account-summary"><strong>{user.name}</strong><span>{user.email}</span></DropdownMenuLabel>
+                <DropdownMenuLabel className="account-summary"><strong>{user.name}</strong><span>{user.email}</span><span data-testid="topbar-account-role" className="account-role">{t(isAdmin?'Administrator':'User')}</span></DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem data-testid="topbar-sign-out" disabled={pending} aria-busy={pending} onSelect={event => { event.preventDefault(); void leave(); }}>
                     {pending ? <LoadingIndicator small /> : <LogOut />}{t('Sign out')}

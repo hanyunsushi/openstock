@@ -1,6 +1,6 @@
 ---
 title: 前端设计与组件合同
-updated: 2026-11-02
+updated: 2026-11-03
 sources:
   - app/globals.css
   - app/fonts.css
@@ -9,6 +9,7 @@ sources:
   - components/shell/SidebarMotion.tsx
   - components/motion/PageTransition.tsx
   - lib/loading-region.ts
+  - lib/fit-card-balance.ts
   - components/motion/FollowingSurface.tsx
   - components/motion/AnimatedNumber.tsx
   - components/RefreshButton.tsx
@@ -39,6 +40,8 @@ sources:
   - components/CompanyLogo.tsx
   - components/Notice.tsx
   - components/shell/WatchlistBranch.tsx
+  - microfrontend/entry.tsx
+  - microfrontend/style.css
 ---
 # 前端设计与组件合同
 
@@ -48,7 +51,7 @@ sources:
 
 `app/globals.css` 管理语义变量和共享类。页面为白底；`.hatch` 是浅灰一级展示模块，内部 `.card` / `.bento-tile` 为白色二级内容；三级独立内容使用 `--surface-depth-3`。透明布局容器不计模块深度。普通卡片常态无边框/阴影，可跳转行情卡悬浮仅增加中性阴影。
 
-资产数据页的 `PortfolioAssetCard` 为用户指定的实体卡材质例外，替换摘要左侧旧总额文字。桌面宽360px，窄屏等比缩小，统计与刷新可换至下一行；不改变其他展示卡片的表面。`crd-ui@0.13.2` display 模式提供光标倾斜与低强度反光，React portal 管理正面图形，卸载销毁实例。墨黑钛金属、三边雕刻、金毛浮雕、Kreeper & Co 字样及 #0088FF 姓名保留已确认构图；姓名来自当前会话，余额绑定原总资产与货币格式。品牌用 Fraunces，数字用 Roboto；金额与设计系统同用4.2cqw常规字号（360px卡面15.12px）、550字重与提亮金属字色，右侧24%区域保留长金额缩放，未知显示—。雕刻/纹理为可重建 SVG，浮雕为 WebP，由 Next/Vite 打包且在 MFE 中保持样式作用域。触屏保留纵向滚动，减少动态停止过渡；来源与 MIT 声明见 `docs/licenses/golden-card-notice.md`。
+资产数据页的 `PortfolioAssetCard` 为用户指定的实体卡材质例外，替换摘要左侧旧总额文字。桌面宽360px，窄屏等比缩小，统计与刷新可换至下一行；不改变其他展示卡片的表面。`crd-ui@0.13.2` display 模式提供光标倾斜与低强度反光，React portal 管理正面图形，卸载销毁实例。墨黑钛金属、三边雕刻、金毛浮雕、Kreeper & Co 字样及 #0088FF 姓名保留已确认构图；姓名来自当前会话，余额绑定原总资产与货币格式。品牌用 Fraunces，数字用 Roboto；金额与设计系统同用4.2cqw常规字号（360px卡面15.12px）、550字重与提亮金属字色，右侧24%区域通过`fitCardBalance`对当前绘制文字实测缩放，保留1px余量；监听数字动画、容器及字体变化，卸载断开全部监听。长金额不再按目标字符串长度推断字号，完整金额同时保留title；未知显示—。雕刻/纹理为可重建 SVG，浮雕为 WebP，由 Next/Vite 打包且在 MFE 中保持样式作用域。触屏保留纵向滚动，减少动态停止过渡；来源与 MIT 声明见 `docs/licenses/golden-card-notice.md`。
 
 设计系统共享入口为 `kreeper-first-design-system/references/golden-asset-card.md`：`assets/utils/golden-asset-card.ts`提供框架无关工厂，`GoldenAssetCard.vue`与`GoldenAssetCardReact.tsx`共用材质/资源，业务只传姓名和已格式化余额。OpenStock当前仍使用上述业务集成，未因规范收录替换账户绑定。共享加载位置由`assets/utils/loading-region.ts`和`use-loading-position-react.ts`提供；Vue的`page-loading.ts`也以稳定滚动视口而非异步内容高度计算中心。完整示范的`#golden-card`和`#motion`分别展示卡面状态及内容变高时的定位；这些共享实现不读取真实资产或身份。
 
@@ -67,6 +70,10 @@ sources:
 侧栏配色复核证据在 `work/design-review/sidebar-colors-20261029/`：1167px桌面实测白底、正文/辅助/图标状态色、中性共享面和品牌/顶栏同材质；264/72px展开与收起、35.5px中线通过。390px手机300px抽屉使用同一白底/品牌合同，选股后关闭，无文档横向溢出。合成fixture不代表生产或真实行情验收。
 
 `WorkspaceActions` 将资源、语言、身份与退出统一放到顶栏，侧栏 footer 只留折叠按钮。独立站由 WorkspaceHeader 承载；Console 挂入宿主 topbarTarget，不创建额外壳层。Radix 下拉支持键盘、Escape/外部关闭和焦点回归，浮层使用 ApplicationRuntime.portal；退出请求防重入，独立站失败保留重试反馈。账户展示字段不参与授权。
+
+账户触发器常态具有完整1px中性外框、12px圆角和透明玻璃底，32px高（触摸沿44px合同）；悬浮/展开只改变中性底色与图形色，300ms过渡不改变几何。账户菜单在姓名、邮箱下显示管理员/用户标签；独立站使用服务端已按声明有效期归一的role，嵌入使用bootstrap.isAdmin，不根据姓名或邮箱推断身份。
+
+系统设置沿用受保护路由，在侧栏显示独立静态“后台”分组与普通32px“系统设置”叶子，不放入个人设置，也不新增第二套侧栏。叶子使用真实Gearshape/GearshapeFill，选中才Fill。来源选择复用Radix Select及应用portal：18px触发器、中性打开边界、16px白色菜单、40px选项、单一中性待选面、隐藏勾选图形；长选项自然换行，面板受视口约束。社交情绪复选框沿历史系列的16px蓝色圆点合同，原多选与保存语义保持。
 
 `.btn` / `.icon-btn` 为 32px 桌面、44px coarse pointer 命中；普通按钮白面中性1px边界，悬浮使用灰色高亮、固定边界；强调按钮蓝面白字，悬浮以84%品牌蓝混合16%白色提亮，外圈从1px过渡到2px。底色与外圈均300ms ease进出，移开恢复，无整体位移/缩放，普通鼠标焦点不锁住悬浮态。填写框白面18px角、焦点蓝色内边线；国家选择使用 Radix/cmdk 原有弹层，投资偏好是原生互斥 radio，保留方向键、name/value 和表单验证。
 
@@ -110,7 +117,7 @@ sources:
 
 侧栏由 `framer-motion@14.3.0` 执行共享 layoutId 投影、Presence 与父子 variants；每个列表有独立悬浮面和选中面。共享面使用360/32/0.6弹簧，悬浮透明度/6px模糊包装与投影分层。isolation 位于整个列表，行不独立建立堆叠上下文；所有文字链接 z-index 2 高于移动面的1，退出 variants 从 Presence 当前 custom 读取是否还有活动目标，避免快速跨行与离开时遮字/闪烁。
 
-真实 motion.aside 独占264↔72px宽度动画，使用200ms ease-out；壳层 grid 使用 auto 列，不叠加另一套CSS宽度动画。父级content→单一nav错峰节点→文字保持同一variants树；展开文字从x=-20/opacity=0恢复，延迟20ms、逐项30ms。桌面普通行高32px、2px间隙，触摸命中44px，自选子项同样32px单行，触摸命中44px。品牌与footer固定，导航单独滚动；折叠隐藏自选列表，展开保留完整文字。
+真实motion.aside设layoutRoot隔离正文滚动坐标；layoutScroll仅绑定实际滚动的motion.nav，导航关闭滚动锚定并隔离滚动链。motion.aside独占264↔72px宽度动画，使用200ms ease-out；壳层 grid 使用 auto 列，不叠加另一套CSS宽度动画。父级content→单一nav错峰节点→文字保持同一variants树；展开文字从x=-20/opacity=0恢复，延迟20ms、逐项30ms。桌面普通行高32px、2px间隙，触摸命中44px，自选子项同样32px单行，触摸命中44px。品牌与footer固定，导航单独滚动；折叠隐藏自选列表，展开保留完整文字。
 
 footer桌面高64px、顶部1px分界，19px/16px/12px内距；使用完整宽度32px高的折叠按钮，18×20px图标槽与16px真实SF ChevronLeftCircle/Fill，图形旋转300ms。折叠横向内距8px并仅显示图形；触摸footer高76px、按钮44px。移动抽屉显示“关闭菜单”，执行关闭与焦点回归。来源及修改声明在 `docs/licenses/sidebar-motion-notice.txt` 和 `QINGZHOU-LICENSE.txt`，不改变上游项目整体许可证。
 
@@ -153,6 +160,8 @@ TradingView 使用官方浅色参数与蓝色趋势线，仍为第三方 iframe�
 方向箭头沿设计系统例外保留Lucide单变体几何，不加外圈或切Fill；侧栏footer仍使用SF圆形方向配对。GitHub品牌沿用Ionicons logo-github原图与MIT许可。OpenStock主Logo与favicon沿用户要求共用Console的Kreeper资源，保持OpenStock应用名称；企业Logo属于数据品牌图形，不使用功能SF符号代替。映射和第三方条款在 `docs/licenses/sf-symbols-mapping.json`、`SF-SYMBOLS-NOTICE.md`、`LUCIDE-LICENSE.txt`、`IONICONS-LICENSE.txt`。Apple图形条款独立于封装MIT许可，尚未确立跨平台发布权；本次用户授权部署不视为图形授权证明。
 
 Console 只接共享正文和独立作用域的应用顶栏操作；不创建第二套侧栏/顶栏。资源包需连同 `fonts/` 一起安装，并保持 `CONSOLE_MFE_ASSET_BASE` 的版本路径。样式隔离与生命周期见 [Console 接入](../modules/console-microfrontend.md)。
+
+匿名访问受保护路由时，`App` 为正文增加 `.openstock-sign-in`，登录提示整体在宿主顶栏下的可用正文区域水平、垂直居中。最小高度优先读取宿主 `--console-page-height`，未提供时使用 `calc(100dvh - 64px)`；上下留白对称为24px，短屏允许自然滚动，不固定提示高度或裁切错误信息。仅改变布局，保留原登录按钮与认证流程；公开资源页和已登录页面不应用此居中规则。
 
 本批真实双入口及动态A股/华安ETF标识验收与运行产物见[标识发布回执](logos-release-20261030.json)。
 

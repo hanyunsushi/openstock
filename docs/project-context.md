@@ -3,8 +3,28 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-11-02
+updated: 2026-11-03
 ---
+
+## 后台系统设置与账户菜单（2026-11-03，本地修正，未发布）
+
+按用户要求将数据源管理入口移到独立“后台 → 系统设置”，后台为无展开动作的一级标题，个人设置移除旧入口；独立站和Console保持原后台路径。两项来源下拉与情绪复选框采用现有设计合同，账户按钮常态具有完整外框，账户菜单显示服务端有效声明确认的管理员/用户身份。业务合同归[数据源配置](../.llm-wiki/modules/data-source-settings.md)，视觉归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
+328应用测试/4跳过、TypeScript、定向lint、前端索引零缺口、Next/MFE及Host类型/测试/构建通过；新增bootstrap身份/菜单回归覆盖过期声明。实际本地编译Host+MFE与独立站组件核对静态标题、个人/系统路由、两种身份标签、键盘下拉和合成保存；360px嵌入与390px独立站无横溢，手机键盘抽屉导航正常。截图/构建材料在本机忽略目录`work/admin-ui-20261103/`；没有真实配置/凭据写入或生产发布，未新增物理触摸/其他引擎验收。此前未提交修正保留。
+
+## Console匿名登录提示居中（2026-11-03，本地修正，未发布）
+
+匿名受保护页面的登录提示在顶栏下正文区域居中，公开资源和已登录页面不变；实现合同归[前端设计](../.llm-wiki/guides/frontend-design.md)。MFE构建、类型、定向lint和前端索引通过；编译MFE本地合成宿主1280×720与360×800提示中心误差0、无横溢，390×300短屏自然滚动；合成登录失败提示可见、按钮可重试，帮助页排除居中。证据位于本机忽略目录`work/sign-in-center-20261103/`，未改认证权限、未写真实账户或部署生产。
+
+## 管理员身份诊断（2026-11-03，只读核对）
+
+生产Authentik的`authentik Admins`组当前成员为登录名akadmin、显示名Hinaw，激活且is_superuser为true；OpenStock同名用户仍存role=admin，但roleClaimExpiresAt为2026-11-01T16:25:04Z（北京时间11月2日00:25:04），核对时已过期。配置group=authentik Admins、claim=groups匹配，未更改组、权限或会话。当前应用只在OIDC回调写入role/ID-token exp，没有后台续验；有效登录状态与管理员声明期限不同，过期会由bootstrap/个人设置/requireAdmin一致降为非管理员。退出OpenStock后重新经Authentik登录可重新取得声明，单纯刷新不续期；自动续验未实现，不可通过移除期限校验来绕过。代码合同归[认证与数据库](../.llm-wiki/modules/auth-database.md)。
+
+## 侧栏坐标隔离与黑卡金额拟合（2026-11-02，本地修正，未发布）
+
+独立站发现layoutScroll误绑aside而非真实nav，已移到nav并给aside增加layoutRoot；Console sticky MotionRail同步独立投影根，保留原宽度、共享悬浮、子菜单与错峰。普通/长菜单滚动切页尚未稳定复现用户原始偶发回弹，不能断言已定位唯一根因；修正后本地独立站444帧、Console277帧侧栏纵向坐标变化0。浏览器合成正文滚动与菜单滚动、资产/设置/股票切换和收起均检查，生产仅只读查看，未改线上代码。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)。
+
+金额确有可复现缺陷：目标变短即放大字号，旧值动画尚在，合成6币种/360及280px卡宽最大越界117.64px；静态三位小数币种也有约0.26px误差。改按当前绘制宽度拟合并留1px余量，数字动画、字体加载与容器变化均重新测量，卸载清理监听；长数、负数和长→短过渡逐帧均零越界，不截币种或小数。扩展8币种（含阿拉伯数字/RTL）、16组卡面、零与未知也通过。canonical工厂、React/Vue共享样式和5191示范同步；326应用测试/4跳过、49Host、3项新增宽度/字体/卸载回归、项目/Host/共享类型及MFE/Host/示范构建通过。验证材料在本机忽略目录`work/sidebar-stability-20261102/`；原生产仍以下方556a75c发布回执为准。
 
 ## 金毛黑卡、稳定点阵与余额放大（2026-11-02，已发布）
 

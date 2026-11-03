@@ -107,6 +107,7 @@ export default function AppShell({
             >
                 <Sidebar
                     watchlist={watchlist}
+                    isAdmin={user.role==='admin'}
                     collapsed={collapsed && desktop}
                     mobile={!desktop}
                     onCollapse={() => setCollapsed((value) => !value)}

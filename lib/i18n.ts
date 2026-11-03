@@ -2,6 +2,8 @@ export type Locale = 'en' | 'zh-CN';
 export const LOCALE_COOKIE = 'openstock-locale';
 
 const ZH: Record<string, string> = {
+    'Administration': '后台',
+    'System settings': '系统设置',
     "Administrator settings": "管理员设置",
     "Manage shared data providers and API credentials": "管理全站数据源与 API 凭据",
     "Filter chart series": "筛选图表系列",

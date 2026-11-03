@@ -89,7 +89,7 @@ function Page({path,session}:{path:string;session:Session}) {
     const url=new URL(path,'https://openstock.invalid');
     const Resource=resourcePages[url.pathname];
     if(Resource) return <Resource/>;
-    if(!session.authenticated) return <div className="empty-state"><h1>{t('Sign in to OpenStock')}</h1><p>{t('Continue with your Authentik account.')}</p><AuthentikSignInButton/></div>;
+    if(!session.authenticated) return <div className="empty-state" data-testid="openstock-sign-in-state"><h1>{t('Sign in to OpenStock')}</h1><p>{t('Continue with your Authentik account.')}</p><AuthentikSignInButton/></div>;
     if(url.pathname==='/dashboard') {
         const market=getMarket(url.searchParams.get('market')??undefined);
         return <DashboardView market={market} pulse={<Pulse key={market.id} market={market}/>}/>;
@@ -105,7 +105,8 @@ function Page({path,session}:{path:string;session:Session}) {
 function App({session,context,path,register}:{session:Session;context:Context;path:string;register:(handler:(key:string)=>void)=>void}) {
     const {locale,t,setLocale}=useLocale();
     const apiPrefix=useApiPrefix();
-    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(PORTFOLIO_PAGES.find(page=>page.path===path.split('?')[0])?.label??({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/admin/data-sources':'Data sources','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
+    const signInRequired=!session.authenticated&&!resourcePages[path.split(/[?#]/)[0]];
+    const title=path.startsWith('/stocks/')?decodeURIComponent(path.split('/')[2]):t(PORTFOLIO_PAGES.find(page=>page.path===path.split('?')[0])?.label??({'/dashboard':'Markets','/watchlist':'Watchlist','/profile':'Profile','/admin/data-sources':'System settings','/portfolio':'My assets'} as Record<string,string>)[path.split('?')[0]]??'OpenStock');
     useEffect(()=>{
         context.onSession?.({authenticated:session.authenticated,isAdmin:session.isAdmin,username:session.username});
         context.onHeader?.({mounted:true,title,ready:true});
@@ -122,9 +123,9 @@ function App({session,context,path,register}:{session:Session;context:Context;pa
     const signIn=async()=>{const value=await request<{url:string}>('/sign-in',{method:'POST'});window.location.assign(value.url);};
     return <>
         {context.topbarTarget&&createPortal(<div className="console-openstock-surface openstock-topbar-actions">
-            {session.authenticated?<WorkspaceActions user={{name:session.user?.name || session.username,email:session.user?.email}} onSignOut={()=>{window.dispatchEvent(new CustomEvent('console-session-action',{detail:{project:'openstock',key:'logout'}}));}}/>:<button data-testid="openstock-topbar-sign-in" className="console-topbar-action" onClick={()=>void signIn()}><LogIn size={17}/><span>{t('Sign in with Authentik')}</span></button>}
+            {session.authenticated?<WorkspaceActions user={{name:session.user?.name || session.username,email:session.user?.email}} isAdmin={session.isAdmin} onSignOut={()=>{window.dispatchEvent(new CustomEvent('console-session-action',{detail:{project:'openstock',key:'logout'}}));}}/>:<button data-testid="openstock-topbar-sign-in" className="console-topbar-action" onClick={()=>void signIn()}><LogIn size={17}/><span>{t('Sign in with Authentik')}</span></button>}
         </div>,context.topbarTarget)}
-        <div className="openstock-content" lang={locale}><PageTransition routeKey={path.split('?')[0]}><Page path={path} session={session}/></PageTransition></div>
+        <div className={`openstock-content${signInRequired?' openstock-sign-in':''}`} lang={locale}><PageTransition routeKey={path.split('?')[0]}><Page path={path} session={session}/></PageTransition></div>
         {session.authenticated&&<SearchCommand initialStocks={session.initialStocks??[]}/>}
         <Toaster theme="light"/>
     </>;
@@ -151,7 +152,7 @@ export async function mount(container:HTMLElement,context:Context) {
         const a=event.target instanceof Element?event.target.closest('a'):null;
         if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.target==='_blank')return;
         const url=new URL(a.href,location.href);
-        if(url.origin!==location.origin||!/^\/(dashboard|stocks|watchlist|portfolio|profile|help|about|terms|api-docs)(\/|$)/.test(url.pathname))return;
+        if(url.origin!==location.origin||!/^\/(dashboard|stocks|watchlist|portfolio|profile|admin|help|about|terms|api-docs)(\/|$)/.test(url.pathname))return;
         event.preventDefault();navigate(url.pathname+url.search+url.hash);
     };
     container.addEventListener('click',onClick);

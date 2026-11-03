@@ -5,6 +5,7 @@ import {createPortal} from 'react-dom';
 import {createCard,type CardInstance} from 'crd-ui';
 import {useLocale} from '@/components/LocaleProvider';
 import AnimatedNumber from '@/components/motion/AnimatedNumber';
+import {fitCardBalance} from '@/lib/fit-card-balance';
 import 'crd-ui/styles.css';
 import './golden-card.css';
 
@@ -12,6 +13,7 @@ import './golden-card.css';
 export default function PortfolioAssetCard({name,value,format}:{name:string;value:number|null;format:(value:number)=>string}) {
     const mount=useRef<HTMLDivElement>(null);
     const instance=useRef<CardInstance|null>(null);
+    const balanceBox=useRef<HTMLElement|null>(null),balanceAmount=useRef<HTMLSpanElement|null>(null);
     const [front,setFront]=useState<HTMLElement|null>(null);
     const {t}=useLocale();
     const chipId=useId();
@@ -23,6 +25,9 @@ export default function PortfolioAssetCard({name,value,format}:{name:string;valu
         setFront(card.element.querySelector<HTMLElement>('.crd__front'));
         return()=>{instance.current=null;card.destroy();};
     },[]);
+    useLayoutEffect(()=>{
+        if(front&&balanceBox.current&&balanceAmount.current)return fitCardBalance(balanceBox.current,balanceAmount.current);
+    },[front]);
     useEffect(()=>{
         instance.current?.update({name});
         instance.current?.element.setAttribute('aria-label',`Kreeper & Co · ${name} · ${t('Total assets')}: ${label}`);
@@ -42,8 +47,10 @@ export default function PortfolioAssetCard({name,value,format}:{name:string;valu
             {/* 数字展示：与页面其余资产共用计价格式；未知不补零。 */}
             <div className="golden-balance" data-testid="portfolio-card-balance">
                 <span>{t('Balance')}</span>
-                <strong style={{fontSize:`${Math.min(4.2,48/Math.max(1,label.length))}cqw`}}>
-                    {value==null?'—':<AnimatedNumber value={value} format={format}/>}
+                <strong ref={balanceBox} title={label}>
+                    <span ref={balanceAmount} className="golden-balance-amount">
+                        {value==null?'—':<AnimatedNumber value={value} format={format}/>}
+                    </span>
                 </strong>
             </div>
             <div className="golden-edition">CENTURION</div>
