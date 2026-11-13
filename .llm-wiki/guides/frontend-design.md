@@ -196,3 +196,9 @@ circle-v2保留既有来源与同一内容适配规则；透明底且85%以上�
 持仓复选框保留原生checkbox语义，16px圆形/6px白内点、200ms圆内过渡、键盘outline、44px触摸命中。观测提示区独立grid，12px项间距/16px上距；信息和警告采用15%语义浅底、SF真实Fill反馈图形、中性正文、18px圆角，无边框或阴影。控件/图表只改呈现，不改变收益与缺失数据定义。
 
 侧栏唯一导航和子页SF图形的生产验证见[导航修正回执](sidebar-navigation-release-20261102.json)。
+
+## 透明磨砂顶栏
+
+`app/globals.css`在业务`.topbar`局部覆盖`--topbar-surface:transparent`，保留22px模糊、64px和原分割线；不支持滤镜时使用`--page`。侧栏品牌、营销公共Header与账户控件的独立表面保持，既有MFE动作组根scope修复保留。
+
+共用材质合同由`kreeper-first-design-system/references/topbar.md`维护；源码/浏览器与发布状态分别由[项目权威](../../agent.md)记录。
