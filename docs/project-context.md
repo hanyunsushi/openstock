@@ -6,6 +6,14 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-03
 ---
 
+## 透明磨砂顶栏（2026-11-13，已发布）
+
+源码`7269005`，独立镜像`frosted-20261113:openstock`及Console MFE均上线。328项Vitest、类型检查、适配器32项和生产A/HK只读行情通过，4项测试跳过。Web容器健康，Mongo卷及适配器image/ID/挂载保持；适配器在一致性备份窗口恢复启动，不能说本轮未重启。较早的MFE动作组根scope局部dirty修复未夹带到该源码检查点。
+
+实现合同归[对应模块](../.llm-wiki/guides/frontend-design.md)，本地视觉证据位于`/Users/hinaw/console-kreeper/output/frosted-sync-20261113/`；共享运行与保留明细归[Console回执](/Users/hinaw/console-kreeper/.llm-wiki/guides/frosted-release-20261113.json)。发布前一致性恢复点及当前源码/增量在`~/.local/share/oci-recovery/20261113-frosted/`私有保存。没有新增生产已登录完整业务、物理触摸、其他引擎或完整恢复启动演练验收；CodeGraph MCP不可用。
+
+
+
 ## 来源选择器双入口发布（2026-11-03）
 
 线上只读复现Radix菜单viewport最小宽度叠加内距导致右侧裁切，Tailwind utilities覆盖专项选项内距/圆角及菜单阴影。修正仅作用于来源选择两项：触发器按规范使用#d1cfc5中性边线，键盘焦点留在控件内；菜单专项置于utilities之后，viewport按面板内部宽度，恢复12px菜单内距、8px选项角及指定阴影。原40px桌面与44px触摸下限、长选项换行和业务保存语义保持。实现归[前端设计](../.llm-wiki/guides/frontend-design.md)。

@@ -199,6 +199,8 @@ circle-v2保留既有来源与同一内容适配规则；透明底且85%以上�
 
 ## 透明磨砂顶栏
 
-`app/globals.css`在业务`.topbar`局部覆盖`--topbar-surface:transparent`，保留22px模糊、64px和原分割线；不支持滤镜时使用`--page`。侧栏品牌、营销公共Header与账户控件的独立表面保持，既有MFE动作组根scope修复保留。
+`app/globals.css`在业务`.topbar`局部覆盖`--topbar-surface:transparent`，保留22px模糊、64px和原分割线；不支持滤镜时使用`--page`。侧栏品牌、营销公共Header与账户控件的独立表面保持，较早MFE动作组根scope修复仍为独立本地dirty变更，未夹带到本次磨砂发布。
 
 共用材质合同由`kreeper-first-design-system/references/topbar.md`维护；源码/浏览器与发布状态分别由[项目权威](../../agent.md)记录。
+
+发布身份、回滚和生产验收边界由[项目权威](../../agent.md)与[共享回执](/Users/hinaw/console-kreeper/.llm-wiki/guides/frosted-release-20261113.json)维护，不能把CSS夹具视作已登录业务验收。

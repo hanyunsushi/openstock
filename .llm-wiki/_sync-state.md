@@ -10,3 +10,7 @@ updated: 2026-11-03
 本地编译独立站/Console桌面及Console360px菜单核对通过，390px独立站iframe受工具限制；生产管理员声明过期，拒绝/回设置正确，不宣称正向生产菜单验收，不绕过期限或写真实配置。原侧栏偶发回弹未稳定复现，无新增根除结论。
 
 guides/setup.md并行修改保持，不纳入本批提交；canonical规范未更改，Host审计/示范与其他发布文档保持。agent.md软链接有效，权威只读导出与Wiki按实际文档检查同步。
+
+## 透明磨砂发布同步
+
+Doc Impact Map：磨砂材质/范围归对应设计模块；发布身份、恢复与未验范围归agent.md；六应用共享脱敏回执在Console Wiki。核对源提交、暂存和dirty边界，仅同步本批发布；无关源码/文档保持。CodeGraph MCP不可用。六仓118份Markdown/1668处本地链接、JSON、authority软链及diff检查通过；OpenStock官方docs:sync/docs:check通过（25页/173内部链接）。证据归Console `output/frosted-release-20261113/docs-lint.json`。
