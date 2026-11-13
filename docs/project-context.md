@@ -3,8 +3,12 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-11-03
+updated: 2026-11-13
 ---
+
+## 独立域名优选接入（2026-11-13）
+
+`stock.kreeper.cc`已切DNS-only CNAME到现有edge，SaaS主机名/证书均Active，专用Proxied回退为`stock-oci.kreeper.cc.cd`，最低TLS1.2、DCV委派与ownership验证齐全。公共解析、正式Host/SNI、页/健康与JS/CSS摘要通过；配置和测量边界归[共享路由指南](/Users/hinaw/console-kreeper/.llm-wiki/guides/cloudflare-optimized-routing.md)及[回执](/Users/hinaw/console-kreeper/.llm-wiki/guides/managed-edge-routing-20261113.json)。应用镜像/业务数据/认证配置和进程保持，website不改。回滚只恢复本批私有备份的原Proxied Tunnel CNAME，不覆盖共享Tunnel后续变更；无三网提速或新增生产已登录完整业务验收。
 
 ## 透明磨砂顶栏（2026-11-13，已发布）
 

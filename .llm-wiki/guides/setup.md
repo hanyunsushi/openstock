@@ -26,3 +26,7 @@ NEXT_PUBLIC_OPENSTOCK_DATA_MODE 由 Compose build arg 固化；配置值应与�
 - [验证](testing.md)
 - [API](../apis/market-data.md)
 - [个人组合账户](../modules/personal-portfolio.md)
+
+## SaaS优选路由
+
+正式域名采用DNS-only edge入口；每站custom origin、Host保留、证书续订、切换与回滚顺序由[Console路由指南](/Users/hinaw/console-kreeper/.llm-wiki/guides/cloudflare-optimized-routing.md#独立股票营销与身份入口)统一维护。应用自己的Origin/issuer/callback及权限不跟随回退域名改写；运行身份和验收边界见[项目权威](../../agent.md)。
