@@ -1,0 +1,284 @@
+{
+  "dateAsiaShanghai": "2026-11-23",
+  "publicOrigin": "https://stock.kreeper.cc",
+  "build": {
+    "tag": "openstock-openstock:route-bda6113",
+    "candidateImage": "sha256:7d6f65045fd102cf47080babc6f7eb127861896fe3a6aeff501d31822c7adc06",
+    "repoDigests": [
+      "openstock-openstock@sha256:7d6f65045fd102cf47080babc6f7eb127861896fe3a6aeff501d31822c7adc06"
+    ],
+    "sourceCommit": "bda6113a765a4aac70e6a590d08afe3a4ca09d29",
+    "sourceManifestSha256": "09a35b005c7adbb0a48c9885cd3e4a25add9265aaeb1e1f57ea4de84df01cb9d",
+    "sourceFiles": 451,
+    "changedSourceFiles": [
+      ".llm-wiki/_index.md",
+      ".llm-wiki/_schema.md",
+      ".llm-wiki/_sync-state.md",
+      ".llm-wiki/guides/admin-workspace-release-20261103.json",
+      ".llm-wiki/guides/frontend-design.md",
+      ".llm-wiki/guides/setup.md",
+      ".llm-wiki/guides/source-selector-release-20261103.json",
+      ".llm-wiki/modules/console-microfrontend.md",
+      "components/motion/PageTransition.tsx",
+      "docs/project-context.md",
+      "scripts/verify-microfrontend.mjs"
+    ],
+    "overlaySha256": "1703ef41d6466618ffcbe3f33d3fbbae5639c46e25d062025cf09a354c539846",
+    "baseImage": "sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+    "platform": "linux/arm64",
+    "buildId": "ReA71Rx3_PSyhs7bYqHUR",
+    "pageTransitionSha256": "3ff057a58331fd290557afae35bdc7b88646c2bf835af63f2ef887f376fdf597",
+    "next": "15.5.28",
+    "product": "0.1.0"
+  },
+  "candidatePreflight": {
+    "candidateImage": "sha256:7d6f65045fd102cf47080babc6f7eb127861896fe3a6aeff501d31822c7adc06",
+    "revision": "bda6113a765a4aac70e6a590d08afe3a4ca09d29",
+    "sourceSha256": "09a35b005c7adbb0a48c9885cd3e4a25add9265aaeb1e1f57ea4de84df01cb9d",
+    "isolatedSmoke": {
+      "/about": 200,
+      "/help": 200,
+      "/sign-in": 200,
+      "/dashboard": 307,
+      "/api/portfolio": 401
+    },
+    "originBefore": {
+      "/": 200,
+      "/about": 200,
+      "/help": 200,
+      "/api-docs": 200,
+      "/sign-in": 200,
+      "/dashboard": 307,
+      "/api/portfolio": 401,
+      "/api/quotes": 401
+    },
+    "rollbackReference": "frosted-20261113:openstock",
+    "rollbackImage": "sha256:8175edea52d4932e7da5e1b42cc501f258a42d426730162afb6e061fda29370a"
+  },
+  "activation": {
+    "status": "active",
+    "sourceCommit": "bda6113a765a4aac70e6a590d08afe3a4ca09d29",
+    "image": "sha256:7d6f65045fd102cf47080babc6f7eb127861896fe3a6aeff501d31822c7adc06",
+    "sourceManifestSha256": "09a35b005c7adbb0a48c9885cd3e4a25add9265aaeb1e1f57ea4de84df01cb9d",
+    "oldImage": "sha256:8175edea52d4932e7da5e1b42cc501f258a42d426730162afb6e061fda29370a",
+    "rollbackReference": "frosted-20261113:openstock",
+    "otherRollbacks": [
+      "openstock-openstock:rollback-20261103T045431Z",
+      "openstock-openstock:rollback-20261103T030051Z"
+    ],
+    "newContainer": "4605f7eae0cdb5d00123981331e1d635fccf2ffa4a0523701485b43974dc608f",
+    "healthy": true,
+    "restartCount": 0,
+    "nextBuildId": "ReA71Rx3_PSyhs7bYqHUR",
+    "recoveryPoint": "/home/ubuntu/oci-recovery/openstock/20261122T173537Z",
+    "recoveryManifestSha256": "c06db1fe36b852d31ecfd096afbe279158c1846cbd1772b49981359b060faeb2",
+    "otherContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "unchangedComposeAndEnv": true,
+    "consoleReleaseUnchanged": "console-20261123-route-a",
+    "originRoutes": {
+      "/": 200,
+      "/about": 200,
+      "/help": 200,
+      "/api-docs": 200,
+      "/sign-in": 200,
+      "/dashboard": 307,
+      "/api/portfolio": 401,
+      "/api/quotes": 401
+    },
+    "originAssets": 25
+  },
+  "runtimeRecheck": {
+    "liveImage": "sha256:7d6f65045fd102cf47080babc6f7eb127861896fe3a6aeff501d31822c7adc06",
+    "health": "healthy",
+    "restarts": 0,
+    "containersHealthy": 12,
+    "servicesUnchanged": 3,
+    "console": "console-20261123-route-a",
+    "rollbacks": {
+      "frosted-20261113:openstock": "sha256:8175edea52d4932e7da5e1b42cc501f258a42d426730162afb6e061fda29370a",
+      "openstock-openstock:rollback-20261103T045431Z": "sha256:eab0219d60012a720c8234ca1ee31277375e11ee6cd905165d2f5baa5f3fa88a",
+      "openstock-openstock:rollback-20261103T030051Z": "sha256:eb72cd196b78803c9681bee06eaca2536956a0a7d9aebe72d8e4008310c5a146"
+    }
+  },
+  "tests": {
+    "vitestPassed": 328,
+    "vitestSkipped": 4,
+    "adapterPassed": 32,
+    "typescript": "passed",
+    "frontendLocators": 145,
+    "frontendLocatorGaps": 0
+  },
+  "publicHttp": {
+    "routes": {
+      "/": 200,
+      "/about": 200,
+      "/help": 200,
+      "/api-docs": 200,
+      "/sign-in": 200,
+      "/dashboard": 307,
+      "/api/portfolio": 401,
+      "/api/quotes": 401
+    },
+    "assetsVerified": 25
+  },
+  "nativeOidcEntry": {
+    "origin": "https://stock.kreeper.cc",
+    "configured": true,
+    "pkce": true,
+    "nonce": true,
+    "hostOnlySecureCookies": true,
+    "invalidCodeRejected": true,
+    "elapsedMs": 1881
+  },
+  "adapterReadOnlyQuotes": [
+    {
+      "symbol": "600519.SS",
+      "quality": "validated",
+      "currency": "CNY",
+      "provider": "tencent"
+    },
+    {
+      "symbol": "0700.HK",
+      "quality": "validated",
+      "currency": "HKD",
+      "provider": "tencent"
+    }
+  ],
+  "publicChromium": {
+    "baseline": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "reducedMotion": "no-preference",
+      "records": [
+        {
+          "path": "/about",
+          "phase": "revealing",
+          "cover": true
+        },
+        {
+          "path": "/help",
+          "phase": "revealing",
+          "cover": true
+        }
+      ],
+      "earlyCoverCancel": [
+        "/about",
+        "/help"
+      ],
+      "clientNavigation": true,
+      "overflow": false,
+      "pageErrors": [
+        {
+          "message": "Unexpected token '<'",
+          "stack": [
+            ""
+          ]
+        }
+      ],
+      "exceptions": [
+        {
+          "url": "https://stock.kreeper.cc/_vercel/insights/script.js",
+          "line": 0,
+          "col": 0,
+          "kind": "SyntaxError"
+        }
+      ],
+      "assetFailures": []
+    },
+    "after": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "reducedMotion": "no-preference",
+        "records": [
+          {
+            "path": "/about",
+            "phase": "ready",
+            "cover": false
+          },
+          {
+            "path": "/help",
+            "phase": "ready",
+            "cover": false
+          }
+        ],
+        "earlyCoverCancel": [],
+        "clientNavigation": true,
+        "overflow": false,
+        "pageErrors": [
+          {
+            "message": "Unexpected token '<'",
+            "stack": [
+              ""
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "url": "https://stock.kreeper.cc/_vercel/insights/script.js",
+            "line": 0,
+            "col": 0,
+            "kind": "SyntaxError"
+          }
+        ],
+        "assetFailures": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": "reduce",
+        "records": [
+          {
+            "path": "/about",
+            "phase": "ready",
+            "cover": false
+          },
+          {
+            "path": "/help",
+            "phase": "ready",
+            "cover": false
+          }
+        ],
+        "earlyCoverCancel": [],
+        "clientNavigation": true,
+        "overflow": false,
+        "pageErrors": [
+          {
+            "message": "Unexpected token '<'",
+            "stack": [
+              ""
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "url": "https://stock.kreeper.cc/_vercel/insights/script.js",
+            "line": 0,
+            "col": 0,
+            "kind": "SyntaxError"
+          }
+        ],
+        "assetFailures": []
+      }
+    ],
+    "knownUnchangedError": "The Vercel-only analytics script URL on OCI returns HTML; unrelated to routing and present before release."
+  },
+  "recovery": {
+    "mongoValidation": "mongorestore dryRun",
+    "separateLocalCopyVerified": true,
+    "filesVerified": 6,
+    "fullRestoreDrill": false
+  },
+  "notVerified": [
+    "authenticated production business workflow",
+    "physical iOS or iPadOS",
+    "full application and database restore"
+  ]
+}

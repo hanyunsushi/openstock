@@ -6,9 +6,15 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-23
 ---
 
-## 路由揭示结束闪动（2026-11-23，已发布至 Console）
+## 路由揭示结束闪动（2026-11-23，独立站和 Console 均已发布）
 
-在本地 Console 加载与现网相同的 OpenStock 嵌入产物，关于、帮助、自选股切换中捕获遮罩在渐隐终点后恢复为不透明一帧。共享 `PageTransition` 改为 React 提交 ready（遮罩已经卸载）后再清理 WAAPI 填充和发出就绪事件；保留正常/减少动态分支、就绪条件、原始动效及接口。浏览器回归断言事件发生时 `data-page-phase=ready` 且无遮罩，详见[Console 接入](../.llm-wiki/modules/console-microfrontend.md#共享页面与样式)。源码提交 `bda6113a765a4aac70e6a590d08afe3a4ca09d29`；该修复已随 Console `console-20261123-route-a` 发布。公网 Chrome 匿名关于/帮助切换无罩回闪，OpenStock 独立站 Web 容器未更换。见[Console 发布回执](/Users/hinaw/console-kreeper/.llm-wiki/guides/console-20261123-route-release.json)。
+在本地 Console 加载与现网相同的 OpenStock 嵌入产物，关于、帮助、自选股切换中捕获遮罩在渐隐终点后恢复为不透明一帧。共享 `PageTransition` 改为 React 提交 ready（遮罩已经卸载）后再清理 WAAPI 填充和发出就绪事件；保留正常/减少动态分支、就绪条件、原始动效及接口。浏览器回归断言事件发生时 `data-page-phase=ready` 且无遮罩，详见[Console 接入](../.llm-wiki/modules/console-microfrontend.md#共享页面与样式)。源码提交 `bda6113a765a4aac70e6a590d08afe3a4ca09d29`；该修复已随 Console `console-20261123-route-a` 发布。Console 公网 Chrome 匿名关于/帮助切换无罩回闪；本次独立站单独发布，未重新切换 Console。见[Console 发布回执](/Users/hinaw/console-kreeper/.llm-wiki/guides/console-20261123-route-release.json)。
+
+独立站 Web 镜像 `openstock-openstock:route-bda6113`（`sha256:7d6f65045fd102cf47080babc6f7eb127861896fe3a6aeff501d31822c7adc06`，Next BUILD_ID `ReA71Rx3_PSyhs7bYqHUR`）。由 451 文件的干净源码、冻结依赖构建；328 项应用测试（4 跳过）、32 项行情适配器测试、TypeScript、113 文件/145 locator 通过。只替换 Web；MongoDB、行情适配器及正式挂载、Compose/.env、其他容器和三项服务不变，12 容器均健康。保留旧 Web `frosted-20261113:openstock` 与此前两份应用回滚，不删除卷、镜像或恢复点。
+
+公网 8 路由与 25 静态资源摘要通过。旧版在同一 Chrome 路径提前撤销遮罩；新版 1280×800 正常动效和 390×844 触摸/减少动态模拟，关于→帮助均为同文档切页，两次就绪时 `ready` 且无遮罩，无提前取消、无横溢或 Next 静态资源错误。Vercel 专用统计脚本在 OCI 返回 HTML 的控制台报错修复前后均存在，不属于本次路由问题。匿名跳转/API 防护、Authentik 登录入口及 A/HK 样本行情通过；未验证真实账号业务和 iOS/iPadOS 真机。
+
+切换前仅暂停 Web 做一致性备份。OCI 恢复点 `/home/ubuntu/oci-recovery/openstock/20261122T173537Z`（Mongo `mongorestore --dryRun` 验证）；6 份清单文件及 manifest 已校验并备份至 `~/.local/share/oci-recovery/20261123-openstock-route/`，未做完整恢复启动演练。详见[独立站发布回执](../.llm-wiki/guides/openstock-20261123-route-release.json)。
 
 ## 独立域名优选接入（2026-11-13）
 
