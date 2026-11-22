@@ -30,7 +30,9 @@ const server=createServer(async(req,res)=>{
             } else if(url.pathname.endsWith('/page')) {
                 const page=url.searchParams.get('page');
                 body=page==='watchlist'?{items:[],rows:[],news:[],alerts:[]}:page==='stock'?{symbol:'AAPL',isInWatchlist:false,quote:quotes.AAPL,profile:{name:'Synthetic company',currency:'USD'},sentiment:null}:profile;
-            } else if(url.pathname.endsWith('/quotes'))body=quotes;
+            } else if(url.pathname.endsWith('/portfolio/history'))body={points:[],startedAt:null};
+            else if(url.pathname.endsWith('/portfolio'))body={holdings:[],positions:[],totalUsd:0,binanceConnected:false,warnings:[],asOf:'2026-01-01T00:00:00Z',fxDate:null};
+            else if(url.pathname.endsWith('/quotes'))body=quotes;
             else if(url.pathname.endsWith('/search'))body=[];
             else if(url.pathname.endsWith('/logout'))authenticated=false;
             return res.end(JSON.stringify(body));
@@ -48,24 +50,43 @@ const errors=[];
 try {
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     page.on('pageerror',error=>errors.push(error.message));
+    await page.addInitScript(()=>{
+        window.openstockRevealEvents=[];
+        document.addEventListener('openstock-page-ready',event=>{
+            window.openstockRevealEvents.push({
+                phase:event.target.dataset.pagePhase,
+                cover:!!event.target.querySelector(':scope > .page-reveal-cover'),
+            });
+        });
+    });
     await page.route('https://s3.tradingview.com/**',route=>route.fulfill({contentType:'text/javascript',body:''}));
     await page.goto(origin);
     await page.waitForFunction(()=>window.ready&&window.appHeader?.ready);
+    const readyPage=page.locator('.openstock-content > .page-transition[data-page-phase="ready"]');
     assert.equal(await page.locator('#host').evaluate(el=>el.getBoundingClientRect().height),64);
     assert.equal(await page.locator('#sentinel').evaluate(el=>getComputedStyle(el).color),'rgb(1, 2, 3)');
+    // The event must observe the committed ready DOM, never the former cover
+    // with its filled opacity animation already cancelled.
+    await page.evaluate(async()=>{
+        window.openstockRevealEvents=[];
+        await window.handle.navigate('/watchlist');
+    });
+    await page.waitForFunction(()=>window.openstockRevealEvents.length>0);
+    assert.deepEqual(await page.evaluate(()=>window.openstockRevealEvents),[{phase:'ready',cover:false}]);
     for(const width of [1440,390,360]) {
         await page.setViewportSize({width,height:900});
         for(const route of ['/dashboard?market=cn','/watchlist','/stocks/AAPL','/portfolio','/profile','/help']) {
             await page.evaluate(route=>window.handle.navigate(route),route);
-            await page.waitForFunction(()=>!document.querySelector('[aria-busy="true"]'));
+            await readyPage.waitFor();
             assert.ok(await page.locator('#slot').innerText());
             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),`overflow: ${width} ${route}`);
             results.push({width,route,layout:'passed'});
         }
     }
     await page.evaluate(()=>window.handle.navigate('/profile'));
+    await readyPage.waitFor();
     await page.getByTestId('binance-api-key').waitFor();
-    await page.getByRole('combobox').click();
+    await page.getByTestId('country-select').click();
     assert.equal(await page.locator('.openstock-portals [data-slot="popover-content"]').count(),1);
     await page.keyboard.press('Escape');
     await page.locator('#language').click();
@@ -73,6 +94,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     await page.screenshot({path:path.join(output,'profile-360-zh.png'),fullPage:true});
     await page.evaluate(()=>window.handle.navigate('/watchlist'));
+    await readyPage.waitFor();
     await page.getByTestId('open-stock-search').first().click();
     await page.getByTestId('stock-search-input').waitFor();
     assert.equal(await page.locator('.openstock-portals [data-slot="dialog-content"]').count(),1);

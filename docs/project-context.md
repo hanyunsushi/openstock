@@ -3,8 +3,12 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-11-13
+updated: 2026-11-22
 ---
+
+## 路由揭示结束闪动（2026-11-22，本地修正）
+
+在本地 Console 加载与现网相同的 OpenStock 嵌入产物，关于、帮助、自选股切换中捕获遮罩在渐隐终点后恢复为不透明一帧。共享 `PageTransition` 改为 React 提交 ready（遮罩已经卸载）后再清理 WAAPI 填充和发出就绪事件；保留正常/减少动态分支、就绪条件、原始动效及接口。浏览器回归断言事件发生时 `data-page-phase=ready` 且无遮罩，详见[Console 接入](../.llm-wiki/modules/console-microfrontend.md#共享页面与样式)。本地验证，未提交或发布。
 
 ## 独立域名优选接入（2026-11-13）
 

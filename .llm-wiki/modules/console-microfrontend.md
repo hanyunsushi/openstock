@@ -1,6 +1,6 @@
 ---
 title: Console 原生 ESM 接入
-updated: 2026-11-03
+updated: 2026-11-22
 sources:
   - microfrontend/entry.tsx
   - microfrontend/actions.ts
@@ -8,6 +8,7 @@ sources:
   - lib/navigation.ts
   - components/ApplicationRuntime.tsx
   - components/views/DashboardView.tsx
+  - components/motion/PageTransition.tsx
   - app/api/microfrontend/bootstrap/route.ts
   - app/api/microfrontend/sign-in/route.ts
   - lib/auth-origins.ts
@@ -25,6 +26,8 @@ sources:
 `ApplicationRuntime` 提供本地路径、API 前缀、刷新与 portal；`scripts/microfrontend-css-scope.mjs` 将应用变量/reset/选择器包入 `.console-openstock-surface` 的原生 `@scope`。Radix portal 使用拥有独立 scope 的 overlay root，卸载同步清理 React、监听器和 portal。嵌入语言切换不修改宿主 `html.lang`。`WorkspaceActions` 的资源、语言和账户/退出通过 `.openstock-topbar-actions` 挂入宿主提供的 topbarTarget，并建立独立 scope；其 DropdownMenu 使用同一 overlay root。提供 target 时不再发布重复的 locale 顶栏按钮，未提供时保留 locale 动作桥。退出仍发出原 console-session-action，由宿主调用实例 logout；不修改宿主玻璃与其他项目控件。
 
 正文使用与独立站共用的 `PageTransition`，Data 等待标记只门控子应用正文，宿主顶栏/侧栏保持可见。圆角行情表、分组/时间滑块、SF图形与独立站共用源码；应用顶栏和portal也使用同一图形注册表。市场、语言、字体、第三方模块加载与卸载边界及本地图形发布限制见 [前端合同](../guides/frontend-design.md)。
+
+揭示动画的 WAAPI 填充终帧必须保留到 React 提交 `ready` 并移除遮罩；提交后的 layout effect 才取消动画并发送 `openstock-page-ready`。正常和减少动态路径都遵守这一次提交边界，快速离开仍走卸载取消。原等待标记、遮罩与入场节拍未改。
 
 ## 菜单发布
 

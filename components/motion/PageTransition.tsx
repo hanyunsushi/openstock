@@ -56,6 +56,16 @@ function PreparedPage({
     const animations = useRef<Animation[]>([]);
     const { t } = useLocale();
     useLayoutEffect(() => {
+        if (phase !== 'ready' || delegated) return;
+        // Keep the filled reveal frames until React has removed the cover.
+        // Cancelling first restores its opaque CSS state for a paint.
+        animations.current.forEach((animation) => animation.cancel());
+        animations.current = [];
+        root.current?.dispatchEvent(
+            new CustomEvent('openstock-page-ready', { bubbles: true })
+        );
+    }, [phase, delegated]);
+    useLayoutEffect(() => {
         if (phase !== 'preparing') return;
         const element = root.current!;
         const scrollport = loadingScrollport(element);
@@ -116,13 +126,7 @@ function PreparedPage({
             ]);
         const busy = () => !!host.querySelector('[data-page-preparing="true"]');
         const finish = () => {
-            animations.current.forEach((animation) => animation.cancel());
-            animations.current = [];
-            if (cancelled) return;
-            setPhase('ready');
-            root.current?.dispatchEvent(
-                new CustomEvent('openstock-page-ready', { bubbles: true })
-            );
+            if (!cancelled) setPhase('ready');
         };
         const prepare = async () => {
             // A zero pending count must survive two paints, including nested fetches mounted by a response.
