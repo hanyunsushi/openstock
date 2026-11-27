@@ -1,9 +1,6 @@
 name: OpenStock CI
 
 on:
-  push:
-    branches: [main, 'codex/**', 'openstock-kreeper']
-  pull_request:
   workflow_dispatch:
 
 permissions:

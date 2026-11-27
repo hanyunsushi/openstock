@@ -1,6 +1,6 @@
 ---
 title: 开发与配置
-updated: 2026-10-21
+updated: 2026-11-27
 sources:
   - config.env.example
   - Dockerfile
@@ -9,7 +9,7 @@ sources:
 ---
 # 开发与配置
 
-本地位于 /Users/hinaw/openstock，Node 22 见 .nvmrc。分支与环境隔离见[开发入口](../../docs/DEVELOPMENT.md)。origin 为自有仓库，upstream 为官方上游；Git push 不自动部署。
+本地位于 /Users/hinaw/openstock，Node 22 见 .nvmrc。分支与环境隔离见[开发入口](../../docs/DEVELOPMENT.md)。origin 为自有仓库，upstream 为官方上游；Git push 不自动部署。日常在本机验证；GitHub Actions 的 OpenStock CI 仅手动运行，推送和 PR 不触发。
 
 复制 `config.env.example` 为 `.env` 并填入自己的数据库/认证凭据。公开部署认证基址为 `https://stock.kreeper.cc`，需与浏览器 Origin 一致。新建数据库 root 密码与 Mongo URI 应一致；已有数据库不能仅改初始化变量。
 Authentik 是唯一登录入口。配置完整 discovery URL、精确预期 issuer、client ID/secret 和 admin group claim；回调 URI 为 BETTER_AUTH_URL/api/auth/callback/authentik。真实参数不入库文档。
