@@ -37,15 +37,15 @@ export default function WorkspaceActions({ user, isAdmin=false, onSignOut }: {
     };
     return <div className="workspace-actions">
         <DropdownMenu modal={false} open={open === 'resources'} onOpenChange={value => setOpen(value ? 'resources' : '')}>
-            <DropdownMenuTrigger asChild><button data-testid="topbar-resources" className="chrome-btn" aria-label={t('Resources')} title={t('Resources')}><BookOpen selected={open === 'resources'} /></button></DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="workspace-menu">
+            <DropdownMenuTrigger asChild><button data-testid="topbar-resources" className="chrome-btn" aria-label={t('Resources')}><BookOpen selected={open === 'resources'} /></button></DropdownMenuTrigger>
+            <DropdownMenuContent className="workspace-menu">
                 <DropdownMenuLabel>{t('Resources')}</DropdownMenuLabel>
                 {resources.map(({ path: href, label, icon: Icon }) => <DropdownMenuItem data-testid={`topbar-resource-${href.slice(1)}`} key={href} onSelect={() => router.push(href)} aria-current={path === href ? 'page' : undefined}><Icon selected={path === href} />{t(label)}</DropdownMenuItem>)}
             </DropdownMenuContent>
         </DropdownMenu>
         <DropdownMenu modal={false} open={open === 'language'} onOpenChange={value => setOpen(value ? 'language' : '')}>
-            <DropdownMenuTrigger asChild><button data-testid="topbar-language" className="chrome-btn" aria-label={t('Language')} title={t('Language')}><Language selected={open === 'language'} /></button></DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="workspace-menu">
+            <DropdownMenuTrigger asChild><button data-testid="topbar-language" className="chrome-btn" aria-label={t('Language')}><Language selected={open === 'language'} /></button></DropdownMenuTrigger>
+            <DropdownMenuContent className="workspace-menu">
                 <DropdownMenuLabel>{t('Language')}</DropdownMenuLabel>
                 <DropdownMenuRadioGroup value={locale} onValueChange={value => setLocale(value === 'zh-CN' ? 'zh-CN' : 'en')}>
                     <DropdownMenuRadioItem data-testid="topbar-locale-zh-cn" value="zh-CN">简体中文</DropdownMenuRadioItem>
@@ -54,8 +54,8 @@ export default function WorkspaceActions({ user, isAdmin=false, onSignOut }: {
             </DropdownMenuContent>
         </DropdownMenu>
         <DropdownMenu modal={false} open={open === 'account'} onOpenChange={value => { if (!pending) setOpen(value ? 'account' : ''); }}>
-            <DropdownMenuTrigger asChild><button data-testid="topbar-account" className="chrome-btn account-trigger" aria-label={t('Account menu')} title={user.name || t('Profile')}><IdentityAvatar name={user.name ?? ''} /><UserRound selected={open === 'account'} /></button></DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="workspace-menu account-menu">
+            <DropdownMenuTrigger asChild><button data-testid="topbar-account" className="chrome-btn account-trigger" aria-label={t('Account menu')}><IdentityAvatar name={user.name ?? ''} /><UserRound selected={open === 'account'} /></button></DropdownMenuTrigger>
+            <DropdownMenuContent className="workspace-menu account-menu">
                 <DropdownMenuLabel className="account-summary"><strong>{user.name}</strong><span>{user.email}</span><span data-testid="topbar-account-role" className="account-role">{t(isAdmin?'Administrator':'User')}</span></DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem data-testid="topbar-sign-out" disabled={pending} aria-busy={pending} onSelect={event => { event.preventDefault(); void leave(); }}>

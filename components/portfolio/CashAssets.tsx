@@ -4,6 +4,7 @@ import {useApiPrefix} from '@/components/ApplicationRuntime';
 import {useLocale} from '@/components/LocaleProvider';
 import {DISPLAY_CURRENCIES} from '@/lib/currency';
 import {parseCashAsset,type CashAsset} from '@/lib/portfolio-history';
+import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from '@/components/ui/select';
 import Panel from '@/components/Panel';
 import DataTableFrame from '@/components/DataTableFrame';
 import Money from '@/components/Money';
@@ -28,9 +29,15 @@ export default function CashAssets({assets,onSaved,disabled}:{assets:CashAsset[]
             {error&&<Notice kind="error">{t(error)}</Notice>}
             {editing?<form onSubmit={e=>{e.preventDefault();void save();}} className="cash-form">
                 <label>{t('Account name')}<input data-testid="cash-name" className="input" value={editing.name} maxLength={80} required disabled={busy} onChange={e=>setEditing({...editing,name:e.target.value})}/></label>
-                <div className="cash-form-fields"><label>{t('Currency')}<select data-testid="cash-currency" className="input" value={editing.currency} disabled={busy} onChange={e=>setEditing({...editing,currency:e.target.value})}>{DISPLAY_CURRENCIES.map(c=><option key={c}>{c}</option>)}</select></label><label>{t('Amount')}<input data-testid="cash-amount" className="input num" type="number" min="0" max="1000000000000" step="any" required value={Number.isNaN(editing.amount)?'':editing.amount} disabled={busy} onChange={e=>setEditing({...editing,amount:e.target.value===''?NaN:Number(e.target.value)})}/></label></div>
+                <div className="cash-form-fields"><label>{t('Currency')}
+                    {/* 选择下拉菜单：保留现金账户币种及原禁用状态。 */}
+                    <Select value={editing.currency} disabled={busy} onValueChange={currency=>setEditing({...editing,currency})}>
+                        <SelectTrigger data-testid="cash-currency" aria-label={t('Currency')}><SelectValue/></SelectTrigger>
+                        <SelectContent className="source-select-menu">{DISPLAY_CURRENCIES.map(c=><SelectItem key={c} data-testid={'cash-currency-'+c} value={c}>{c}</SelectItem>)}</SelectContent>
+                    </Select>
+                </label><label>{t('Amount')}<input data-testid="cash-amount" className="input num" type="number" min="0" max="1000000000000" step="any" required value={Number.isNaN(editing.amount)?'':editing.amount} disabled={busy} onChange={e=>setEditing({...editing,amount:e.target.value===''?NaN:Number(e.target.value)})}/></label></div>
                 <div className="flex justify-end gap-2"><button data-testid="cash-cancel" className="btn" type="button" disabled={busy} onClick={()=>setEditing(null)}>{t('Cancel')}</button><button data-testid="cash-save" className="btn btn-primary" disabled={busy}>{t(busy?'Saving…':'Save')}</button></div>
-            </form>:<div className="flex justify-end gap-2"><button data-testid="cash-remove-cancel" className="btn" disabled={busy} onClick={()=>setRemoving(null)}>{t('Cancel')}</button><button data-testid="cash-remove-confirm" className="btn btn-primary" disabled={busy} onClick={()=>void save(true)}>{t('Remove')}</button></div>}
+            </form>:<div className="flex justify-end gap-2"><button data-testid="cash-remove-cancel" className="btn" disabled={busy} onClick={()=>setRemoving(null)}>{t('Cancel')}</button><button data-testid="cash-remove-confirm" className="btn btn-danger" disabled={busy} onClick={()=>void save(true)}>{t('Remove')}</button></div>}
         </DialogContent></Dialog>}
     </Panel>;
 }

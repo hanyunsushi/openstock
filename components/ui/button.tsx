@@ -10,11 +10,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "btn-primary",
-        destructive: "text-danger bg-transparent hover:bg-hover",
+        destructive: "btn-danger",
         outline: "btn-ghost",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-hover",
-        ghost: "text-muted-foreground hover:bg-hover",
-        link: "text-brand underline-offset-4 hover:underline",
+        secondary: "btn-ghost",
+        ghost: "btn-ghost",
+        link: "btn-ghost",
       },
       size: { default: "", sm: "", lg: "", icon: "icon-btn" },
     },

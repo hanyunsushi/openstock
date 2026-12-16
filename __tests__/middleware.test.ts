@@ -11,7 +11,7 @@ const matches = (path: string) => unstable_doesMiddlewareMatch({
 describe('public design assets and protected business routes', () => {
     it.each([
         '/brand/kreeper-logo.png',
-        '/fonts/brand/ResourceHanRoundedCN-Regular.woff2',
+        '/fonts/ibm-plex-sans-sc/IBMPlexSansSC-Regular.woff2',
         '/icon.svg',
         '/icon.svg?version=1',
     ])('serves %s without requiring a session', (path) => {

@@ -91,7 +91,6 @@ const CountrySelect = ({
             </PopoverTrigger>
             <PopoverContent
                 className='w-[var(--radix-popover-trigger-width)] p-1'
-                align='start'
             >
                 <Command className='bg-card'>
                     <CommandInput

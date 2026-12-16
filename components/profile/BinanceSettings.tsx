@@ -191,7 +191,7 @@ export default function BinanceSettings({
                             type="button"
                             disabled={pending}
                             aria-busy={pending}
-                            className="btn btn-primary"
+                            className="btn btn-danger"
                             onClick={() => void onDisconnect()}
                         >
                             {pending && <LoadingIndicator small />}
