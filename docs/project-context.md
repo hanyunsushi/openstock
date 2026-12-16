@@ -6,6 +6,18 @@ wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
 updated: 2026-11-23
 ---
 
+## 四项目控件发布（2026-12-16）
+
+独立站和内嵌版共用 Inter 与 IBM Plex Sans SC。账户、语言和资源触发器使用纯文本，保留原 Fill 图标状态。现金币种与账户币种复用选择器。菜单和表单选择保留原键盘及焦点语义，按可视视口决定浮层位置。原有顶栏根节点白底修复一同发布。
+
+发布源码 `77155233860c9b2a37dd1ddd96756c1b4eb4322e`。Console 当前版本 `console-20261216-controls-a`。镜像摘要 `sha256:063ad0a5977035950230477289c4afc6b0080be1ab4d2c9ef5e528e4fbc4d4b4`。回滚入口 `openstock-openstock:rollback-controls-20261216-7d6f650`。
+
+应用 331 项通过，4 项按原配置跳过。适配器同版隔离容器 32 项通过，类型检查和索引通过，146 个定位标记零缺口。生产匿名受保护接口、A 股和港股行情及 25 个源站资源通过。旧版已接入的 /_vercel/insights/script.js 在 OCI 返回登录 HTML，浏览器报告脚本语法错误。未改动统计配置。
+
+公网 Chromium 在 1280px 和 390px 模拟触屏检查八个入口，共 16 个样本。抽查的纯文本与实心操作分别为 400 和 500，按钮高 32px 和 44px，无横向溢出。未做生产登录写入、iOS 真机或完整恢复启动演练。
+
+项目保留当前运行版本与三个回滚。代码回退不覆盖数据库。[发布记录](../.llm-wiki/guides/controls-release-20261216.md)
+
 ## 路由揭示结束闪动（2026-11-23，独立站和 Console 均已发布）
 
 在本地 Console 加载与现网相同的 OpenStock 嵌入产物，关于、帮助、自选股切换中捕获遮罩在渐隐终点后恢复为不透明一帧。共享 `PageTransition` 改为 React 提交 ready（遮罩已经卸载）后再清理 WAAPI 填充和发出就绪事件；保留正常/减少动态分支、就绪条件、原始动效及接口。浏览器回归断言事件发生时 `data-page-phase=ready` 且无遮罩，详见[Console 接入](../.llm-wiki/modules/console-microfrontend.md#共享页面与样式)。源码提交 `bda6113a765a4aac70e6a590d08afe3a4ca09d29`；该修复已随 Console `console-20261123-route-a` 发布。Console 公网 Chrome 匿名关于/帮助切换无罩回闪；本次独立站单独发布，未重新切换 Console。见[Console 发布回执](/Users/hinaw/console-kreeper/.llm-wiki/guides/console-20261123-route-release.json)。
