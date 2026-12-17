@@ -50,6 +50,7 @@ type Context = {
     onSession?:(s:{authenticated:boolean;isAdmin:boolean;username:string})=>void;
     onNavigation?:(items:NavigationItem[])=>void;
     onHeader?:(header:{mounted:boolean;title:string;ready:boolean})=>void;
+    beginPageLoading?: () => () => void;
     onPageLayout?:(layout:'page'|'content')=>void;
     onNavigate:(path:string)=>void;
     onTopbarActions:(actions:{key:string;label:string;icon?:'language'}[])=>void;
@@ -145,7 +146,7 @@ export async function mount(container:HTMLElement,context:Context) {
     const logout=async()=>{await request('/logout',{method:'POST'});await refresh();navigate('/dashboard');};
     const render=()=>{
         if(disposed)return;
-        const runtime={path,apiPrefix:'/api/openstock',navigate,refresh:()=>{void refresh();},portal};
+        const runtime={path,beginPageLoading:context.beginPageLoading,apiPrefix:'/api/openstock',navigate,refresh:()=>{void refresh();},portal};
         flushSync(()=>root.render(<ApplicationRuntimeContext.Provider value={runtime}><LocaleProvider initialLocale={session.locale}><MarketPreferencesProvider><App key={revision} session={session} path={path} context={context} register={register}/></MarketPreferencesProvider></LocaleProvider></ApplicationRuntimeContext.Provider>));
     };
     const onClick=(event:MouseEvent)=>{

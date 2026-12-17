@@ -9,6 +9,7 @@ import {
     useState,
     type ReactNode,
 } from 'react';
+import { useApplicationRuntime } from '@/components/ApplicationRuntime';
 import LoadingIndicator from '@/components/LoadingIndicator';
 import { useLocale } from '@/components/LocaleProvider';
 import { useReducedMotion } from './useReducedMotion';
@@ -42,6 +43,7 @@ function PreparedPage({
     children: ReactNode;
     className?: string;
 }) {
+    const beginPageLoading = useApplicationRuntime()?.beginPageLoading;
     const parentPreparing = useContext(PreparingContext);
     const [delegated] = useState(parentPreparing);
     const [phase, setPhase] = useState<'preparing' | 'revealing' | 'ready'>(
@@ -67,6 +69,7 @@ function PreparedPage({
     }, [phase, delegated]);
     useLayoutEffect(() => {
         if (phase !== 'preparing') return;
+        if (beginPageLoading) return beginPageLoading();
         const element = root.current!;
         const scrollport = loadingScrollport(element);
         const embedded = element.closest('.openstock-content');
@@ -102,7 +105,7 @@ function PreparedPage({
             window.visualViewport?.removeEventListener('resize',position);
             window.visualViewport?.removeEventListener('scroll',position);
         };
-    }, [phase]);
+    }, [phase, beginPageLoading]);
     useEffect(() => {
         if (delegated) return;
         const host = content.current!;
@@ -244,7 +247,7 @@ function PreparedPage({
                 >
                     {children}
                 </div>
-                {phase === 'preparing' && (
+                {phase === 'preparing' && !beginPageLoading && (
                     <div
                         ref={loader}
                         className="page-loader"

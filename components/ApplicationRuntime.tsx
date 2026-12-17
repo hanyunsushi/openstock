@@ -8,6 +8,7 @@ export type ApplicationRuntime = {
     navigate: (path: string, replace?: boolean) => void;
     refresh: () => void;
     portal: HTMLElement;
+    beginPageLoading?: () => () => void;
 };
 
 export const ApplicationRuntimeContext = createContext<ApplicationRuntime | null>(null);

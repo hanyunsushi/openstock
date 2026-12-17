@@ -15,7 +15,7 @@ export default function DataSourcesView(){
     const save=async()=>{if(!data)return;setBusy(true);setError('');setSaved(false);try{const r=await fetch(`${api}/admin/data-sources`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:data.revision,usQuotes:data.usQuotes,sentiment:data.sentiment,aiProvider:data.aiProvider,secrets:keys})});if(!r.ok){const body=await r.json();throw Error(body.error||'Unable to save data source settings.');}setKeys({});await load();setSaved(true);}catch(e){setError(e instanceof Error?e.message:'Unable to save data source settings.');}finally{setBusy(false);}};
     return <><header className="page-head"><div><h1 className="page-title">{t('System settings')}</h1><p className="page-sub">{t('Administrator settings · shared market data and provider credentials')}</p></div><RefreshButton testId="sources-refresh" loading={busy} label="Reload settings" onRefresh={()=>void load()}/></header>
         {error&&<Notice kind="error">{t(error)}</Notice>}{saved&&<Notice>{t('Settings saved. New requests use the configuration within 10 seconds.')}</Notice>}
-        {!data&&!error&&<div className="empty-state" role="status"><LoadingIndicator/></div>}
+        {!data&&!error&&<div className="empty-state" role="status" data-page-preparing="true"><LoadingIndicator/></div>}
         {data&&<form onSubmit={e=>{e.preventDefault();void save();}}>
             <Panel title={t('Source selection')} sub={t('Automatic mode retains validated fallback selection. Choosing a single US source disables automatic quote fallback.')}>
                 {/* 选择下拉菜单 / 复选框：共用受作用域约束的浮层与原生多选状态。 */}

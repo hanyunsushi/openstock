@@ -84,7 +84,7 @@ export default function MarketExplorer({ market, chart = false }: { market: Mark
             </FollowingSurface>
         </>}
         {native && <div className="market-data-status">
-            <span role="status">{pending ? <><LoadingIndicator small />{t('Loading')}</> : state.error ? t('Unable to load quotes') : !available ? t('Quotes unavailable') : t(stale ? 'Cached quotes' : delayed ? 'Delayed quotes' : 'Latest quotes')}</span>
+            <span role="status" data-page-preparing={pending || undefined}>{pending ? <><LoadingIndicator small />{t('Loading')}</> : state.error ? t('Unable to load quotes') : !available ? t('Quotes unavailable') : t(stale ? 'Cached quotes' : delayed ? 'Delayed quotes' : 'Latest quotes')}</span>
             <div className="flex items-center gap-1"><button data-testid={`${prefix}-provider-toggle`} type="button" className="market-provider-toggle" aria-pressed={vendor} onClick={() => setVendor(value => !value)}>{vendor ? t('Table view') : 'TradingView'}</button><RefreshButton testId={`${prefix}-refresh`} loading={pending} label="Refresh quotes" onRefresh={() => setRevision(value => value + 1)} /></div>
         </div>}
         {!native || vendor ? <TradingViewWidget scriptUrl={`${script}market-quotes.js`} height={chart ? 360 : 480} config={marketQuotesConfig([group], tvLocale)} /> : <DataTableFrame className="market-quotes-scroll" preparing={pending && !Object.keys(state.quotes).length}>

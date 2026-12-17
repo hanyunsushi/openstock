@@ -30,9 +30,7 @@ export default async function IndexPulse({ market = getMarket('us'), locale = 'e
 }
 
 export const PulseSkeleton = () => (
-    <div className="bento" aria-busy="true">
-        {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="bento-tile h-[124px] items-center justify-center"><LoadingIndicator /></div>
-        ))}
+    <div className="flex h-[124px] items-center justify-center" aria-busy="true" data-page-preparing="true">
+        <LoadingIndicator />
     </div>
 );

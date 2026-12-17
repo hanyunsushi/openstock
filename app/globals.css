@@ -498,7 +498,7 @@
     .workspace-menu [data-slot='dropdown-menu-item'],
     .workspace-menu [data-slot='dropdown-menu-radio-item'] { min-height:36px; border-radius:8px; font-size:13px; cursor:pointer; }
     .workspace-menu [data-highlighted] { color:var(--brand); background:var(--hover); }
-    .workspace-menu [data-slot='dropdown-menu-label'] { color:var(--muted); font-size:12px; font-weight:500; }
+    .workspace-menu [data-slot='dropdown-menu-label'] { color:var(--muted); font-size:12px; font-weight:400; }
     /* 顶栏 / 纯文本按钮：账户、语言与资源沿用玻璃表面，Fill 图形独立着色。 */
     .workspace-actions .account-trigger { display:flex; width:auto; gap:7px; padding:0 8px; border:0; border-radius:12px; }
     :is(.chrome-btn, .console-topbar-action) svg[data-icon-variant='filled'] { color:var(--svg-accent); }
@@ -1061,16 +1061,19 @@
         color: var(--faint);
         font-size: 13px;
     }
-    .empty-icon {
-        display: grid;
-        place-items: center;
-        width: 42px;
-        height: 42px;
-        margin-bottom: 6px;
-        border-radius: 12px;
-        background: var(--surface-depth-3);
-        color: var(--muted);
+    /* 提示信息：保留文字和操作，加载、登录与资产图标使用各自的反馈。 */
+    .empty-state:not(.openstock-sign-in *, :has(.dot-matrix, .empty-icon))::before,
+    .empty-icon,
+    .heatmap-empty::before {
+        content: "";
+        display: block;
+        flex: none;
+        width: min(160px, 100%);
+        height: 100px;
+        margin: 0 auto 6px;
+        background: url('./kreeper-placeholder-transparent.svg') center / contain no-repeat;
     }
+    .empty-icon > * { display: none; }
     .empty-state h2,
     .empty-state h3 {
         font-size: 18px;
@@ -1515,7 +1518,7 @@
     color: var(--brand);
     vertical-align: middle;
 }
-.btn-primary .dot-matrix {
+:is(button, [role=button], .btn-primary) .dot-matrix {
     color: inherit;
 }
 .dot-matrix.is-small {
@@ -2428,4 +2431,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
     :is(.btn, .chrome-btn, .console-topbar-action, .yellow-btn, .icon-btn) { transition: none; }
+}
+
+/* 下拉菜单：标签、说明与选中项使用正文字重，触发器沿用自身按钮规格。 */
+:is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='select-content'], [role='menu'], [role='listbox']),
+:is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='select-content'], [role='menu'], [role='listbox']) :not(svg, svg *) {
+  font-weight: var(--text-button-font-weight, 400) !important;
 }
