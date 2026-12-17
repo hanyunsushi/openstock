@@ -1,6 +1,6 @@
 ---
 title: 前端设计与组件合同
-updated: 2026-11-03
+updated: 2026-12-17
 sources:
   - app/globals.css
   - app/fonts.css
@@ -43,6 +43,13 @@ sources:
   - microfrontend/entry.tsx
   - microfrontend/style.css
 ---
+
+## 页面加载、占位图与菜单文字
+
+入口 `components/motion/PageTransition.tsx`。`PageTransition` 通过 `ApplicationRuntime` 登记整页等待。行情摘要、首批报价与数据源页使用 `data-page-preparing`，嵌套切换沿用父级准备期。后续刷新由模块负责。空自选、提醒、新闻、持仓与历史图表使用圆形 K，排除登录、正在等待的区域及资产标志。下拉菜单、子菜单和选择列表在独立与嵌入应用共用 `app/globals.css`。
+
+浅色页面点阵为黑色，按钮内继承文字色。下拉菜单和选择列表内的标签、分组、说明与选中项均为 400，嵌套文字同样适用。触发器按按钮类别使用 400 或 500。SVG 的轮廓和填充状态沿用原组件。
+
 # 前端设计与组件合同
 
 采用 Kreeper 第一设计系统，保持 Next.js / React / Tailwind。共用规范来自本机 `kreeper-first-design-system` skill；本指南只记录 OpenStock 的代码映射与例外。样式责任边界使用既有中文分类注释。

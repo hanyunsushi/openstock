@@ -3,8 +3,18 @@
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-11-23
+updated: 2026-12-17
 ---
+
+## 页面加载、占位图与菜单文字（2026-12-17，已发布）
+
+浅色页面点阵使用黑色，整页等待由 Console 与子应用共享，独立站保留自身反馈。空状态使用设计系统圆形 K。菜单内全部文字及纯文本入口为 400，实心按钮为 500。331 项测试通过，4 项外部模型集成测试跳过。类型检查、Next.js 和微前端构建通过。登录页在无数据库的隔离构建配置下返回 200，模拟自选数据与失败重试核对了点阵和空态。
+
+发布源码 `c4824cd74b15f9a695cfe18b7d123f0f026c8d15`。Console 版本 `console-20261217-loading-a`。镜像摘要 为 `sha256:79a4233570aca4bf8afd4c14543dca2911a833dad898d84e23a028149fd97692`。回滚入口 `openstock-openstock:rollback-loading-20261217-7715523`。
+
+Next.js 15.5.28。行情适配器 32 项测试通过，独立站匿名访问登录、受保护页跳转、未认证 API 以及沪港行情均符合预期。原有 Vercel 统计脚本路径返回 HTML，浏览器仍报告脚本解析错误，登录页可展示。
+
+本次恢复点 `/home/ubuntu/oci-recovery/openstock/20261217T041933Z` 及私有异机副本已按清单核验。保留当前和三个回滚版本。本轮未做生产登录写入、实体 iOS 验收或完整恢复演练。
 
 ## 四项目控件发布（2026-12-16）
 

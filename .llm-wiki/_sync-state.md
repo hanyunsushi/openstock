@@ -1,7 +1,13 @@
 ---
 title: 当前文档同步证据
-updated: 2026-11-03
+updated: 2026-12-17
 ---
+
+## 页面加载、占位图与菜单文字
+
+[设计系统接入](guides/frontend-design.md)记录加载、空状态和下拉菜单实现。发布源码 `c4824cd74b15f9a695cfe18b7d123f0f026c8d15`，Console 版本 `console-20261217-loading-a`。
+
+Next.js 15.5.28。行情适配器 32 项测试通过，独立站匿名访问登录、受保护页跳转、未认证 API 以及沪港行情均符合预期。原有 Vercel 统计脚本路径返回 HTML，浏览器仍报告脚本解析错误，登录页可展示。
 
 基准a4ecce8。Doc Impact Map：来源两项触发器/菜单/CSS优先级与Radix viewport归前端设计；双入口发布、并行指针、备份与保留归权威及[本批回执](guides/source-selector-release-20261103.json)。仅CSS改动，接口和权限保持。
 
