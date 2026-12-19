@@ -32,7 +32,7 @@ export default async function RootLayout({
                     <Toaster />
                     </MarketPreferencesProvider>
                 </LocaleProvider>
-                <Analytics />
+                {process.env.VERCEL === "1" && <Analytics />}
             </body>
         </html>
     );
