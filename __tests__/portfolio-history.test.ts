@@ -41,3 +41,15 @@ describe('cash and history contracts',()=>{
         const sampled=sampleHistory(points);expect(sampled.length).toBeLessThanOrEqual(360);expect(sampled[0]).toMatchObject(points[0]);expect(sampled.at(-1)).toMatchObject(points.at(-1)!);expect(sampled).toContainEqual(expect.objectContaining(points[123]));
     });
 });
+
+it('preserves first minimum, last maximum, gaps and endpoints when sampling ties', () => {
+    const points = [1, 4, 4, 2, 2, 4, 3, 3, 3, 3, 3, 5].map((totalUsd, i) => ({
+        at: new Date(3600000 * i).toISOString(), totalUsd, composition: i === 7 ? 'changed' : 'same', complete: true,
+    } as HistoryPoint));
+    const result = sampleHistory(points, 6);
+    expect(result.map(p => p.at)).toEqual([0, 3, 5, 6, 10, 11].map(i => points[i].at));
+    expect(result.map(p => p.breakBefore)).toEqual([false, false, false, false, true, false]);
+    expect(sampleHistory(points, 2).map(p => p.at)).toEqual([points[0].at, points[11].at]);
+    expect(sampleHistory([], 2)).toEqual([]);
+    expect(points.every(p => !('breakBefore' in p))).toBe(true);
+});

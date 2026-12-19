@@ -39,15 +39,40 @@ export function valueChange(first:number|null,last:number|null){
 }
 // Keep observed endpoints/extrema. Carry breaks across sampling so outages and adjustments
 // cannot become continuous price movements when intermediate observations are omitted.
-export function sampleHistory(points:HistoryPoint[],limit=360){
-    const marked=points.map((p,i)=>({...p,breakBefore:i>0&&(p.composition!==points[i-1].composition||p.coverage!==points[i-1].coverage||(!p.coverage&&(!p.complete||!points[i-1].complete))||Date.parse(p.at)-Date.parse(points[i-1].at)>3*3600000)}));
-    if(points.length<=limit)return marked;
-    const result=[0],size=Math.ceil((points.length-2)/(Math.floor(limit/2)-1));
-    for(let i=1;i<points.length-1;i+=size){
-        const group=points.slice(i,Math.min(i+size,points.length-1));
-        const sorted=[...group].sort((a,b)=>a.totalUsd-b.totalUsd);
-        for(const point of [sorted[0],sorted.at(-1)!].sort((a,b)=>a.at.localeCompare(b.at))){const index=points.indexOf(point,i);if(result.at(-1)!==index)result.push(index);}
+export function sampleHistory(points: HistoryPoint[], limit = 360) {
+    if (!points.length) return [];
+    const indices = [0];
+    const buckets = Math.floor(limit / 2) - 1;
+    if (points.length <= limit) {
+        for (let i = 1; i < points.length - 1; i++) indices.push(i);
+    } else if (buckets > 0) {
+        const size = Math.ceil((points.length - 2) / buckets);
+        for (let start = 1; start < points.length - 1; start += size) {
+            const end = Math.min(start + size, points.length - 1);
+            // Match the first and last entries of a stable ascending sort, including ties.
+            let low = start, high = start;
+            for (let i = start + 1; i < end; i++) {
+                if (points[i].totalUsd < points[low].totalUsd) low = i;
+                if (points[i].totalUsd >= points[high].totalUsd) high = i;
+            }
+            indices.push(Math.min(low, high));
+            if (low !== high) indices.push(Math.max(low, high));
+        }
     }
-    result.push(points.length-1);
-    return result.map((index,i)=>({...marked[index],breakBefore:i>0&&marked.slice(result[i-1]+1,index+1).some(p=>p.breakBefore)}));
+    if (points.length > 1) indices.push(points.length - 1);
+
+    // Observations arrive in time order. Check omitted rows too, without copying every point.
+    return indices.map((index, slot) => {
+        let breakBefore = false;
+        for (let i = slot ? indices[slot - 1] + 1 : 1; i <= index; i++) {
+            const p = points[i], prev = points[i - 1];
+            if (p.composition !== prev.composition || p.coverage !== prev.coverage ||
+                (!p.coverage && (!p.complete || !prev.complete)) ||
+                Date.parse(p.at) - Date.parse(prev.at) > 3 * 3600000) {
+                breakBefore = true;
+                break;
+            }
+        }
+        return { ...points[index], breakBefore };
+    });
 }

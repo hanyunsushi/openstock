@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {useApiPrefix} from '@/components/ApplicationRuntime';
 import {useLocale} from '@/components/LocaleProvider';
 import {useMoney} from '@/components/Money';
@@ -67,9 +67,22 @@ export function AssetAllocation({snapshot}:{snapshot:PortfolioSnapshot}){
 function HistoryPanel({history,holdings,range,onRange,loading}:{history:PortfolioHistory|null;holdings:boolean;range:HistoryRange;onRange:(range:HistoryRange)=>void;loading:boolean}){
     const {t}=useLocale(),{format}=useMoney();const [mode,setMode]=useState<'amount'|'percent'>('amount'),[selected,setSelected]=useState<string[]|null>(null),[slots,setSlots]=useState<string[]>([]);
     const points=history?.points??[],last=points.at(-1),first=points[0];
-    const assets=new Map<string,{id:string;name:string}>();
-    points.forEach(p=>p.positions.forEach(a=>{if(a.category!=='cash'){const identity=assetIdentity(a.symbol,a.name,a.category==='stocks'?'stock':'crypto');const account=a.id.startsWith('binance:')?a.id.split(':')[1]:null;assets.set(a.id,{id:a.id,name:`${identity.name} · ${identity.symbol}${account?` · ${[t(BINANCE_ACCOUNT_LABELS[account as BinanceAccountKind]??'Binance'),...a.id.split(':').slice(2,-1)].join(' · ')}`:''}`});}}));
-    const choices=[...assets.values()];const active=selected??choices.slice(0,5).map(a=>a.id);
+    const choices = useMemo(() => {
+        if (!holdings || !history) return [];
+        // Map keeps the first appearance order but the most recent name for each position.
+        const latest = new Map<string, HistoryPoint['positions'][number]>();
+        for (const p of history.points) {
+            for (const a of p.positions) if (a.category !== 'cash') latest.set(a.id, a);
+        }
+        return Array.from(latest.values(), a => {
+            const identity = assetIdentity(a.symbol, a.name, a.category === 'stocks' ? 'stock' : 'crypto');
+            const parts = a.id.split(':');
+            const account = parts[0] === 'binance' ? parts[1] : null;
+            const suffix = account ? [t(BINANCE_ACCOUNT_LABELS[account as BinanceAccountKind] ?? 'Binance'), ...parts.slice(2, -1)].join(' · ') : '';
+            return { id: a.id, name: identity.name + ' · ' + identity.symbol + (account ? ' · ' + suffix : '') };
+        });
+    }, [history, holdings, t]);
+    const active=selected??choices.slice(0,5).map(a=>a.id);
     const visible=choices.filter(a=>active.includes(a.id));
     const colorSlots=slots.map(id=>visible.some(a=>a.id===id)?id:'');
     for(const a of visible)if(!colorSlots.includes(a.id)){const empty=colorSlots.indexOf('');if(empty<0)colorSlots.push(a.id);else colorSlots[empty]=a.id;}
