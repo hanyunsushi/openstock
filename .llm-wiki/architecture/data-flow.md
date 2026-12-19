@@ -1,6 +1,6 @@
 ---
 title: 行情数据流
-updated: 2026-10-30
+updated: 2026-12-19
 sources:
   - lib/actions/finnhub.actions.ts
   - market-adapter/app.py
@@ -16,8 +16,14 @@ US/A/HK Adapter 规范符号后共享同 key 的 inflight task；命中 cache �
 
 私人 Binance 资产不经过共享行情缓存：`/api/binance/portfolio` 和 Server Actions 用当前 session userId 查询单用户加密凭据，响应 no-store 后请求签名账户余额与公开报价估值。
 
+## 组合历史采样与图表选项
+
+`lib/portfolio-history.ts` 的 `sampleHistory` 接受按时间排列的观测。每桶保留首个最小值和最后一个最大值，沿时间向前检查两条保留记录之间的全部断点。首尾与中断规则不变。`components/portfolio/AssetAnalytics.tsx` 仅在持仓图中构造选择项，保留首次出现顺序和最后一次名称，不影响估值或收益口径。
+
 # See Also
 
 - [行情模块](../modules/market-data.md)
 - [缓存](../concepts/symbols-cache.md)
 - [系统](overview.md)
+
+`app/layout.tsx` 仅在运行环境提供 `VERCEL=1` 时挂载 Analytics。

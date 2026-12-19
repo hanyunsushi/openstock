@@ -1,9 +1,18 @@
 <!-- Read-only export from local agent.md; edit canonical authority then npm run docs:sync. -->
+
+## 2026-12-19 组合历史采样与图表选项（已发布）
+
+源码 `ae585d90324e24e0592d7f0bdbd0f4a42603bad1`。Console 版本 `console-20261219-optimize-a`。独立站仅在 Vercel 环境加载其统计组件，修复 OCI 登录页把 HTML 当作脚本执行的问题。内嵌构建使用 6426396，独立站使用 ae585d9。332 项测试与 32 项行情适配器测试通过，原套件另跳过 4 项。Chromium 与 WebKit 复验无脚本错误。数据库及行情适配器未换版。
+
+切换前恢复点 `/home/ubuntu/oci-recovery/openstock/20261219T145041Z`，异机副本已复核。保留当前版本和三个回滚版本。
+
+332 项前端及服务端测试通过，4 项按原套件跳过。行情适配器 32 项通过。Next 生产构建、嵌入构建、类型检查和改动文件 ESLint 通过。55 组历史样本与原实现一致。未使用真实行情账户或组合。 详见[实现说明](../.llm-wiki/architecture/data-flow.md)。
+
 ---
 title: OpenStock 项目权威文档
 project_root: /Users/hinaw/openstock
 wiki_index: /Users/hinaw/openstock/.llm-wiki/_index.md
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 ## 页面加载、占位图与菜单文字（2026-12-17，已发布）
